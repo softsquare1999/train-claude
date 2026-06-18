@@ -33,5 +33,26 @@
     "menuNames": "ชื่อเมนู (หลายภาษา)",
     "addTitle": "เพิ่มเมนูใหม่",
     "editTitle": "แก้ไขเมนู"
+  },
+  "label": {
+    "ALL": {
+      "Hrms": "DAD Rental",
+      "Report": "พิมพ์รายงาน"
+    },
+    "DEMO": {
+      "Section": "Demo"
+    },
+    "DEMO01": {
+      "ProgramName": "DEMO01 - รายงานตัวอย่าง",
+      "StartDate": "วันที่เริ่มต้น",
+      "DateTo": "วันที่สิ้นสุด",
+      "DeptFrom": "แผนกตั้งแต่",
+      "DeptTo": "แผนกถึง",
+      "EmpFrom": "พนักงานตั้งแต่",
+      "EmpTo": "พนักงานถึง"
+    }
+  },
+  "message": {
+    "PleaseFillAllRequire": "กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน"
   }
 }

@@ -15,8 +15,9 @@ export const routes: Routes = [
       },
       {
         path: 'demo',
-        loadComponent: () => import('./feature/demo/demo.component').then(m => m.DemoComponent)
-      }
+        loadChildren: () =>
+          import('./feature/demo/demo.routes').then((m) => m.DEMO_ROUTES),
+      },
     ]
   },
   { path: '**', redirectTo: '' }

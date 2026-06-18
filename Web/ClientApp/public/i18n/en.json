@@ -33,5 +33,26 @@
     "menuNames": "Menu Names (Multilingual)",
     "addTitle": "Add New Menu",
     "editTitle": "Edit Menu"
+  },
+  "label": {
+    "ALL": {
+      "Hrms": "DAD Rental",
+      "Report": "Print Report"
+    },
+    "DEMO": {
+      "Section": "Demo"
+    },
+    "DEMO01": {
+      "ProgramName": "DEMO01 - Sample Report",
+      "StartDate": "Start Date",
+      "DateTo": "End Date",
+      "DeptFrom": "Department From",
+      "DeptTo": "Department To",
+      "EmpFrom": "Employee From",
+      "EmpTo": "Employee To"
+    }
+  },
+  "message": {
+    "PleaseFillAllRequire": "Please fill in all required fields"
   }
 }

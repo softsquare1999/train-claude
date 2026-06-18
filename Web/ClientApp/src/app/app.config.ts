@@ -9,10 +9,15 @@ import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideToastr } from 'ngx-toastr';
 import { routes } from './app.routes';
 import { keycloakInitFactory } from './core/authentication/keycloak-init.factory';
+import { headerInterceptor } from './core/http/header.interceptor';
 import { apiInterceptor } from './core/http/api.interceptor';
 import { errorInterceptor } from './core/http/error.interceptor';
+import { ConfigurationService } from './core/configuration.service';
+import { I18nService } from './core/i18n.service';
+import { CompanyService } from './core/authentication/company.service';
 
 const DadTheme = definePreset(Aura, {
   semantic: {
@@ -52,6 +57,23 @@ function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
   return new TranslateHttpLoader(http, '/i18n/', '.json');
 }
 
+function appInitFactory(
+  config: ConfigurationService,
+  i18n: I18nService,
+  company: CompanyService,
+) {
+  return async () => {
+    try {
+      await config.loadConfig();
+      i18n.init();
+      company.init();
+    } catch (error) {
+      console.error('appInitFactory failed', error);
+      throw error;
+    }
+  };
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -62,8 +84,13 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
       })
     ),
-    provideHttpClient(withInterceptors([apiInterceptor, errorInterceptor])),
+    provideHttpClient(withInterceptors([headerInterceptor, apiInterceptor, errorInterceptor])),
     provideAnimationsAsync(),
+    provideToastr({
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+    }),
     providePrimeNG({
       theme: {
         preset: DadTheme,
@@ -90,6 +117,12 @@ export const appConfig: ApplicationConfig = {
       provide: APP_INITIALIZER,
       useFactory: keycloakInitFactory,
       deps: [KeycloakService],
+      multi: true,
+    },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: appInitFactory,
+      deps: [ConfigurationService, I18nService, CompanyService],
       multi: true,
     },
     MessageService,

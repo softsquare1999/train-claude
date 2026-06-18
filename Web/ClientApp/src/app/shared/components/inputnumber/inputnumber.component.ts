@@ -50,21 +50,20 @@ let _uid = 0;
   `,
 })
 export class InputNumberComponent implements ControlValueAccessor, DoCheck {
-  /** Label แสดงเหนือ input */
   @Input() label = '';
-  /** 'decimal' = ตัวเลข (integer หรือ decimal) | 'currency' = สกุลเงิน */
+  /** 'decimal' = number value (integer or decimal) | 'currency' = monetary value */
   @Input() mode: 'decimal' | 'currency' = 'decimal';
-  /** เปิด/ปิดทศนิยม (ใช้เมื่อ mode='decimal') */
+  /** Enable decimal places (when mode='decimal') */
   @Input() decimal = false;
-  /** จำนวนทศนิยม (ใช้เมื่อ decimal=true) */
+  /** Number of decimal digits (when decimal=true) */
   @Input() fractionDigits = 2;
-  /** รหัสสกุลเงิน ISO 4217 (ใช้เมื่อ mode='currency') */
+  /** ISO 4217 currency code (when mode='currency') */
   @Input() currency = 'THB';
-  /** แสดงสกุลเงินด้วย symbol / code / name */
+  /** Currency display format: symbol, code, or name */
   @Input() currencyDisplay: 'symbol' | 'code' | 'name' = 'symbol';
-  /** Locale สำหรับ format ตัวเลข */
+  /** Locale for number formatting */
   @Input() locale = 'th-TH';
-  /** แสดง comma คั่นหลักพัน */
+  /** Show thousands separator */
   @Input() useGrouping = true;
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }
 

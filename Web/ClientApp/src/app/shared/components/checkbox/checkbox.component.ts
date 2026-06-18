@@ -39,9 +39,9 @@ let _uid = 0;
   `,
 })
 export class CheckboxComponent implements ControlValueAccessor, DoCheck {
-  /** Label แสดงเหนือ checkbox (field group label) */
+  /** Label displayed above the checkbox group */
   @Input() label = '';
-  /** ข้อความแสดงข้างๆ checkbox */
+  /** Text displayed next to the checkbox */
   @Input() checkboxLabel = '';
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }
 

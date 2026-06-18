@@ -4,6 +4,7 @@ export const environment: Environment = {
   production: true,
   skipAuth: false,
   apiUrl: '/api',
+  reportUrl: '/report',
   keycloak: {
     url: 'https://auth.dad-rental.com',
     realm: 'dad-rental',
