@@ -1,0 +1,30 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+*.cache
+*.nupkg
+*.snupkg
+**/appsettings.Production.json
+
+## Angular / Node
+node_modules/
+dist/
+.angular/
+*.js.map
+
+## Environment
+.env
+.env.*
+!.env.example
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Docker
+docker/dot_env

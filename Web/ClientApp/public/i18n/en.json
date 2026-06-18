@@ -1,0 +1,37 @@
+{
+  "COMMON": {
+    "add": "Add",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back",
+    "search": "Search",
+    "active": "Active",
+    "action": "Action",
+    "pleaseSelect": "Please Select",
+    "noData": "No data found",
+    "confirmDelete": "Are you sure you want to delete this record?",
+    "confirmLeave": "Data has not been saved. Do you want to leave this page?",
+    "saveSuccess": "Saved successfully",
+    "deleteSuccess": "Deleted successfully",
+    "error": "An error occurred. Please try again.",
+    "required": "This field is required",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "EREMT09": {
+    "title": "Menu Management",
+    "menuCode": "Menu Code",
+    "menuName": "Menu Name",
+    "parentMenu": "Parent Menu",
+    "icon": "Icon",
+    "routePath": "Route Path",
+    "sortOrder": "Sort Order",
+    "active": "Active",
+    "searchPlaceholder": "Search menu code or name...",
+    "detail": "Menu Detail",
+    "menuNames": "Menu Names (Multilingual)",
+    "addTitle": "Add New Menu",
+    "editTitle": "Edit Menu"
+  }
+}
