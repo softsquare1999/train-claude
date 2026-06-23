@@ -1,0 +1,9 @@
+export { DemoActionButtonsTabComponent } from './action-buttons/action-buttons-tab.component';
+export { DemoComponentButtonTabComponent } from './component-button/component-button-tab.component';
+export { DemoDataTabComponent } from './data/data-tab.component';
+export { DemoFormTabComponent } from './form/form-tab.component';
+export { DemoMediaTabComponent } from './media/media-tab.component';
+export { DemoMiscTabComponent } from './misc/misc-tab.component';
+export { DemoNavTabComponent } from './nav/nav-tab.component';
+export { DemoOverlayTabComponent } from './overlay/overlay-tab.component';
+export { DemoPanelTabComponent } from './panel/panel-tab.component';

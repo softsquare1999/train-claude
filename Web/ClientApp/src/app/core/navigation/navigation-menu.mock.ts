@@ -16,6 +16,9 @@ export const NAVIGATION_MENU_MOCK: NavigationMenuRecord[] = [
   { menuCode: 'SIDE_DEMO', menuName: 'Demo', sortOrder: 1, active: true, displayZone: 'SIDE', menuIcon: 'pi pi-palette' },
   // ── Sidebar — Demo ──
   { menuCode: 'SIDE_DEMO', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO', routePath: '/demo', sortOrder: 1, active: true, displayZone: 'SIDE' },
+  { menuCode: 'SIDE_DEMO_01', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO01 - Master Data', routePath: '/demo/master', sortOrder: 2, active: true, displayZone: 'SIDE' },
+  { menuCode: 'SIDE_DEMO_02', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO02 - Transaction Data', routePath: '/demo/transaction', sortOrder: 3, active: true, displayZone: 'SIDE' },
+
   // { menuCode: 'SIDE_DEMO_01', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO01 - รายงานตัวอย่าง', routePath: '/demo/demo01', sortOrder: 2, active: true, displayZone: 'SIDE' },
 
   // ── Sidebar — Dashboard ──

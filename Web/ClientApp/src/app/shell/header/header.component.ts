@@ -14,6 +14,7 @@ import { MenuItem } from 'primeng/api';
 import { AuthService } from '../../core/authentication/auth.service';
 import { NavigationMenuService } from '../../core/navigation/navigation-menu.service';
 import { I18nService, SupportedLanguage } from '../../core/i18n/i18n.service';
+import { LayoutService } from '../../core/layout/layout.service';
 
 interface LangOption {
   code: SupportedLanguage;
@@ -28,6 +29,16 @@ interface LangOption {
     <header class="dad-top-header">
       <div class="dad-top-header__inner">
         <div class="dad-top-header__brand">
+          <button
+            type="button"
+            class="dad-top-header__icon-btn dad-top-header__menu-toggle"
+            [attr.aria-pressed]="sidebarCollapsed()"
+            [title]="sidebarCollapsed() ? 'ขยายเมนู' : 'ย่อเมนู'"
+            aria-label="เปิด-ปิดเมนูด้านข้าง"
+            (click)="toggleSidebar()"
+          >
+            <i class="pi pi-bars"></i>
+          </button>
           <div class="dad-top-header__logo-wrap">
             <img src="images/logo.png" alt="DAD Logo" class="dad-top-header__logo" />
           </div>
@@ -108,6 +119,9 @@ export class HeaderComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly navMenu = inject(NavigationMenuService);
   private readonly i18n = inject(I18nService);
+  private readonly layout = inject(LayoutService);
+
+  readonly sidebarCollapsed = this.layout.sidebarCollapsed;
 
   topMenus = this.navMenu.getTopMenus();
   username = this.auth.getUsername() ?? 'สมชาย ไทย';
@@ -145,6 +159,14 @@ export class HeaderComponent implements OnInit {
       // no-op — lang state from I18nService
     } catch (error) {
       console.error('[HeaderComponent] ngOnInit error:', error);
+    }
+  }
+
+  toggleSidebar(): void {
+    try {
+      this.layout.toggleSidebar();
+    } catch (error) {
+      console.error('[HeaderComponent] toggleSidebar error:', error);
     }
   }
 

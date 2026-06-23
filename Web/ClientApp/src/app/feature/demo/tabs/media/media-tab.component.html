@@ -1,0 +1,30 @@
+<div class="grid gap-md">
+
+  <!-- Carousel -->
+  <app-card header="Carousel" icon="pi pi-images">
+    <p-carousel [value]="carouselItems" [numVisible]="2" [numScroll]="1" [circular]="true">
+      <ng-template pTemplate="item" let-item>
+        <div class="m-1 border border-[#dce4ea] rounded-md overflow-hidden">
+          <img [src]="item.image" [alt]="item.name" class="w-full h-40 object-cover" />
+          <div class="p-2 font-bold text-primary">{{ item.name }}</div>
+        </div>
+      </ng-template>
+    </p-carousel>
+  </app-card>
+
+  <!-- Image / Galleria -->
+  <div class="form-grid-2">
+    <app-card header="Image (Preview)" icon="pi pi-image">
+      <p-image src="https://primefaces.org/cdn/primeng/images/demo/nature/nature1.jpg" alt="ตัวอย่างรูป" width="200" [preview]="true" styleClass="block" />
+      <p class="text-xs text-[#64727c] mt-2">คลิกรูปเพื่อขยายดู</p>
+    </app-card>
+
+    <app-card header="Galleria" icon="pi pi-th-large">
+      <p-galleria [value]="galleriaImages" [numVisible]="3" [style]="{'max-width':'400px'}" [showThumbnails]="true">
+        <ng-template pTemplate="item" let-item><img [src]="item.src" [alt]="item.alt" class="w-full h-[200px] object-cover" /></ng-template>
+        <ng-template pTemplate="thumbnail" let-item><img [src]="item.src" [alt]="item.alt" class="w-[60px] h-10 object-cover" /></ng-template>
+      </p-galleria>
+    </app-card>
+  </div>
+
+</div>

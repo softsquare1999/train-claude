@@ -1,4 +1,4 @@
-﻿import { Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { demo01Resolver } from './demo01/demo01.resolver';
 
 export const DEMO_ROUTES: Routes = [
@@ -6,6 +6,11 @@ export const DEMO_ROUTES: Routes = [
     path: '',
     loadComponent: () =>
       import('./demo.component').then((m) => m.DemoComponent),
+  },
+  {
+    path: 'master',
+    loadComponent: () =>
+      import('./demo-master/demo-master.component').then((m) => m.DemoMasterComponent),
   },
   {
     path: 'demo01',

@@ -1,0 +1,57 @@
+<div class="grid gap-md">
+
+  <!-- Toast / Message -->
+  <app-card header="Toast · Message (inline)" icon="pi pi-bell">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-button label="Success" severity="success" icon="pi pi-check" (onClick)="toast('success','บันทึกข้อมูลสำเร็จ')" />
+      <p-button label="Info" severity="info" icon="pi pi-info-circle" (onClick)="toast('info','มีข้อมูลใหม่')" />
+      <p-button label="Warning" severity="warn" icon="pi pi-exclamation-triangle" (onClick)="toast('warn','กรุณาตรวจสอบ')" />
+      <p-button label="Error" severity="danger" icon="pi pi-times-circle" (onClick)="toast('error','เกิดข้อผิดพลาด')" />
+    </div>
+    <div class="flex flex-col gap-2">
+      <p-message severity="success" text="บันทึกข้อมูลเรียบร้อยแล้ว" [closable]="true" />
+      <p-message severity="info" text="ระบบกำลังประมวลผล กรุณารอสักครู่" [closable]="true" />
+      <p-message severity="warn" text="ข้อมูลยังไม่ครบถ้วน กรุณาตรวจสอบ" [closable]="true" />
+      <p-message severity="error" text="ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้" [closable]="true" />
+    </div>
+  </app-card>
+
+  <!-- Dialog / ConfirmDialog -->
+  <app-card header="Dialog · ConfirmDialog" icon="pi pi-window-maximize">
+    <div class="flex gap-2 flex-wrap">
+      <p-button label="เปิด Dialog" icon="pi pi-external-link" (onClick)="dialogVisible=true" />
+      <p-button label="Confirm (ลบ)" severity="danger" [outlined]="true" icon="pi pi-trash" (onClick)="showConfirm()" />
+    </div>
+
+    <p-dialog header="ชื่อ Dialog" [(visible)]="dialogVisible" [modal]="true" [draggable]="false" styleClass="modal-lg">
+      <p class="text-[#64727c] m-0">เนื้อหาใน Dialog สามารถใส่ form หรือข้อมูลได้</p>
+      <ng-template pTemplate="footer">
+        <p-button label="ยกเลิก" severity="secondary" [outlined]="true" (onClick)="dialogVisible=false" />
+        <p-button label="ยืนยัน" (onClick)="dialogVisible=false; toast('success','ยืนยันแล้ว')" />
+      </ng-template>
+    </p-dialog>
+  </app-card>
+
+  <!-- Drawer / Popover / Tooltip -->
+  <app-card header="Drawer · Popover · Tooltip" icon="pi pi-bars">
+    <div class="flex gap-2 flex-wrap items-center">
+      <p-button label="เปิด Drawer" icon="pi pi-bars" (onClick)="drawerVisible=true" />
+
+      <p-button label="Popover" icon="pi pi-info-circle" severity="info" (click)="pop.toggle($event)" />
+      <p-popover #pop>
+        <div class="p-2 max-w-[200px] text-[13px] text-[#64727c]">นี่คือ Popover แสดงข้อมูลเพิ่มเติม</div>
+      </p-popover>
+
+      <p-button label="Hover ดู Tooltip" severity="secondary" pTooltip="นี่คือ Tooltip ข้อมูลเพิ่มเติม" tooltipPosition="top" />
+      <p-button icon="pi pi-question-circle" [rounded]="true" severity="secondary" pTooltip="ช่วยเหลือ" tooltipPosition="right" />
+    </div>
+
+    <p-drawer header="ชื่อ Drawer" [(visible)]="drawerVisible" position="right" [style]="{'width':'320px'}">
+      <p class="text-[#64727c]">เนื้อหาใน Drawer (Sidebar)</p>
+      <ng-template pTemplate="footer">
+        <p-button label="ปิด" class="w-full" [outlined]="true" (onClick)="drawerVisible=false" />
+      </ng-template>
+    </p-drawer>
+  </app-card>
+
+</div>

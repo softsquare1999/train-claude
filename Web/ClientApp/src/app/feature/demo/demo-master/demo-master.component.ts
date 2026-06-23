@@ -1,0 +1,209 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { TableModule } from 'primeng/table';
+import { MenuModule } from 'primeng/menu';
+import { MenuItem, MessageService } from 'primeng/api';
+
+
+import {
+  CardComponent,
+  DatePickerComponent,
+  PageHeaderComponent,
+  SelectComponent,
+  TableDefaultsDirective,
+  TextboxComponent,
+} from '../../../shared/components';
+import {
+  DEMO_MASTER_MOCK_ROWS,
+  DEMO_MASTER_REF_REQUESTS,
+  DEMO_MASTER_SERVICE_TYPES,
+  DEMO_MASTER_STATUSES,
+  DemoMasterRow,
+  DemoMasterSearchForm,
+} from './demo-master.interface';
+
+@Component({
+  selector: 'app-demo-master',
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    ButtonModule,
+    TableModule,
+    MenuModule,
+    CardComponent,
+    PageHeaderComponent,
+    SelectComponent,
+    DatePickerComponent,
+    TableDefaultsDirective,
+    TextboxComponent,
+  ],
+  templateUrl: './demo-master.component.html',
+})
+export class DemoMasterComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly messageService = inject(MessageService, { optional: true });
+
+  searchForm!: FormGroup;
+  tableData: DemoMasterRow[] = [];
+
+  selectedRow?: DemoMasterRow;
+  readonly rowMenuItems: MenuItem[] = [
+    { label: 'ดูประวัติ', icon: 'pi pi-history', command: () => this.rowAction('ดูประวัติ') },
+    { label: 'พิมพ์เอกสาร', icon: 'pi pi-print', command: () => this.rowAction('พิมพ์เอกสาร') },
+    { label: 'ดาวน์โหลด', icon: 'pi pi-download', command: () => this.rowAction('ดาวน์โหลด') },
+  ];
+
+  readonly serviceTypeOptions = DEMO_MASTER_SERVICE_TYPES;
+  readonly refRequestOptions = DEMO_MASTER_REF_REQUESTS;
+  readonly statusOptions = DEMO_MASTER_STATUSES;
+
+  private allRows = DEMO_MASTER_MOCK_ROWS;
+
+  ngOnInit(): void {
+    try {
+      this.buildForm();
+      this.tableData = [...this.allRows];
+    } catch (error) {
+      console.error('DemoMasterComponent.ngOnInit failed', error);
+    }
+  }
+
+  buildForm(): void {
+    try {
+      this.searchForm = this.fb.group<DemoMasterSearchForm>({
+        serviceType: null,
+        requestDate: null,
+        requestNo: '',
+        refRequestNo: null,
+        requestStatus: null,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.buildForm failed', error);
+      throw error;
+    }
+  }
+
+  search(): void {
+    try {
+      const criteria = this.searchForm.getRawValue() as DemoMasterSearchForm;
+      this.tableData = this.allRows.filter((row) => this.matchesCriteria(row, criteria));
+      if (this.tableData.length === 0) {
+        this.messageService?.add({
+          severity: 'warn',
+          summary: 'ไม่พบข้อมูล',
+          detail: 'ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา',
+          life: 3000,
+        });
+      }
+    } catch (error) {
+      console.error('DemoMasterComponent.search failed', error);
+    }
+  }
+
+  clear(): void {
+    try {
+      this.searchForm.reset({
+        serviceType: null,
+        requestDate: null,
+        refRequestNo: null,
+        requestStatus: null,
+      });
+      this.tableData = [...this.allRows];
+    } catch (error) {
+      console.error('DemoMasterComponent.clear failed', error);
+    }
+  }
+
+  viewDetail(row: DemoMasterRow): void {
+    try {
+      this.messageService?.add({
+        severity: 'info',
+        summary: row.requestNo,
+        detail: `${row.serviceType} — ${row.statusLabel}`,
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.viewDetail failed', error);
+    }
+  }
+
+  editRow(row: DemoMasterRow): void {
+    try {
+      this.messageService?.add({
+        severity: 'info',
+        summary: 'แก้ไข',
+        detail: `แก้ไขคำขอ ${row.requestNo}`,
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.editRow failed', error);
+    }
+  }
+
+  rowAction(action: string): void {
+    try {
+      this.messageService?.add({
+        severity: 'info',
+        summary: action,
+        detail: this.selectedRow ? `${action} — ${this.selectedRow.requestNo}` : action,
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.rowAction failed', error);
+    }
+  }
+
+  deleteRow(row: DemoMasterRow): void {
+    try {
+      this.tableData = this.tableData.filter((r) => r.requestNo !== row.requestNo);
+      this.messageService?.add({
+        severity: 'success',
+        summary: 'ลบข้อมูล',
+        detail: `ลบคำขอ ${row.requestNo} แล้ว`,
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.deleteRow failed', error);
+    }
+  }
+
+  private matchesCriteria(row: DemoMasterRow, criteria: DemoMasterSearchForm): boolean {
+    try {
+      if (criteria.refRequestNo && row.requestNo !== criteria.refRequestNo) {
+        return false;
+      }
+      if (criteria.requestStatus && row.requestStatus !== criteria.requestStatus) {
+        return false;
+      }
+      if (criteria.serviceType) {
+        const typeLabel = this.serviceTypeOptions.find((o) => o.value === criteria.serviceType)?.label;
+        if (typeLabel && row.serviceType !== typeLabel) {
+          return false;
+        }
+      }
+      if (criteria.requestDate) {
+        const formatted = this.formatDate(criteria.requestDate);
+        if (row.requestDate !== formatted) {
+          return false;
+        }
+      }
+      return true;
+    } catch (error) {
+      console.error('DemoMasterComponent.matchesCriteria failed', error);
+      return false;
+    }
+  }
+
+  private formatDate(value: Date): string {
+    try {
+      const day = String(value.getDate()).padStart(2, '0');
+      const month = String(value.getMonth() + 1).padStart(2, '0');
+      const year = value.getFullYear();
+      return `${day}/${month}/${year}`;
+    } catch (error) {
+      console.error('DemoMasterComponent.formatDate failed', error);
+      return '';
+    }
+  }
+}

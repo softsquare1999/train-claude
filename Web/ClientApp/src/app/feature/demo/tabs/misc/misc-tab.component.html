@@ -1,0 +1,125 @@
+<div class="grid gap-md">
+
+  <!-- Status / Tag / Badge / Chip -->
+  <app-card header="Status · Tag · Badge · Chip" icon="pi pi-tags">
+    <p class="font-bold mb-2">Status Badges (DAD Standard)</p>
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span class="status status-draft">แบบร่าง</span>
+      <span class="status status-pending">รออนุมัติ</span>
+      <span class="status status-waiting">รอชำระ</span>
+      <span class="status status-wait-doc">รอเอกสาร</span>
+      <span class="status status-approved">อนุมัติแล้ว</span>
+      <span class="status status-active">ใช้งาน</span>
+      <span class="status status-rejected">ไม่อนุมัติ</span>
+      <span class="status status-inactive">ไม่ใช้งาน</span>
+    </div>
+    <p-divider />
+    <p class="font-bold mb-2">p-tag</p>
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-tag value="ใช้งาน" severity="success" />
+      <p-tag value="รอ" severity="warn" />
+      <p-tag value="ยกเลิก" severity="danger" />
+      <p-tag value="ข้อมูล" severity="info" />
+      <p-tag value="ทั่วไป" severity="secondary" />
+      <p-tag value="Rounded" [rounded]="true" />
+      <p-tag value="with Icon" severity="success" icon="pi pi-check" />
+    </div>
+    <p-divider />
+    <p class="font-bold mb-2">p-badge (on button)</p>
+    <div class="flex flex-wrap gap-4 items-center mb-4">
+      <p-button label="แจ้งเตือน" pBadge value="5" />
+      <p-button icon="pi pi-bell" [rounded]="true" pBadge value="3" badgeSeverity="danger" />
+      <p-button icon="pi pi-envelope" severity="secondary" pBadge value="12" />
+    </div>
+    <p-divider />
+    <p class="font-bold mb-2">p-chip</p>
+    <div class="flex flex-wrap gap-2">
+      <p-chip label="Angular" />
+      <p-chip label="PrimeNG" icon="pi pi-star" />
+      <p-chip label="Tailwind" [removable]="true" />
+      <p-chip label="TypeScript" icon="pi pi-code" [removable]="true" />
+    </div>
+  </app-card>
+
+  <!-- Avatar -->
+  <app-card header="Avatar · AvatarGroup" icon="pi pi-user">
+    <div class="flex flex-wrap gap-4 items-center mb-4">
+      <p-avatar label="ส" size="normal" />
+      <p-avatar label="AB" size="large" styleClass="bg-primary text-white" />
+      <p-avatar label="CD" size="xlarge" shape="circle" styleClass="bg-secondary-gold text-white" />
+      <p-avatar icon="pi pi-user" size="large" shape="circle" />
+      <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="large" shape="circle" />
+    </div>
+    <p class="font-bold mb-2">AvatarGroup</p>
+    <p-avatargroup>
+      <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" size="large" shape="circle" />
+      <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" size="large" shape="circle" />
+      <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" size="large" shape="circle" />
+      <p-avatar label="+3" size="large" shape="circle" styleClass="bg-primary text-white" />
+    </p-avatargroup>
+  </app-card>
+
+  <!-- Progress -->
+  <app-card header="ProgressBar · ProgressSpinner · MeterGroup" icon="pi pi-chart-bar">
+    <p class="font-bold mb-2">ProgressBar</p>
+    <div class="flex flex-col gap-2.5 mb-4">
+      <p-progressbar [value]="25" />
+      <p-progressbar [value]="50" severity="success" />
+      <p-progressbar [value]="80" severity="warn" />
+      <p-progressbar mode="indeterminate" [style]="{'height':'6px'}" />
+    </div>
+    <p class="font-bold mb-2">MeterGroup</p>
+    <p-metergroup [value]="meterItems" labelPosition="end" [max]="100" />
+    <p class="font-bold mt-4 mb-2">ProgressSpinner</p>
+    <p-progressspinner [style]="{'width':'50px','height':'50px'}" />
+  </app-card>
+
+  <!-- Skeleton -->
+  <app-card header="Skeleton (Loading State)" icon="pi pi-spin pi-spinner">
+    <div class="flex flex-col gap-3">
+      @for (i of [1,2,3]; track i) {
+        <div class="flex items-center gap-3 py-2 border-b border-[#f0f0f0]">
+          <p-skeleton shape="circle" size="2.5rem" />
+          <div class="flex-1 flex flex-col gap-1.5">
+            <p-skeleton width="60%" height="1rem" />
+            <p-skeleton width="40%" height="0.75rem" />
+          </div>
+          <p-skeleton width="80px" height="1.5rem" borderRadius="999px" />
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- Inplace / BlockUI -->
+  <app-card header="Inplace · BlockUI" icon="pi pi-bolt">
+    <div class="form-grid-2">
+      <div>
+        <p class="font-bold mb-2">Inplace (คลิกเพื่อแก้ไข)</p>
+        <p-inplace closable>
+          <ng-template pTemplate="display"><span class="text-primary cursor-pointer underline">คลิกเพื่อแก้ไขข้อความ</span></ng-template>
+          <ng-template pTemplate="content"><input pInputText [(ngModel)]="textValue" class="w-full" /></ng-template>
+        </p-inplace>
+      </div>
+      <div>
+        <p class="font-bold mb-2">BlockUI (ล็อคหน้า 3 วิ)</p>
+        <p-blockui [blocked]="panelBlocked">
+          <div class="border border-[#dce4ea] rounded p-4 text-center text-[#64727c]">เนื้อหาที่จะถูกล็อค</div>
+        </p-blockui>
+        <p-button label="Block 3 วิ" size="small" severity="secondary" class="mt-sm" (onClick)="toggleBlock()" />
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Icons -->
+  <app-card header="PrimeIcons Reference" icon="pi pi-star">
+    <div class="flex flex-wrap gap-3">
+      @for (icon of icons; track icon) {
+        <div class="flex flex-col items-center gap-1 w-16" [title]="'pi '+icon">
+          <i [class]="'pi ' + icon + ' text-xl text-[#39454f]'"></i>
+          <span class="text-[10px] text-[#a0a7ad] text-center break-all leading-tight">{{ icon }}</span>
+        </div>
+      }
+    </div>
+  </app-card>
+
+</div>

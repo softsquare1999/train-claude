@@ -1,0 +1,91 @@
+<app-page-header title="คำขอรับบริการหรือคำร้องต่างๆ" [showActions]="false" [showFavorite]="true" />
+
+<div class="flex flex-col gap-3">
+  <app-card header="ค้นหา" [collapsible]="true">
+    <form [formGroup]="searchForm" (ngSubmit)="search()">
+      <div class="form-grid-2 gap-y-5 gap-x-lg items-end">
+        <app-select formControlName="serviceType" label="ประเภทบริการ" [options]="serviceTypeOptions"
+          placeholder="กรุณาเลือก" />
+        <app-textbox formControlName="requestNo" label="เลขที่คำขอ"
+          placeholder="กรุณาเลือก" />
+        <app-datepicker formControlName="requestDate" label="วันที่แจ้งคำขอรับบริการ" placeholder="กรุณาเลือกวันที่" />
+        <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions"
+          placeholder="กรุณาเลือก" />
+        <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
+          placeholder="กรุณาเลือก" />
+        <div class="flex justify-end items-center w-full">
+          <p-button type="submit" label="ค้นหา" icon="pi pi-search" />
+        </div>
+        <div class="flex justify-start items-center w-full">
+          <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />
+        </div>
+      </div>
+    </form>
+  </app-card>
+
+  <app-card header="รายละเอียด" [collapsible]="true">
+    <p-table appTable [value]="tableData" [paginator]="true">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="requestNo" class="w-[160px] text-center">เลขที่คำขอ
+            <p-sortIcon field="requestNo" />
+          </th>
+          <th pSortableColumn="serviceType" class="text-center">ประเภทบริการ
+            <p-sortIcon field="serviceType" />
+          </th>
+          <th pSortableColumn="requestDate" class="w-[220px] text-center">วันที่แจ้งคำขอรับบริการ
+            <p-sortIcon field="requestDate" />
+          </th>
+          <th pSortableColumn="active" class="w-[180px] text-center">สถานะ
+            <p-sortIcon field="active" />
+          </th>
+          <th pSortableColumn="requestStatus" class="w-[180px] text-center">สถานะคำขอ
+            <p-sortIcon field="requestStatus" />
+          </th>
+          <th class="w-[140px] text-center">จัดการ</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td class="text-start">
+            <a class="text-primary font-semibold">{{
+              row.requestNo }}</a>
+          </td>
+          <td class="text-start">{{ row.serviceType }}</td>
+          <td class="text-center">{{ row.requestDate }}</td>
+          <td class="text-center">
+            @if (row.active) {
+              <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
+            }
+          </td>
+          <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
+          <td class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5">
+              <button type="button" title="ดูรายละเอียด" aria-label="ดูรายละเอียด"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="viewDetail(row)">
+                <i class="pi pi-eye"></i>
+              </button>
+              <button type="button" title="แก้ไข" aria-label="แก้ไข"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="editRow(row)">
+                <i class="pi pi-pencil"></i>
+              </button>
+              <button type="button" title="เพิ่มเติม" aria-label="เพิ่มเติม"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="selectedRow = row; rowMenu.toggle($event)">
+                <i class="pi pi-ellipsis-v"></i>
+              </button>
+              <button type="button" title="ลบ" aria-label="ลบ"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#f2c5c5] bg-[#fff5f5] text-[#d32f2f] hover:bg-[#fde8e8] hover:border-[#d32f2f] transition-colors cursor-pointer"
+                (click)="deleteRow(row)">
+                <i class="pi pi-trash"></i>
+              </button>
+              <p-menu #rowMenu [model]="rowMenuItems" [popup]="true" appendTo="body" />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </app-card>
+</div>

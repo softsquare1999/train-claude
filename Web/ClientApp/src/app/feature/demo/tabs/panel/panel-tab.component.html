@@ -1,0 +1,135 @@
+<div class="grid gap-md">
+
+  <!-- Accordion -->
+  <app-card header="Accordion" icon="pi pi-chevron-down">
+    <p-accordion [multiple]="true">
+      <p-accordion-panel value="0">
+        <p-accordion-header>ข้อมูลส่วนตัว</p-accordion-header>
+        <p-accordion-content>
+          <div class="form-grid-2">
+            <div class="field">
+              <label>ชื่อ-นามสกุล <span class="required">*</span></label>
+              <input pInputText [(ngModel)]="textValue" class="w-full" />
+            </div>
+            <div class="field">
+              <label>เบอร์โทร</label>
+              <p-inputmask [(ngModel)]="maskValue" mask="999-999-9999" class="w-full" />
+            </div>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <p-accordion-panel value="1">
+        <p-accordion-header>ที่อยู่</p-accordion-header>
+        <p-accordion-content>
+          <div class="field">
+            <label>ที่อยู่</label>
+            <textarea pTextarea [(ngModel)]="textValue" rows="3" class="w-full"></textarea>
+          </div>
+        </p-accordion-content>
+      </p-accordion-panel>
+    </p-accordion>
+  </app-card>
+
+  <!-- Stepper -->
+  <app-card header="Stepper" icon="pi pi-list-check">
+    <p-stepper [value]="1">
+      <p-step-list>
+        <p-step [value]="1">ข้อมูลทั่วไป</p-step>
+        <p-step [value]="2">เอกสาร</p-step>
+        <p-step [value]="3">ยืนยัน</p-step>
+      </p-step-list>
+      <p-step-panels>
+        <p-step-panel [value]="1">
+          <ng-template pTemplate="content" let-activateCallback="activateCallback">
+            <p class="text-[#64727c]">กรอกข้อมูลทั่วไป</p>
+            <p-button label="ถัดไป" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+          </ng-template>
+        </p-step-panel>
+        <p-step-panel [value]="2">
+          <ng-template pTemplate="content" let-activateCallback="activateCallback">
+            <p class="text-[#64727c]">แนบเอกสาร</p>
+            <div class="flex gap-2">
+              <p-button label="ย้อนกลับ" severity="secondary" [outlined]="true" (onClick)="activateCallback(1)" />
+              <p-button label="ถัดไป" iconPos="right" icon="pi pi-arrow-right" (onClick)="activateCallback(3)" />
+            </div>
+          </ng-template>
+        </p-step-panel>
+        <p-step-panel [value]="3">
+          <ng-template pTemplate="content" let-activateCallback="activateCallback">
+            <p class="text-[#64727c]">ยืนยันและส่ง</p>
+            <div class="flex gap-2">
+              <p-button label="ย้อนกลับ" severity="secondary" [outlined]="true" (onClick)="activateCallback(2)" />
+              <p-button label="ยืนยัน" icon="pi pi-check" (onClick)="toast('success','ส่งแล้ว')" />
+            </div>
+          </ng-template>
+        </p-step-panel>
+      </p-step-panels>
+    </p-stepper>
+  </app-card>
+
+  <!-- Toolbar -->
+  <app-card header="Toolbar" icon="pi pi-bars">
+    <p-toolbar>
+      <ng-template pTemplate="start">
+        <div class="flex gap-2">
+          <p-button label="ใหม่" icon="pi pi-plus" />
+          <p-button label="บันทึก" icon="pi pi-save" />
+        </div>
+      </ng-template>
+      <ng-template pTemplate="center"><span class="font-bold text-primary">ชื่อฟอร์ม / หน้า</span></ng-template>
+      <ng-template pTemplate="end"><p-button label="พิมพ์" icon="pi pi-print" severity="info" /></ng-template>
+    </p-toolbar>
+  </app-card>
+
+  <!-- Panel / Fieldset -->
+  <div class="form-grid-2">
+    <app-card header="Panel (toggleable)" icon="pi pi-window-maximize">
+      <p-panel header="ชื่อ Panel" [toggleable]="true">
+        <p class="text-[#64727c] m-0">เนื้อหาใน Panel — คลิก header เพื่อซ่อน/แสดง</p>
+      </p-panel>
+    </app-card>
+
+    <app-card header="Fieldset (toggleable)" icon="pi pi-bookmark">
+      <p-fieldset legend="ข้อมูลเพิ่มเติม" [toggleable]="true">
+        <div class="field">
+          <label>ชื่อ-นามสกุล</label>
+          <input pInputText [(ngModel)]="textValue" class="w-full" />
+        </div>
+      </p-fieldset>
+    </app-card>
+  </div>
+
+  <!-- Splitter -->
+  <app-card header="Splitter (drag เพื่อปรับขนาด)" icon="pi pi-table">
+    <p-splitter [style]="{'height':'180px'}">
+      <ng-template pTemplate="panel"><div class="p-4 text-[#64727c] h-full">แผงซ้าย</div></ng-template>
+      <ng-template pTemplate="panel"><div class="p-4 text-[#64727c] h-full">แผงขวา</div></ng-template>
+    </p-splitter>
+  </app-card>
+
+  <!-- ScrollPanel -->
+  <app-card header="ScrollPanel" icon="pi pi-arrows-v">
+    <p-scrollpanel [style]="{'width':'100%','height':'150px'}">
+      <div class="p-2 leading-loose text-[#64727c]">
+        @for (i of [1,2,3,4,5,6,7,8,9,10]; track i) {
+          <div>รายการที่ {{ i }} — ScrollPanel จะแสดง scrollbar เมื่อเนื้อหาเกินพื้นที่</div>
+        }
+      </div>
+    </p-scrollpanel>
+  </app-card>
+
+  <!-- Steps -->
+  <app-card header="Steps (Wizard Navigation)" icon="pi pi-list-check">
+    <p-steps [model]="stepsItems" [activeIndex]="stepsActiveIndex" [readonly]="false" (activeIndexChange)="stepsActiveIndex=$event" />
+    <div class="p-4 bg-[#f3f7f9] rounded-md text-[#64727c] mt-4 text-sm">
+      ขั้นตอนที่ {{ stepsActiveIndex + 1 }} / {{ stepsItems.length }}: <strong>{{ stepsItems[stepsActiveIndex]?.label }}</strong>
+    </div>
+    <div class="flex gap-2 mt-3">
+      <p-button label="ย้อนกลับ" icon="pi pi-arrow-left" severity="secondary" [outlined]="true"
+        [disabled]="stepsActiveIndex === 0" (onClick)="stepsActiveIndex = stepsActiveIndex - 1" />
+      <p-button label="ถัดไป" icon="pi pi-arrow-right" iconPos="right"
+        [disabled]="stepsActiveIndex === stepsItems.length - 1" (onClick)="stepsActiveIndex = stepsActiveIndex + 1" />
+    </div>
+  </app-card>
+
+</div>

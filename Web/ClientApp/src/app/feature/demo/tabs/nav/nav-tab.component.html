@@ -1,0 +1,29 @@
+<div class="grid gap-md">
+
+  <app-card header="Breadcrumb" icon="pi pi-angle-right">
+    <p-breadcrumb [model]="breadcrumbItems" [home]="{ icon:'pi pi-home', routerLink:'/' }" />
+  </app-card>
+
+  <app-card header="Menubar (Horizontal)" icon="pi pi-bars">
+    <p-menubar [model]="menubarItems" />
+  </app-card>
+
+  <div class="form-grid-2">
+    <app-card header="Menu (Popup)" icon="pi pi-list">
+      <p-button label="เมนู" icon="pi pi-bars" (click)="mainMenu.toggle($event)" />
+      <p-menu #mainMenu [model]="menuItems" [popup]="true" />
+    </app-card>
+
+    <app-card header="ContextMenu" icon="pi pi-ellipsis-v">
+      <div class="border border-dashed border-[#ced9e0] rounded p-3 text-center text-[#64727c] text-[13px]" (contextmenu)="cm.show($event)">
+        คลิกขวาเพื่อเปิด Context Menu
+      </div>
+      <p-contextmenu #cm [model]="contextMenuItems" [global]="false" />
+    </app-card>
+  </div>
+
+  <app-card header="PanelMenu (Accordion Menu)" icon="pi pi-sitemap">
+    <p-panelmenu [model]="panelMenuItems" [style]="{'width':'320px'}" />
+  </app-card>
+
+</div>

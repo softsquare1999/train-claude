@@ -1,0 +1,124 @@
+<div class="grid gap-md">
+
+  <app-card header="Button — Severity" icon="pi pi-mouse">
+    <div class="flex flex-wrap gap-2 mb-3">
+      <p-button label="Primary" />
+      <p-button label="Secondary" severity="secondary" />
+      <p-button label="Success" severity="success" />
+      <p-button label="Info" severity="info" />
+      <p-button label="Warning" severity="warn" />
+      <p-button label="Danger" severity="danger" />
+      <p-button label="Contrast" severity="contrast" />
+      <p-button label="Disabled" [disabled]="true" />
+    </div>
+    <p-divider />
+    <p class="font-bold mb-2">Outlined</p>
+    <div class="flex flex-wrap gap-2 mb-3">
+      <p-button label="Primary" [outlined]="true" />
+      <p-button label="Secondary" severity="secondary" [outlined]="true" />
+      <p-button label="Success" severity="success" [outlined]="true" />
+      <p-button label="Info" severity="info" [outlined]="true" />
+      <p-button label="Warning" severity="warn" [outlined]="true" />
+      <p-button label="Danger" severity="danger" [outlined]="true" />
+    </div>
+    <p-divider />
+    <p class="font-bold mb-2">Text</p>
+    <div class="flex flex-wrap gap-2">
+      <p-button label="Primary" [text]="true" />
+      <p-button label="Secondary" severity="secondary" [text]="true" />
+      <p-button label="Success" severity="success" [text]="true" />
+      <p-button label="Danger" severity="danger" [text]="true" />
+    </div>
+  </app-card>
+
+  <app-card header="สร้าง · คัดลอก · พิมพ์" icon="pi pi-file-plus">
+    <div class="btn-grid">
+      <p-button label="ขอใบเสนอราคาซื้อ" icon="pi pi-send" />
+      <p-button label="สร้างเอกสาร" icon="pi pi-file-plus" />
+      <p-button label="คัดลอก" icon="pi pi-copy" [outlined]="true" />
+      <p-button label="พิมพ์เอกสาร" icon="pi pi-print" [outlined]="true" />
+    </div>
+  </app-card>
+
+  <app-card header="เพิ่ม · แก้ไข · ลบ" icon="pi pi-pencil">
+    <div class="btn-grid">
+      <p-button label="เพิ่ม" icon="pi pi-plus" />
+      <p-button label="เพิ่มรายการ" icon="pi pi-list-check" />
+      <p-button label="เพิ่มเอกสารแนบ" icon="pi pi-paperclip" />
+      <p-button label="เลือกรายการ" icon="pi pi-list" />
+      <p-button label="แก้ไข" icon="pi pi-pencil" />
+      <p-button label="ลบ" icon="pi pi-trash" severity="danger" [outlined]="true" />
+    </div>
+  </app-card>
+
+  <app-card header="บันทึก · ยืนยัน · ใช้งาน" icon="pi pi-save">
+    <div class="btn-grid">
+      <p-button label="บันทึก" icon="pi pi-save" />
+      <p-button label="บันทึกค่าระเงิน" icon="pi pi-wallet" />
+      <p-button label="ยืนยัน" icon="pi pi-check" />
+      <p-button label="ยืนยันข้อมูล" icon="pi pi-check-circle" />
+      <p-button label="ใช้งาน" icon="pi pi-power-off" />
+      <p-button label="ส่งข้อมูล" icon="pi pi-send" />
+    </div>
+  </app-card>
+
+  <app-card header="แนบเอกสาร · แนบภาพ" icon="pi pi-paperclip">
+    <div class="btn-grid">
+      <p-button label="แนบเอกสาร" icon="pi pi-paperclip" />
+      <p-button label="แนบเอกสารประกอบ" icon="pi pi-paperclip" />
+      <p-button label="แนบภาพประกอบ" icon="pi pi-image" />
+    </div>
+  </app-card>
+
+  <app-card header="ค้นหา · นำเข้า · QR" icon="pi pi-search">
+    <div class="btn-grid">
+      <p-button label="ค้นหา" icon="pi pi-search" />
+      <p-button label="นำเข้าข้อมูล" icon="pi pi-sign-in" [outlined]="true" />
+      <p-button label="Import" icon="pi pi-file-import" [outlined]="true" />
+      <p-button label="ซิงข้อมูล" icon="pi pi-refresh" />
+      <p-button label="ยิง QR" icon="pi pi-qrcode" />
+      <p-button label="ดูรายละเอียด" icon="pi pi-eye" />
+    </div>
+  </app-card>
+
+  <app-card header="Export · Download · Upload" icon="pi pi-download">
+    <div class="btn-grid">
+      <p-button label="Export Excel" icon="pi pi-file-export" [outlined]="true" />
+      <p-button label="Export PDF" icon="pi pi-file-pdf" />
+      <p-button label="Export docx" icon="pi pi-file" />
+      <p-button label="ดาวน์โหลด" icon="pi pi-download" />
+      <p-button label="ดาวน์โหลด Template" icon="pi pi-download" [outlined]="true" />
+      <p-button label="อัปโหลดข้อมูล" icon="pi pi-upload" />
+      <p-button label="อัปโหลดไฟล์" icon="pi pi-cloud-upload" />
+    </div>
+  </app-card>
+
+  <app-card header="เลือก · ยกเลิก · ปิด · นำทาง" icon="pi pi-times">
+    <div class="btn-grid">
+      <p-button label="เลือก" icon="pi pi-check-square" />
+      <p-button label="ยกเลิกการเลือก" icon="pi pi-minus-circle" />
+      <p-button label="ยกเลิกเอกสาร" icon="pi pi-ban" [outlined]="true" />
+      <p-button label="ยกเลิก" icon="pi pi-times-circle" [outlined]="true" />
+      <p-button label="ปิด" icon="pi pi-times" [outlined]="true" />
+      <p-button label="ล้าง" icon="pi pi-eraser" [outlined]="true" />
+      <p-button label="ย้อนกลับ" icon="pi pi-undo" [outlined]="true" />
+      <p-button label="กลับไป" icon="pi pi-arrow-left" />
+    </div>
+  </app-card>
+
+  <app-card header="SpeedDial · SplitButton" icon="pi pi-bolt">
+    <div class="flex flex-wrap gap-12 items-end">
+      <div>
+        <p class="font-bold mb-3">SpeedDial (direction: up)</p>
+        <div class="relative w-12 h-[120px]">
+          <p-speeddial [model]="speedDialItems" direction="up" [style]="{'position':'absolute','bottom':'0','left':'0'}" />
+        </div>
+      </div>
+      <div>
+        <p class="font-bold mb-3">SplitButton</p>
+        <p-splitbutton label="บันทึก" icon="pi pi-save" [model]="splitItems" (onClick)="toast('success','บันทึกแล้ว')" />
+      </div>
+    </div>
+  </app-card>
+
+</div>

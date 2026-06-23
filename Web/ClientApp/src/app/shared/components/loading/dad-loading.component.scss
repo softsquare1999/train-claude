@@ -1,0 +1,134 @@
+:host {
+  display: block;
+}
+
+.dad-loader {
+  width: 260px;
+  height: 260px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dad-loader__spin-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 56, 120, 0.08) 35deg,
+    rgba(0, 56, 120, 0.95) 78deg,
+    rgba(36, 102, 180, 0.42) 118deg,
+    transparent 160deg,
+    transparent 215deg,
+    rgba(36, 102, 180, 0.85) 270deg,
+    transparent 330deg,
+    transparent 360deg
+  );
+  animation: dad-loader-spin 1.35s linear infinite;
+  filter: drop-shadow(0 20px 36px rgba(0, 56, 120, 0.18));
+}
+
+.dad-loader__spin-ring::after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #f4f8fc);
+}
+
+.dad-loader__dash-ring {
+  position: absolute;
+  inset: 29px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 56, 120, 0.25);
+  animation: dad-loader-spin-reverse 7s linear infinite;
+}
+
+.dad-loader__soft-ring {
+  position: absolute;
+  inset: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 56, 120, 0.18);
+}
+
+.dad-loader__dots {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: dad-loader-spin 3.2s linear infinite;
+}
+
+.dad-loader__dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2466b4;
+  box-shadow: 0 0 0 8px rgba(36, 102, 180, 0.1);
+}
+
+.dad-loader__dot:nth-child(1) {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dad-loader__dot:nth-child(2) {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  opacity: 0.75;
+}
+
+.dad-loader__dot:nth-child(3) {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.55;
+}
+
+.dad-loader__logo-card {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 56, 120, 0.16);
+  box-shadow:
+    0 24px 58px rgba(15, 23, 42, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  animation: dad-loader-pulse 1.75s ease-in-out infinite;
+}
+
+.dad-loader__logo-card img {
+  width: 126px;
+  height: 126px;
+  object-fit: contain;
+}
+
+@keyframes dad-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dad-loader-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes dad-loader-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dad-loader__spin-ring,
+  .dad-loader__dash-ring,
+  .dad-loader__dots,
+  .dad-loader__logo-card {
+    animation: none;
+  }
+}

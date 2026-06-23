@@ -1,0 +1,223 @@
+<div class="grid gap-md">
+
+  <!-- app-textbox (สาธิต collapsible) -->
+  <app-card header="app-textbox — Shared Component" icon="pi pi-code" [collapsible]="true">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-button label="Submit" size="small" (onClick)="textboxForm.markAllAsTouched()" />
+      <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="textboxForm.reset()" />
+    </div>
+    <div [formGroup]="textboxForm" class="form-grid-2">
+      <app-textbox formControlName="name" label="ชื่อ-นามสกุล" placeholder="กรอกชื่อ-นามสกุล (required, min 3)" />
+      <app-textbox formControlName="email" label="อีเมล" placeholder="example@domain.com" />
+      <app-textbox formControlName="code" label="รหัส" placeholder="A-Z, 0-9, -, _ เท่านั้น" />
+      <app-textbox label="ไม่มี formControl (standalone)" placeholder="พิมพ์ได้เลย" />
+    </div>
+    <div class="mt-3 px-3.5 py-2.5 bg-[#f3f7f9] rounded-md text-[13px]">
+      <strong>Form valid:</strong> {{ textboxForm.valid }} &nbsp;|&nbsp;
+      <strong>Value:</strong> {{ textboxForm.value | json }}
+    </div>
+  </app-card>
+
+  <!-- app-textarea -->
+  <app-card header="app-textarea — Shared Component" icon="pi pi-code">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-button label="Submit" size="small" (onClick)="textareaForm.markAllAsTouched()" />
+      <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="textareaForm.reset()" />
+    </div>
+    <div [formGroup]="textareaForm" class="form-grid-2">
+      <app-textarea formControlName="remark" label="หมายเหตุ" placeholder="กรอกหมายเหตุ (required)" />
+      <app-textarea formControlName="address" label="ที่อยู่" placeholder="กรอกที่อยู่" [rows]="4" />
+      <app-textarea [(ngModel)]="textareaValue" [ngModelOptions]="{standalone: true}" label="Standalone (ngModel)" placeholder="ไม่ผูก form" [rows]="3" />
+      <app-textarea [(ngModel)]="textareaValue" [ngModelOptions]="{standalone: true}" label="Disabled" placeholder="ปิดการแก้ไข" [disabled]="true" />
+    </div>
+  </app-card>
+
+  <!-- app-number -->
+  <app-card header="app-number — Shared Component" icon="pi pi-code">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-button label="Submit" size="small" (onClick)="numberForm.markAllAsTouched()" />
+      <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="numberForm.reset()" />
+    </div>
+    <div [formGroup]="numberForm" class="form-grid-2">
+      <app-number formControlName="qty" label="จำนวน (Integer, required)" [decimal]="false" />
+      <app-number formControlName="price" label="ราคา (Decimal 2 ตำแหน่ง)" [decimal]="true" [fractionDigits]="2" />
+      <app-number formControlName="amount" label="จำนวนเงิน (Currency — THB)" mode="currency" currency="THB" />
+      <app-number [(ngModel)]="numberValue" [ngModelOptions]="{standalone: true}" label="Disabled" [decimal]="true" [disabled]="true" />
+    </div>
+    <div class="mt-3 px-3.5 py-2.5 bg-[#f3f7f9] rounded-md text-[13px]">
+      <strong>Value:</strong> {{ numberForm.value | json }}
+    </div>
+  </app-card>
+
+  <!-- app-password · app-inputmask · app-fileupload (Shared Component ใหม่) -->
+  <app-card header="app-password · app-inputmask · app-fileupload — Shared Component" icon="pi pi-code">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <p-button label="Submit" size="small" (onClick)="newForm.markAllAsTouched()" />
+      <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="newForm.reset()" />
+    </div>
+    <!-- สาธิตระบบ 12-col: password 6 + phone 3 + idCard 3 (รวม 12) แล้ว fileupload เต็มแถว -->
+    <div [formGroup]="newForm" class="form-grid">
+      <app-password class="col-span-12 md:col-span-6" formControlName="password" label="รหัสผ่าน (required, min 8)" placeholder="กรอกรหัสผ่าน" [feedback]="true" />
+      <app-inputmask class="col-span-12 md:col-span-3" formControlName="phone" label="เบอร์โทรศัพท์ (required)" mask="999-999-9999" placeholder="000-000-0000" />
+      <app-inputmask class="col-span-12 md:col-span-3" formControlName="idCard" label="เลขบัตรประชาชน" mask="9-9999-99999-99-9" placeholder="0-0000-00000-00-0" />
+      <app-fileupload class="col-span-12" formControlName="attachment" label="เอกสารแนบ (required, .pdf .docx .xlsx)" accept=".pdf,.docx,.xlsx" [multiple]="true" />
+    </div>
+    <div class="mt-3 px-3.5 py-2.5 bg-[#f3f7f9] rounded-md text-[13px]">
+      <strong>Form valid:</strong> {{ newForm.valid }}
+    </div>
+  </app-card>
+
+  <!-- app-file-attachment (เป็น card ในตัว ไม่ต้องครอบ app-card ซ้ำ) -->
+  <app-file-attachment [(ngModel)]="attachmentFiles" [ngModelOptions]="{ standalone: true }" />
+
+  <!-- ตัวอย่างเปิดในรูปแบบ Dialog (ปุ่ม "แนบเอกสาร" → dialog + footer ยกเลิก/ยืนยัน) -->
+  <div>
+    <p-button label="แนบเอกสาร" icon="pi pi-paperclip" (onClick)="attachDialogVisible = true" />
+    <p-dialog header="แนบเอกสาร" [(visible)]="attachDialogVisible" [modal]="true" [draggable]="false" styleClass="modal-xl">
+      <app-file-attachment [(ngModel)]="dialogAttachFiles" [ngModelOptions]="{ standalone: true }" [collapsible]="false" />
+      <ng-template pTemplate="footer">
+        <p-button label="ยกเลิก" icon="pi pi-times" severity="secondary" [outlined]="true" (onClick)="attachDialogVisible = false" />
+        <p-button label="ยืนยัน" icon="pi pi-check" (onClick)="attachDialogVisible = false" />
+      </ng-template>
+    </p-dialog>
+  </div>
+
+  <!-- Select / TreeSelect (PrimeNG ดิบ) -->
+  <app-card header="Select · TreeSelect" icon="pi pi-list">
+    <div class="form-grid-2">
+      <div class="field" [formGroup]="form">
+        <label>Select (Dropdown) <span class="required">*</span></label>
+        <p-select formControlName="select" [options]="commonOptions" optionLabel="label" optionValue="value"
+          placeholder="กรุณาเลือก" [showClear]="true" class="w-full" />
+        @if (form.get('select')?.invalid && form.get('select')?.touched) {
+          <small class="text-red-500 text-xs">กรุณาเลือก</small>
+        }
+      </div>
+      <div class="field">
+        <label>Select (Dropdown) — Disabled</label>
+        <p-select [(ngModel)]="selectValue" [options]="commonOptions" optionLabel="label" optionValue="value"
+          placeholder="กรุณาเลือก" [showClear]="true" [disabled]="true" class="w-full" />
+      </div>
+      <div class="field">
+        <label>TreeSelect</label>
+        <p-treeselect [(ngModel)]="treeSelectValue" [options]="treeSelectNodes" placeholder="เลือก node..." class="w-full" />
+      </div>
+    </div>
+  </app-card>
+
+  <!-- DatePicker · InputOtp · IconField · FloatLabel (PrimeNG ดิบ) -->
+  <app-card header="DatePicker · InputOtp · IconField · FloatLabel" icon="pi pi-calendar">
+    <div class="form-grid-2">
+      <div class="field">
+        <label for="datepicker-default">DatePicker — Default Icon</label>
+        <p-datepicker [(ngModel)]="dateValue" inputId="datepicker-default" placeholder="Placeholder"
+          [iconDisplay]="'input'" [showIcon]="true" [showOnFocus]="true" dateFormat="dd/mm/yy" styleClass="w-full" class="w-full" />
+      </div>
+      <div class="field">
+        <label for="datepicker-range">DatePicker — Range</label>
+        <p-datepicker [(ngModel)]="dateRangeValue" inputId="datepicker-range" selectionMode="range"
+          placeholder="เลือกช่วงวันที่" [iconDisplay]="'input'" [showIcon]="true" [showOnFocus]="true"
+          dateFormat="dd/mm/yy" styleClass="w-full" class="w-full" />
+      </div>
+      <div class="field">
+        <label>TimePicker (เลือกเวลา)</label>
+        <p-datepicker [(ngModel)]="timeValue" [timeOnly]="true" [hourFormat]="'12'" [showOnFocus]="true"
+          inputId="timepick" styleClass="w-full" class="w-full" />
+      </div>
+      <div class="field">
+        <label>InputOtp</label>
+        <p-inputotp [(ngModel)]="otpValue" [length]="6" [integerOnly]="true" />
+      </div>
+      <div class="field">
+        <label>IconField (ค้นหา)</label>
+        <p-iconfield>
+          <p-inputicon styleClass="pi pi-search" />
+          <input pInputText [(ngModel)]="textValue" placeholder="ค้นหา..." class="w-full" />
+        </p-iconfield>
+      </div>
+      <div class="field pt-2">
+        <p-floatlabel variant="on">
+          <input pInputText id="fl1" [(ngModel)]="textValue" class="w-full" />
+          <label for="fl1">FloatLabel (on)</label>
+        </p-floatlabel>
+      </div>
+    </div>
+  </app-card>
+
+  <!-- app-multiselect · Listbox -->
+  <app-card header="app-multiselect" icon="pi pi-list-check">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <app-multiselect [(ngModel)]="multiSelectValue" label="เลือกหลายรายการ" [options]="commonOptions" placeholder="กรุณาเลือก" />
+      <app-multiselect [(ngModel)]="multiSelectValue" label="maxSelectedLabels = 2" [options]="commonOptions" [maxSelectedLabels]="2" placeholder="กรุณาเลือก" />
+      <app-multiselect [(ngModel)]="multiSelectValue" label="Disabled" [options]="commonOptions" [disabled]="true" placeholder="ปิดการใช้งาน" />
+      <div class="field">
+        <label>Listbox</label>
+        <p-listbox [(ngModel)]="listboxValue" [options]="commonOptions" optionLabel="label" optionValue="value" [style]="{'width':'100%'}" />
+      </div>
+    </div>
+  </app-card>
+
+  <!-- InputGroup (PrimeNG ดิบ) -->
+  <app-card header="InputGroup" icon="pi pi-sitemap">
+    <div class="form-grid-2">
+      <div class="field">
+        <label>InputGroup — prefix icon</label>
+        <p-inputgroup>
+          <p-inputgroup-addon><i class="pi pi-user"></i></p-inputgroup-addon>
+          <input pInputText [(ngModel)]="textValue" placeholder="ชื่อผู้ใช้" class="w-full" />
+        </p-inputgroup>
+      </div>
+      <div class="field">
+        <label>InputGroup — suffix button</label>
+        <p-inputgroup>
+          <input pInputText [(ngModel)]="textValue" placeholder="ค้นหา..." class="w-full" />
+          <p-inputgroup-addon><i class="pi pi-search"></i></p-inputgroup-addon>
+        </p-inputgroup>
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Shared form controls: select / radio / checkbox / toggle / selectbutton / datepicker -->
+  <div class="flex flex-wrap items-center gap-2">
+    <p-button label="Submit (ทดสอบ validation)" size="small" (onClick)="sharedForm.markAllAsTouched()" />
+    <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="sharedForm.reset()" />
+    <span class="text-[13px] text-[#64727c] ml-2">
+      valid: <strong>{{ sharedForm.valid }}</strong> &nbsp;|&nbsp; value: {{ sharedForm.value | json }}
+    </span>
+  </div>
+
+  <div [formGroup]="sharedForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <app-card header="app-select" icon="pi pi-chevron-down">
+      <app-select formControlName="department" label="แผนก" [options]="commonOptions" placeholder="เลือกแผนก" />
+    </app-card>
+
+    <app-card header="app-radiobutton" icon="pi pi-circle">
+      <app-radiobutton formControlName="gender" label="เพศ" [options]="genderOptions" />
+    </app-card>
+
+    <app-card header="app-checkbox" icon="pi pi-check-square">
+      <app-checkbox formControlName="active" label="สถานะการใช้งาน" checkboxLabel="ยืนยันการใช้งาน (requiredTrue)" />
+    </app-card>
+
+    <app-card header="app-toggleswitch" icon="pi pi-power-off">
+      <app-toggleswitch formControlName="status" label="เปิด/ปิดระบบ" onText="เปิดใช้งาน" offText="ปิดใช้งาน" />
+    </app-card>
+
+    <app-card header="app-selectbutton" icon="pi pi-th-large">
+      <app-selectbutton formControlName="priority" label="ลำดับความสำคัญ" [options]="genderOptions" />
+    </app-card>
+
+    <app-card header="app-togglebutton" icon="pi pi-toggle-on">
+      <app-togglebutton formControlName="notify" label="การแจ้งเตือน" onLabel="เปิดแจ้งเตือน" offLabel="ปิดแจ้งเตือน" />
+    </app-card>
+
+    <app-card header="app-datepicker" icon="pi pi-calendar">
+      <app-datepicker formControlName="startDate" label="วันเริ่มต้น" placeholder="เลือกวันที่เริ่มต้น" />
+    </app-card>
+
+    <app-card header="app-datepicker — selectionMode=range" icon="pi pi-calendar-plus">
+      <app-datepicker formControlName="endDate" label="วันสิ้นสุด (range)" selectionMode="range" placeholder="เลือกช่วงวันที่" />
+    </app-card>
+  </div>
+
+</div>

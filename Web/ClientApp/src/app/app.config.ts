@@ -92,6 +92,7 @@ export const appConfig: ApplicationConfig = {
       preventDuplicates: true,
     }),
     providePrimeNG({
+      overlayAppendTo: 'body',
       theme: {
         preset: DadTheme,
         options: {

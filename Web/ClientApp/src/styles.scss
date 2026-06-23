@@ -41,7 +41,7 @@ html, body {
 
 /* ── Body ── */
 body {
-  font-family: 'Noto Serif Thai', sans-serif;
+  font-family: 'Sarabun', sans-serif;
   background: var(--dad-background);
   color: var(--dad-on-background);
   font-size: 14px;
@@ -62,7 +62,7 @@ body {
 .p-inputtext {
   height: 36px;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   font-size: 14px;
   color: #4b5563;
   padding: 0 12px !important;
@@ -90,7 +90,7 @@ textarea.p-inputtext,
   padding: 10px 12px !important;
   resize: vertical;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   font-size: 14px;
   color: #4b5563;
   width: 100%;
@@ -118,7 +118,7 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 .p-select {
   height: 36px !important;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
 }
 .p-select:not(.p-disabled).p-focus {
   border-color: #003878 !important;
@@ -128,13 +128,54 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   border-color: #ff2f4f !important;
 }
 
+/* Select — overlay panel + options (ให้เข้าชุดกับ MultiSelect ไม่ใช้ไฮไลต์เหลืองจาก preset) */
+.p-select-overlay {
+  background: #ffffff;
+  border: 1px solid #ced9e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  z-index: 1100;
+}
+.p-select-list-container {
+  overflow: auto;
+}
+.p-select-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+.p-select-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.p-select-list-container::-webkit-scrollbar-thumb {
+  background: #b0bec5;
+  border-radius: 9999px;
+}
+.p-select-list { padding: 4px 0; }
+.p-select-option {
+  padding: 8px 12px !important;
+  font-size: 14px;
+  color: #4b5563;
+}
+.p-select-option:not(.p-select-option-selected):hover,
+.p-select-option.p-focus:not(.p-select-option-selected) {
+  background: rgba(0, 56, 120, 0.05) !important;
+}
+.p-select-option.p-select-option-selected {
+  background: rgba(0, 56, 120, 0.08) !important;
+  color: #003878 !important;
+  font-weight: 600;
+}
+.p-select-option.p-select-option-selected.p-focus {
+  background: rgba(0, 56, 120, 0.12) !important;
+}
+
 /* ── PrimeNG MultiSelect ── */
 .p-multiselect {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   width: 100%;
 }
 .p-multiselect:not(.p-disabled).p-focus {
@@ -228,7 +269,7 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   height: 32px;
   padding: 0 2.25rem 0 12px !important;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   font-size: 14px;
   box-sizing: border-box;
 }
@@ -279,7 +320,7 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 .p-inputnumber-input {
   height: 36px !important;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   text-align: right !important;
 }
 /* Spinner +/- buttons */
@@ -293,15 +334,15 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   padding: 0 !important;
   border-radius: 0 !important;
 }
-.p-inputnumber .p-button:first-of-type { border-radius: 0 4px 0 0 !important; }
-.p-inputnumber .p-button:last-of-type  { border-radius: 0 0 4px 0 !important; }
+.p-inputnumber .p-button:first-of-type { border-radius: 0 8px 0 0 !important; }
+.p-inputnumber .p-button:last-of-type  { border-radius: 0 0 8px 0 !important; }
 .p-inputnumber .p-button:hover:not(:disabled) { background: #dce9ef !important; }
 
 /* ── PrimeNG TreeSelect ── */
 .p-treeselect {
   height: 36px !important;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   width: 100%;
 }
 .p-treeselect:not(.p-disabled).p-focus,
@@ -363,7 +404,7 @@ p-datepicker,
   min-width: 0;
   height: 36px !important;
   border: 1px solid #ced9e0 !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   padding: 0 2.25rem 0 12px !important;
   font-size: 14px;
   color: #4b5563;
@@ -642,35 +683,189 @@ p-datepicker,
   min-height: 36px;
 }
 
-/* ── PrimeNG Table (alternating rows) ── */
+/* ── PrimeNG Table (header = primary / zebra rows = light blue) ── */
+/* ไม่กำหนด text-align ที่นี่ → ให้คุม alignment ด้วย Tailwind (text-start/center/end) ที่ th/td ได้
+   (Tailwind utilities อยู่ใน layer ที่ชนะ ส่วน rule นี้ unlayered ถ้าใส่ text-align จะทับ Tailwind) */
 .p-datatable .p-datatable-thead > tr > th {
-  background: #fff !important;
-  color: #111827 !important;
+  background: #ffffff !important;
+  color: var(--dad-primary) !important;
   font-weight: 800 !important;
   border-bottom: 1px solid #d8d8d8 !important;
-  text-align: center;
   white-space: nowrap;
   padding: 12px 10px !important;
 }
-.p-datatable .p-datatable-tbody > tr:nth-child(odd) td {
-  background: #eeeeee !important;
-}
-.p-datatable .p-datatable-tbody > tr:nth-child(even) td {
-  background: #ffffff !important;
-}
-.p-datatable .p-datatable-tbody > tr:hover td {
-  background: #d8edde !important;
-}
-.p-datatable .p-datatable-tbody > tr > td {
-  padding: 8px 10px !important;
-  border-bottom: 1px solid #dedede !important;
-  color: #111827;
-  text-align: center;
-  vertical-align: middle;
+.p-datatable .p-datatable-thead > tr > th .p-datatable-sort-icon,
+.p-datatable .p-datatable-thead > tr > th .p-sortable-column-icon,
+.p-datatable .p-datatable-thead > tr > th i {
+  color: var(--dad-primary) !important;
 }
 
-/* ── PrimeNG Paginator ── */
-.p-paginator { border-top: 1px solid #dce4ea !important; }
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 8px 10px !important;
+  border-bottom: 1px solid #e3e9f0 !important;
+  color: #111827;
+  vertical-align: middle;
+  background: #ffffff !important;
+}
+.p-datatable .p-datatable-tbody > tr:nth-child(even) > td {
+  background: #f6f9fd !important;
+}
+.p-datatable .p-datatable-tbody > tr:hover > td {
+  background: #eef3fb !important;
+}
+
+.p-datatable.dad-table-frame {
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.p-datatable.dad-table-frame .p-datatable-thead > tr > th {
+  padding: 14px 16px !important;
+}
+
+.p-datatable.dad-table-frame .p-datatable-tbody > tr > td {
+  padding: 12px 16px !important;
+  line-height: 1.5 !important;
+}
+
+.p-datatable.dad-table-frame .p-paginator {
+  padding: 14px 18px !important;
+  background: #fafbfc !important;
+  border-top: 1px solid #dce4ea !important;
+}
+
+/* ── PrimeNG Paginator (DAD — typography  13px) ── */
+.p-paginator {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  padding: 12px 4px !important;
+  border-top: 1px solid #dce4ea !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: #64727c !important;
+}
+
+.p-paginator-current {
+  margin-inline-end: auto !important;
+  padding-inline-end: 16px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #64727c !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 28px !important;
+}
+
+.p-paginator-page,
+.p-paginator-next,
+.p-paginator-last,
+.p-paginator-first,
+.p-paginator-prev {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-width: 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  color: #64727c !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+  flex-shrink: 0;
+}
+
+.p-paginator-page:not(.p-disabled):not(.p-paginator-page-selected):hover,
+.p-paginator-first:not(.p-disabled):hover,
+.p-paginator-prev:not(.p-disabled):hover,
+.p-paginator-next:not(.p-disabled):hover,
+.p-paginator-last:not(.p-disabled):hover {
+  background: transparent !important;
+  color: #39454f !important;
+}
+
+.p-paginator-page.p-paginator-page-selected {
+  background: transparent !important;
+  color: #1f2d52 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.p-paginator-pages {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  margin: 0 6px !important;
+}
+
+.p-paginator-first.p-disabled,
+.p-paginator-prev.p-disabled,
+.p-paginator-next.p-disabled,
+.p-paginator-last.p-disabled {
+  opacity: 0.4 !important;
+}
+
+.p-paginator-first-icon,
+.p-paginator-prev-icon,
+.p-paginator-next-icon,
+.p-paginator-last-icon {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.p-paginator .p-paginator-rpp-dropdown {
+  margin-inline-start: 10px !important;
+  width: 60px !important;
+  min-width: 60px !important;
+  height: 28px !important;
+  flex-shrink: 0;
+}
+
+.p-paginator .p-paginator-rpp-dropdown.p-select {
+  border-color: #dce4ea !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+
+.p-paginator .p-paginator-rpp-dropdown .p-select-label {
+  padding: 0 6px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #64727c !important;
+  min-height: 26px !important;
+  line-height: 26px !important;
+  justify-content: center;
+}
+
+.p-paginator .p-paginator-rpp-dropdown .p-select-dropdown {
+  width: 1.1rem !important;
+}
+
+.p-paginator .p-paginator-rpp-dropdown .p-select-dropdown-icon {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+@media (max-width: 640px) {
+  .p-paginator {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 10px 0 !important;
+  }
+
+  .p-paginator-current {
+    width: 100%;
+    margin-inline-end: 0 !important;
+  }
+}
 
 /* ── PrimeNG Card ── */
 .p-card {
@@ -681,6 +876,19 @@ p-datepicker,
 
 /* ── PrimeNG Dialog ── */
 .p-dialog { border-radius: 5px !important; }
+
+/* Modal sizes (มาตรฐาน) — ใช้ผ่าน styleClass เช่น <p-dialog styleClass="modal-lg">
+   width คงที่ตาม size แต่ไม่เกิน 95vw (จอเล็กย่อให้อัตโนมัติ) */
+.p-dialog.modal-sm,
+.p-dialog.modal-md,
+.p-dialog.modal-lg,
+.p-dialog.modal-xl,
+.p-dialog.modal-full { max-width: 95vw !important; }
+.p-dialog.modal-sm   { width: 420px !important; }
+.p-dialog.modal-md   { width: 600px !important; }
+.p-dialog.modal-lg   { width: 820px !important; }
+.p-dialog.modal-xl   { width: 1140px !important; }
+.p-dialog.modal-full { width: 95vw !important; }
 .p-dialog .p-dialog-header {
   font-weight: 800 !important;
   font-size: 18px;
@@ -714,14 +922,14 @@ p-datepicker,
   border: 1px solid #cbd6df !important;
   border-top: 0 !important;
   border-radius: 0 4px 4px 4px !important;
-  background: #fff !important;
+  background: #f3f3fa !important;
   padding: 18px !important;
 }
 
 /* ── Status badge ── */
 .status {
   min-height: 26px;
-  min-width: 80px;
+  min-width: 120px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -758,11 +966,45 @@ p-datepicker,
   .form-grid-2 { grid-template-columns: 1fr; }
 }
 
+/* ── 12-column form grid ──
+   container ใช้ .form-grid → ลูกใส่ความกว้างด้วย Tailwind: col-span-12 md:col-span-6 ฯลฯ (รวมต้องได้ 12)
+   จอเล็ก (<768px) ทุกฟิลด์เต็มแถวอัตโนมัติ */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+@media (max-width: 767px) {
+  .form-grid > * { grid-column: 1 / -1; }
+}
+
+/* ── Page frame (กรอบหน้า — surface ขาววางบนพื้นหลัง shell สีเทา) ──
+   ใช้ครอบเนื้อหาทั้งหน้าให้แยกชัดจากพื้นหลัง เทียบเท่า <p-card> ในหน้าอื่น */
+.page-card {
+  background: #ffffff;
+  border-radius: 1rem;                                       /* radius.lg */
+  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 0 0 1px #e2e8f0;  /* shadow.level-1 */
+  padding: 24px;                                             /* spacing.lg */
+}
+.page-card__header { margin-bottom: 20px; }
+
+/* ── Demo info bar (แถบ toggle/control เหนือ table/section) ── */
+.demo-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  padding: 10px 14px;
+  background: #f3f7f9;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+}
+
 /* ── LOV button ── */
 .lov-btn {
   border: 1px solid #ced9e0;
   border-left: 0;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 8px 8px 0;
   background: #fff;
   color: #39454f;
   cursor: pointer;
@@ -779,7 +1021,8 @@ p-datepicker,
 
 /* ── App Shell — Figma layout (header + sidebar + main + footer) ── */
 .dad-shell {
-  --dad-shell-gutter: 30px;
+  --dad-shell-gutter: 24px;
+  --dad-shell-sidebar-gap: 16px;
 
   display: flex;
   flex-direction: column;
@@ -799,7 +1042,7 @@ p-datepicker,
   display: flex;
   align-items: stretch;
   flex: 1;
-  gap: var(--dad-shell-gutter);
+  gap: var(--dad-shell-sidebar-gap);
   width: 100%;
   min-height: 100%;
   padding-bottom: 24px;
@@ -810,7 +1053,7 @@ p-datepicker,
   min-width: 0;
   background: var(--dad-background);
   border-radius: 12px;
-  padding: 24px;
+  padding: 0 0 24px;
 }
 
 /* Top header — 68px total (64px inner + 4px gold border) */
@@ -835,7 +1078,7 @@ p-datepicker,
   width: 100%;
   height: 64px;
   margin: 0 auto;
-  padding: 0 var(--dad-shell-gutter, 30px);
+  padding: 0 var(--dad-shell-gutter, 24px);
 }
 
 .dad-top-header__brand {
@@ -864,7 +1107,7 @@ p-datepicker,
 
 .dad-top-header__title {
   margin: 0;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 28px;
@@ -890,7 +1133,7 @@ p-datepicker,
   justify-content: center;
   height: 64px;
   padding: 0;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -940,7 +1183,7 @@ p-datepicker,
   background: transparent;
   color: #ffffff;
   cursor: pointer;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -992,7 +1235,7 @@ p-datepicker,
   background: transparent;
   color: #191c21;
   cursor: pointer;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -1065,7 +1308,7 @@ p-datepicker,
 }
 
 .dad-top-header__username {
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -1128,7 +1371,7 @@ p-datepicker,
 .dad-sidebar__portal-title {
   grid-column: 2;
   grid-row: 1;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 28px;
@@ -1139,7 +1382,7 @@ p-datepicker,
   grid-column: 2;
   grid-row: 2;
   margin: 0;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -1264,7 +1507,7 @@ p-datepicker,
 }
 
 .dad-sidebar__nav-label {
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -1273,6 +1516,135 @@ p-datepicker,
 
 .dad-sidebar__nav-label--child {
   font-weight: 700;
+}
+
+/* Sidebar — group wrapper (จุดอ้างอิงตำแหน่ง flyout) */
+.dad-sidebar__group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Flyout — ซ่อนโดยปริยาย (โหมดเต็มไม่ใช้งาน) */
+.dad-sidebar__flyout {
+  display: none;
+}
+
+/* ─────────────────────────────────────────────
+   Sidebar — Collapsed (Rail) mode
+   ───────────────────────────────────────────── */
+.dad-sidebar--collapsed {
+  padding-left: 6px;
+  padding-right: 6px;
+  overflow: visible;
+}
+
+
+.dad-shell__main-row--rail {
+  gap: 10px;
+}
+
+/* Portal header — เหลือเฉพาะไอคอน */
+.dad-sidebar--collapsed .dad-sidebar__portal {
+  padding: 0 0 16px;
+}
+.dad-sidebar--collapsed .dad-sidebar__portal-grid {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.dad-sidebar--collapsed .dad-sidebar__portal-title,
+.dad-sidebar--collapsed .dad-sidebar__portal-sub {
+  display: none;
+}
+
+/* Nav items — ไอคอนกึ่งกลาง ซ่อนข้อความ/chevron/ลูกเมนู */
+.dad-sidebar--collapsed .dad-sidebar__nav-item {
+  justify-content: center;
+  padding: 8px;
+}
+.dad-sidebar--collapsed .dad-sidebar__nav-item--pwd,
+.dad-sidebar--collapsed .dad-sidebar__nav-item--child {
+  padding: 8px;
+}
+.dad-sidebar--collapsed .dad-sidebar__nav-label,
+.dad-sidebar--collapsed .dad-sidebar__chevron {
+  display: none;
+}
+/* ลูกเมนูแบบ inline ไม่แสดงในโหมด rail (ใช้ flyout แทน) */
+.dad-sidebar--collapsed .dad-sidebar__nav-item--child {
+  display: none;
+}
+
+/* Flyout — แสดงเมื่อ hover group ในโหมด rail */
+.dad-sidebar--collapsed .dad-sidebar__flyout {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+  z-index: 60;
+  min-width: 200px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid var(--dad-outline-variant);
+  border-radius: 8px;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.12),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-4px);
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s;
+  pointer-events: none;
+}
+.dad-sidebar--collapsed .dad-sidebar__group:hover .dad-sidebar__flyout,
+.dad-sidebar--collapsed .dad-sidebar__group:focus-within .dad-sidebar__flyout {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+/* สะพานกันเมาส์หลุดช่องว่างระหว่าง rail กับ flyout */
+.dad-sidebar--collapsed .dad-sidebar__flyout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 10px;
+  height: 100%;
+}
+
+.dad-sidebar__flyout-title {
+  display: block;
+  padding: 6px 10px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #003878;
+  white-space: nowrap;
+}
+.dad-sidebar__flyout--label .dad-sidebar__flyout-title {
+  padding: 4px 10px;
+}
+
+.dad-sidebar__flyout-item {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #424751;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dad-sidebar__flyout-item:hover {
+  background: rgba(0, 56, 120, 0.06);
+  color: #003878;
+}
+.dad-sidebar__flyout-item--active {
+  background: var(--dad-secondary-fixed);
+  color: var(--dad-on-secondary-fixed);
 }
 
 /* Footer */
@@ -1287,7 +1659,7 @@ p-datepicker,
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 32px var(--dad-shell-gutter, 30px);
+  padding: 32px var(--dad-shell-gutter, 24px);
 }
 
 .dad-footer__brand-row {
@@ -1298,7 +1670,7 @@ p-datepicker,
 }
 
 .dad-footer__brand-name {
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -1312,7 +1684,7 @@ p-datepicker,
 }
 
 .dad-footer__brand-sub {
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -1328,7 +1700,7 @@ p-datepicker,
 }
 
 .dad-footer__nav a {
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -1344,7 +1716,7 @@ p-datepicker,
 .dad-footer__copy {
   margin: 16px 0 0;
   max-width: 672px;
-  font-family: 'Noto Serif Thai', serif;
+  font-family: 'Sarabun', sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;

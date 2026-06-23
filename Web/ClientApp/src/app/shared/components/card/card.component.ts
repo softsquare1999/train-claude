@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -12,32 +12,117 @@ import { CommonModule } from '@angular/common';
       border: 1px solid #dce4ea;
       border-radius: 5px;
       box-shadow: 0 2px 7px rgba(0,0,0,.05);
-      padding: 18px 20px;
+      padding: 14px 16px;
+      transition: padding var(--card-collapse-duration, 280ms) ease;
+    }
+    .card--collapsed {
+      padding-top: 10px;
+      padding-bottom: 10px;
     }
     .section-title {
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 18px;
-      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: var(--dad-primary, #003878);
+      transition: margin-bottom var(--card-collapse-duration, 280ms) ease;
     }
-    .section-title i { color: #263442; font-size: 17px; }
+    .section-title--collapsed { margin-bottom: 0; }
+    .section-title__text { display: inline-flex; align-items: center; gap: 4px; }
+    .section-title__text i:not(.pi-chevron-down) { color: var(--dad-primary, #003878); font-size: 17px; }
+    .section-title__toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--dad-primary, #003878);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      width: 24px;
+      height: 24px;
+      margin-left: 2px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .section-title__toggle:hover { color: #002255; }
+    .section-title__toggle i {
+      font-size: 14px;
+      transition: transform var(--card-collapse-duration, 280ms) ease;
+    }
+    .section-title__toggle i.is-collapsed { transform: rotate(-90deg); }
+    .card__body-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows var(--card-collapse-duration, 280ms) ease;
+    }
+    .card__body-wrap--collapsed { grid-template-rows: 0fr; }
+    .card__body-wrap--static { display: block; }
+    .card__body-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .card__body-wrap:not(.card__body-wrap--collapsed) .card__body-inner {
+      overflow: visible;
+    }
   `],
   template: `
-    <div class="card">
+    <div
+      class="card"
+      [class.card--collapsed]="collapsible && collapsed"
+      [style.--card-collapse-duration.ms]="collapseDurationMs">
       @if (header) {
-        <div class="section-title">
-          @if (icon) { <i [class]="icon"></i> }
-          {{ header }}
+        <div class="section-title" [class.section-title--collapsed]="collapsible && collapsed">
+          <span class="section-title__text">
+            @if (icon) { <i [class]="icon"></i> }
+            {{ header }}
+            @if (collapsible) {
+              <button
+                type="button"
+                class="section-title__toggle"
+                (click)="toggle()"
+                [attr.aria-expanded]="!collapsed"
+                [title]="collapsed ? 'ขยาย' : 'ย่อ'">
+                <i class="pi pi-chevron-down" [class.is-collapsed]="collapsed" aria-hidden="true"></i>
+              </button>
+            }
+          </span>
         </div>
       }
-      <ng-content />
+      <div
+        class="card__body-wrap"
+        [class.card__body-wrap--collapsed]="collapsible && collapsed"
+        [class.card__body-wrap--static]="!collapsible">
+        <div class="card__body-inner">
+          <ng-content />
+        </div>
+      </div>
     </div>
   `
 })
 export class CardComponent {
   @Input() header = '';
   @Input() icon   = '';
+  /** เปิดปุ่มย่อ/ขยาย (ลูกศร chevron ระดับเดียวกับ header) */
+  @Input() set collapsible(v: boolean | string) { this._collapsible = v === '' || !!v; }
+  get collapsible(): boolean { return this._collapsible; }
+  private _collapsible = false;
+  /** ระยะเวลาแอนิเมชันย่อ/ขยาย (ms) */
+  @Input() collapseDurationMs = 280;
+  /** สถานะย่อ (รองรับ two-way [(collapsed)]) */
+  @Input() collapsed = false;
+  @Output() collapsedChange = new EventEmitter<boolean>();
+
+  toggle(): void {
+    try {
+      this.collapsed = !this.collapsed;
+      this.collapsedChange.emit(this.collapsed);
+    } catch (error) {
+      console.error('CardComponent.toggle failed', error);
+    }
+  }
 }

@@ -3,14 +3,27 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationMenuService } from '../../core/navigation/navigation-menu.service';
 import { SidebarMenuNode } from '../../core/navigation/navigation-menu.model';
+import { LayoutService } from '../../core/layout/layout.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
-  styles: [':host { display: flex; flex-direction: column; flex-shrink: 0; align-self: stretch; width: 280px; min-height: 100%; }'],
+  host: { '[class.is-collapsed]': 'collapsed()' },
+  styles: [`
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      align-self: stretch;
+      width: 280px;
+      min-height: 100%;
+      transition: width 0.2s ease;
+    }
+    :host(.is-collapsed) { width: 60px; }
+  `],
   template: `
-    <aside class="dad-sidebar">
+    <aside class="dad-sidebar" [class.dad-sidebar--collapsed]="collapsed()">
       <div class="dad-sidebar__portal">
         <div class="dad-sidebar__portal-grid">
           <img
@@ -27,54 +40,81 @@ import { SidebarMenuNode } from '../../core/navigation/navigation-menu.model';
       <nav class="dad-sidebar__nav" aria-label="เมนูด้านข้าง">
         @for (node of menuTree; track node.menuCode) {
           @if (node.children.length) {
-            <button
-              type="button"
-              class="dad-sidebar__nav-item dad-sidebar__nav-item--parent"
-              [attr.aria-expanded]="isExpanded(node.menuCode)"
-              (click)="toggleParent(node.menuCode)"
-            >
-              @if (node.menuIcon) {
-                <span class="dad-sidebar__icon-slot" aria-hidden="true">
-                  <i [class]="node.menuIcon + ' dad-sidebar__nav-icon'"></i>
-                </span>
-              }
-              <span class="dad-sidebar__nav-label dad-sidebar__nav-label--grow">{{ node.menuName }}</span>
-              <i
-                class="pi dad-sidebar__chevron"
-                [class.pi-chevron-down]="isExpanded(node.menuCode)"
-                [class.pi-chevron-right]="!isExpanded(node.menuCode)"
-                aria-hidden="true"
-              ></i>
-            </button>
-
-            @if (isExpanded(node.menuCode)) {
-              @for (child of node.children; track child.menuCode) {
-                <a
-                  [routerLink]="child.routePath || '/'"
-                  routerLinkActive="dad-sidebar__nav-item--active"
-                  class="dad-sidebar__nav-item dad-sidebar__nav-item--child"
-                >
-                  <span class="dad-sidebar__bullet-slot" aria-hidden="true">
-                    <span class="dad-sidebar__bullet"></span>
+            <div class="dad-sidebar__group">
+              <button
+                type="button"
+                class="dad-sidebar__nav-item dad-sidebar__nav-item--parent"
+                [attr.aria-expanded]="isExpanded(node.menuCode)"
+                [attr.title]="collapsed() ? node.menuName : null"
+                (click)="toggleParent(node.menuCode)"
+              >
+                @if (node.menuIcon) {
+                  <span class="dad-sidebar__icon-slot" aria-hidden="true">
+                    <i [class]="node.menuIcon + ' dad-sidebar__nav-icon'"></i>
                   </span>
-                  <span class="dad-sidebar__nav-label dad-sidebar__nav-label--child">{{ child.menuName }}</span>
-                </a>
+                }
+                <span class="dad-sidebar__nav-label dad-sidebar__nav-label--grow">{{ node.menuName }}</span>
+                <i
+                  class="pi dad-sidebar__chevron"
+                  [class.pi-chevron-down]="isExpanded(node.menuCode)"
+                  [class.pi-chevron-right]="!isExpanded(node.menuCode)"
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              @if (isExpanded(node.menuCode)) {
+                @for (child of node.children; track child.menuCode) {
+                  <a
+                    [routerLink]="child.routePath || '/'"
+                    routerLinkActive="dad-sidebar__nav-item--active"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="dad-sidebar__nav-item dad-sidebar__nav-item--child"
+                  >
+                    <span class="dad-sidebar__bullet-slot" aria-hidden="true">
+                      <span class="dad-sidebar__bullet"></span>
+                    </span>
+                    <span class="dad-sidebar__nav-label dad-sidebar__nav-label--child">{{ child.menuName }}</span>
+                  </a>
+                }
               }
-            }
+
+              <!-- Flyout — แสดงเฉพาะตอน rail (collapsed) เมื่อ hover -->
+              <div class="dad-sidebar__flyout" role="menu">
+                <span class="dad-sidebar__flyout-title">{{ node.menuName }}</span>
+                @for (child of node.children; track child.menuCode) {
+                  <a
+                    [routerLink]="child.routePath || '/'"
+                    routerLinkActive="dad-sidebar__flyout-item--active"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="dad-sidebar__flyout-item"
+                    role="menuitem"
+                  >{{ child.menuName }}</a>
+                }
+              </div>
+            </div>
           } @else {
-            <a
-              [routerLink]="node.routePath || '/'"
-              routerLinkActive="dad-sidebar__nav-item--active"
-              class="dad-sidebar__nav-item dad-sidebar__nav-item--link"
-              [class.dad-sidebar__nav-item--pwd]="node.menuCode === 'SIDE_PWD'"
-            >
-              @if (node.menuIcon) {
-                <span class="dad-sidebar__icon-slot" aria-hidden="true">
-                  <i [class]="node.menuIcon + ' dad-sidebar__nav-icon'"></i>
-                </span>
-              }
-              <span class="dad-sidebar__nav-label">{{ node.menuName }}</span>
-            </a>
+            <div class="dad-sidebar__group">
+              <a
+                [routerLink]="node.routePath || '/'"
+                routerLinkActive="dad-sidebar__nav-item--active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="dad-sidebar__nav-item dad-sidebar__nav-item--link"
+                [class.dad-sidebar__nav-item--pwd]="node.menuCode === 'SIDE_PWD'"
+                [attr.title]="collapsed() ? node.menuName : null"
+              >
+                @if (node.menuIcon) {
+                  <span class="dad-sidebar__icon-slot" aria-hidden="true">
+                    <i [class]="node.menuIcon + ' dad-sidebar__nav-icon'"></i>
+                  </span>
+                }
+                <span class="dad-sidebar__nav-label">{{ node.menuName }}</span>
+              </a>
+
+              <!-- Flyout label — แสดงเฉพาะตอน rail (collapsed) เมื่อ hover -->
+              <div class="dad-sidebar__flyout dad-sidebar__flyout--label" role="tooltip">
+                <span class="dad-sidebar__flyout-title">{{ node.menuName }}</span>
+              </div>
+            </div>
           }
         }
       </nav>
@@ -84,6 +124,9 @@ import { SidebarMenuNode } from '../../core/navigation/navigation-menu.model';
 export class SidebarComponent implements OnInit {
   private readonly navMenu = inject(NavigationMenuService);
   private readonly router = inject(Router);
+  private readonly layout = inject(LayoutService);
+
+  readonly collapsed = this.layout.sidebarCollapsed;
 
   menuTree: SidebarMenuNode[] = this.navMenu.getSidebarTree();
   private readonly collapsedParents = new Set<string>();
