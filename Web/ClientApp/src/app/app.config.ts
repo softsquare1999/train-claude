@@ -18,6 +18,7 @@ import { errorInterceptor } from './core/http/error.interceptor';
 import { ConfigurationService } from './core/configuration.service';
 import { I18nService } from './core/i18n.service';
 import { CompanyService } from './core/authentication/company.service';
+import { th } from 'primelocale/js/th.js';
 
 const DadTheme = definePreset(Aura, {
   semantic: {
@@ -93,6 +94,8 @@ export const appConfig: ApplicationConfig = {
     }),
     providePrimeNG({
       overlayAppendTo: 'body',
+      // primelocale th ใช้ mm/dd/yy — บังคับรูปแบบไทย dd/mm/yyyy (ปี ค.ศ. 4 หลัก)
+      translation: { ...th, dateFormat: 'dd/mm/yyyy' },
       theme: {
         preset: DadTheme,
         options: {

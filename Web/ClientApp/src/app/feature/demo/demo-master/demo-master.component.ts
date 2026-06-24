@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
 import { TableModule } from 'primeng/table';
 import { MenuModule } from 'primeng/menu';
 import { MenuItem, MessageService } from 'primeng/api';
@@ -9,10 +10,12 @@ import { MenuItem, MessageService } from 'primeng/api';
 import {
   CardComponent,
   DatePickerComponent,
+  FileAttachmentComponent,
   PageHeaderComponent,
   SelectComponent,
   TableDefaultsDirective,
   TextboxComponent,
+  InputNumberComponent
 } from '../../../shared/components';
 import {
   DEMO_MASTER_MOCK_ROWS,
@@ -28,15 +31,20 @@ import {
   standalone: true,
   imports: [
     ReactiveFormsModule,
+    FormsModule,
     ButtonModule,
+    DialogModule,
     TableModule,
     MenuModule,
     CardComponent,
     PageHeaderComponent,
     SelectComponent,
     DatePickerComponent,
+    FileAttachmentComponent,
     TableDefaultsDirective,
     TextboxComponent,
+    InputNumberComponent
+
   ],
   templateUrl: './demo-master.component.html',
 })
@@ -58,7 +66,12 @@ export class DemoMasterComponent implements OnInit {
   readonly refRequestOptions = DEMO_MASTER_REF_REQUESTS;
   readonly statusOptions = DEMO_MASTER_STATUSES;
 
+  attachDialogVisible = false;
+  attachFiles: File[] = [];
+
   private allRows = DEMO_MASTER_MOCK_ROWS;
+  private attachTargetRow?: DemoMasterRow;
+  private readonly rowAttachments = new Map<string, File[]>();
 
   ngOnInit(): void {
     try {
@@ -77,6 +90,7 @@ export class DemoMasterComponent implements OnInit {
         requestNo: '',
         refRequestNo: null,
         requestStatus: null,
+        refNo: null,
       });
     } catch (error) {
       console.error('DemoMasterComponent.buildForm failed', error);
@@ -138,6 +152,52 @@ export class DemoMasterComponent implements OnInit {
       });
     } catch (error) {
       console.error('DemoMasterComponent.editRow failed', error);
+    }
+  }
+
+  attachDocument(row: DemoMasterRow): void {
+    try {
+      this.attachTargetRow = row;
+      const existing = this.rowAttachments.get(row.requestNo) ?? [];
+      this.attachFiles = [...existing];
+      this.attachDialogVisible = true;
+    } catch (error) {
+      console.error('DemoMasterComponent.attachDocument failed', error);
+    }
+  }
+
+  cancelAttachDocument(): void {
+    try {
+      this.attachDialogVisible = false;
+    } catch (error) {
+      console.error('DemoMasterComponent.cancelAttachDocument failed', error);
+    }
+  }
+
+  confirmAttachDocument(): void {
+    try {
+      if (!this.attachTargetRow) {
+        return;
+      }
+      this.rowAttachments.set(this.attachTargetRow.requestNo, [...this.attachFiles]);
+      this.messageService?.add({
+        severity: 'success',
+        summary: 'แนบเอกสาร',
+        detail: `บันทึกเอกสาร ${this.attachFiles.length} ไฟล์ สำหรับคำขอ ${this.attachTargetRow.requestNo}`,
+        life: 3000,
+      });
+      this.attachDialogVisible = false;
+    } catch (error) {
+      console.error('DemoMasterComponent.confirmAttachDocument failed', error);
+    }
+  }
+
+  onAttachDialogHide(): void {
+    try {
+      this.attachFiles = [];
+      this.attachTargetRow = undefined;
+    } catch (error) {
+      console.error('DemoMasterComponent.onAttachDialogHide failed', error);
     }
   }
 

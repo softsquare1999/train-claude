@@ -3,21 +3,31 @@
 <div class="flex flex-col gap-3">
   <app-card header="ค้นหา" [collapsible]="true">
     <form [formGroup]="searchForm" (ngSubmit)="search()">
-      <div class="form-grid-2 gap-y-5 gap-x-lg items-end">
-        <app-select formControlName="serviceType" label="ประเภทบริการ" [options]="serviceTypeOptions"
-          placeholder="กรุณาเลือก" />
-        <app-textbox formControlName="requestNo" label="เลขที่คำขอ"
-          placeholder="กรุณาเลือก" />
-        <app-datepicker formControlName="requestDate" label="วันที่แจ้งคำขอรับบริการ" placeholder="กรุณาเลือกวันที่" />
-        <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions"
-          placeholder="กรุณาเลือก" />
-        <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
-          placeholder="กรุณาเลือก" />
-        <div class="flex justify-end items-center w-full">
-          <p-button type="submit" label="ค้นหา" icon="pi pi-search" />
+
+      <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+          <app-select formControlName="serviceType" label="ประเภทบริการ" [options]="serviceTypeOptions"
+            placeholder="กรุณาเลือก" />
+          <app-textbox formControlName="requestNo" label="เลขที่คำขอ" placeholder="กรุณาเลือก" />
         </div>
-        <div class="flex justify-start items-center w-full">
-          <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+          <app-datepicker formControlName="requestDate" label="วันที่แจ้งคำขอรับบริการ"
+            placeholder="กรุณาเลือกวันที่" />
+          <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions"
+            placeholder="กรุณาเลือก" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+          <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
+            placeholder="กรุณาเลือก" />
+          <app-number formControlName="refNo" label="เลขที่" placeholder="กรุณาเลือก" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg">
+          <div class="flex justify-end">
+            <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />
+          </div>
+          <div class="flex justify-start">
+            <p-button type="submit" label="ค้นหา" icon="pi pi-search" />
+          </div>
         </div>
       </div>
     </form>
@@ -36,29 +46,32 @@
           <th pSortableColumn="requestDate" class="w-[220px] text-center">วันที่แจ้งคำขอรับบริการ
             <p-sortIcon field="requestDate" />
           </th>
-          <th pSortableColumn="active" class="w-[180px] text-center">สถานะ
+          <th pSortableColumn="active" class="w-[100px] text-center">สถานะ
             <p-sortIcon field="active" />
           </th>
           <th pSortableColumn="requestStatus" class="w-[180px] text-center">สถานะคำขอ
             <p-sortIcon field="requestStatus" />
           </th>
-          <th class="w-[140px] text-center">จัดการ</th>
+          <th class="w-[150px] text-center">แนบเอกสาร</th>
+          <th class="w-[180px] text-center">จัดการ</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-row>
         <tr>
           <td class="text-start">
-            <a class="text-primary font-semibold">{{
-              row.requestNo }}</a>
+            <a class="text-primary font-semibold">{{ row.requestNo }}</a>
           </td>
           <td class="text-start">{{ row.serviceType }}</td>
           <td class="text-center">{{ row.requestDate }}</td>
           <td class="text-center">
             @if (row.active) {
-              <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
+            <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
             }
           </td>
           <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
+          <td class="text-center">
+            <p-button  icon="pi pi-paperclip" size="small" (onClick)="attachDocument(row)" />
+          </td>
           <td class="text-center">
             <div class="inline-flex items-center justify-center gap-1.5">
               <button type="button" title="ดูรายละเอียด" aria-label="ดูรายละเอียด"
@@ -89,3 +102,13 @@
     </p-table>
   </app-card>
 </div>
+
+<p-dialog header="แนบเอกสาร" [(visible)]="attachDialogVisible" [modal]="true" [draggable]="false" styleClass="modal-lg"
+  (onHide)="onAttachDialogHide()">
+  <app-file-attachment [(ngModel)]="attachFiles" [ngModelOptions]="{ standalone: true }" [collapsible]="false" />
+  <ng-template pTemplate="footer">
+    <p-button label="ยกเลิก" icon="pi pi-times" severity="secondary" [outlined]="true"
+      (onClick)="cancelAttachDocument()" />
+    <p-button label="ยืนยัน" icon="pi pi-check" (onClick)="confirmAttachDocument()" />
+  </ng-template>
+</p-dialog>

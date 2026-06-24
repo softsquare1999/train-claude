@@ -119,6 +119,18 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   height: 36px !important;
   border: 1px solid #ced9e0 !important;
   border-radius: 8px !important;
+  align-items: center;
+}
+.p-select-label {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  color: #4b5563 !important;
+  padding: 0 12px !important;
+}
+.p-select-label.p-placeholder {
+  color: #9ca3af !important;
+  font-weight: 400 !important;
 }
 .p-select:not(.p-disabled).p-focus {
   border-color: #003878 !important;
@@ -128,7 +140,6 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   border-color: #ff2f4f !important;
 }
 
-/* Select — overlay panel + options (ให้เข้าชุดกับ MultiSelect ไม่ใช้ไฮไลต์เหลืองจาก preset) */
 .p-select-overlay {
   background: #ffffff;
   border: 1px solid #ced9e0;
@@ -432,6 +443,7 @@ p-datepicker,
 }
 .p-datepicker .p-datepicker-input-icon-container svg,
 .p-datepicker .p-datepicker-input-icon-container .p-datepicker-input-icon,
+.p-datepicker .p-datepicker-input-icon,
 .dad-icon-calendar {
   display: block;
   width: 20px;
@@ -443,6 +455,217 @@ p-datepicker,
 .p-datepicker .p-datepicker-input-icon-container svg:hover,
 .dad-icon-calendar:hover {
   color: #64748b;
+}
+
+/* ── PrimeNG DatePicker — calendar panel (มาตรฐาน DAD, ขนาดกะทัดรัด) ── */
+.p-datepicker-panel.dad-datepicker-panel {
+  width: 280px;
+  max-width: 280px;
+  padding: 0;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  z-index: 1100;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e9ef;
+  background: #ffffff;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-select-month,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-select-year,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-decade {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Sarabun', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  padding: 4px 6px !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-select-month:hover,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-select-year:hover,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-decade:hover {
+  background: rgba(0, 56, 120, 0.06) !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-prev-button,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-next-button {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #64727c !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-prev-button:hover:not(:disabled),
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-next-button:hover:not(:disabled) {
+  background: rgba(0, 56, 120, 0.06) !important;
+  color: #003878 !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day-view {
+  padding: 4px 8px 8px;
+}
+
+.p-datepicker-panel.dad-datepicker-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-weekday {
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64727c;
+  text-align: center;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day-cell {
+  padding: 1px;
+  text-align: center;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border: none !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Sarabun', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #111827 !important;
+  cursor: pointer;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-other-month .p-datepicker-day {
+  color: #9ca3af !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day:not(.p-disabled):not(.p-datepicker-day-selected):hover {
+  background: rgba(0, 56, 120, 0.08) !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day.p-datepicker-day-selected,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-day-selected {
+  background: #003878 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-today .p-datepicker-day:not(.p-datepicker-day-selected) {
+  background: rgba(0, 56, 120, 0.12) !important;
+  color: #003878 !important;
+  font-weight: 600 !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-month-view,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-year-view {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 10px 10px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-month,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  width: 100% !important;
+  padding: 6px 8px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Sarabun', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #111827 !important;
+  cursor: pointer;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-month:not(.p-disabled):hover,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-year:not(.p-disabled):hover {
+  background: rgba(0, 56, 120, 0.08) !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-month.p-highlight,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-year.p-highlight,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-month.p-datepicker-month-selected,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-year.p-datepicker-year-selected {
+  background: #003878 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-buttonbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid #e5e9ef;
+  background: #fafbfc;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-today-button,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-clear-button {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Sarabun', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #003878 !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+}
+
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-today-button:hover,
+.p-datepicker-panel.dad-datepicker-panel .p-datepicker-clear-button:hover {
+  background: rgba(0, 56, 120, 0.06) !important;
 }
 
 /* ── PrimeNG FloatLabel ── */

@@ -1,9 +1,11 @@
+
 export interface DemoMasterSearchForm {
   serviceType: string | null;
   requestNo : string;
   requestDate: Date | null;
   refRequestNo: string | null;
   requestStatus: string | null;
+  refNo : number | null;
 }
 
 export interface DemoMasterRow {

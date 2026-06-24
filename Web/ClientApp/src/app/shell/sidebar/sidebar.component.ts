@@ -99,7 +99,7 @@ import { LayoutService } from '../../core/layout/layout.service';
                 routerLinkActive="dad-sidebar__nav-item--active"
                 [routerLinkActiveOptions]="{ exact: true }"
                 class="dad-sidebar__nav-item dad-sidebar__nav-item--link"
-                [class.dad-sidebar__nav-item--pwd]="node.menuCode === 'SIDE_PWD'"
+                [class.dad-sidebar__nav-item--pwd]="node.menuCode === 'EREMT07'"
                 [attr.title]="collapsed() ? node.menuName : null"
               >
                 @if (node.menuIcon) {
