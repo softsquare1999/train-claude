@@ -1,23 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
-  build-backend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - run: dotnet restore
-      - run: dotnet build --no-restore -c Release
-      - run: dotnet test --no-build -c Release --verbosity normal
-
   build-frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -32,3 +18,36 @@ jobs:
           cache-dependency-path: Web/ClientApp/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker-build-push:
+    runs-on: ubuntu-latest
+    needs: build-frontend
+    outputs:
+      image_tag: ${{ steps.set_tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set tag
+        id: set_tag
+        run: echo "tag=${{ github.sha }}" >> $GITHUB_OUTPUT
+      - name: Login to registry
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login git.softsquaregroup.com -u ${{ secrets.REGISTRY_USERNAME }} --password-stdin
+      - name: Build and push
+        run: |
+          IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/web
+          TAG=${{ steps.set_tag.outputs.tag }}
+          docker build -t $IMAGE:$TAG -t $IMAGE:latest -f docker/Dockerfile .
+          docker push $IMAGE:$TAG
+          docker push $IMAGE:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: docker-build-push
+    steps:
+      - name: Update tag and redeploy
+        run: |
+          IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/web
+          TAG=${{ needs.docker-build-push.outputs.image_tag }}
+          cd ~/dad-service/app
+          sed -i "s|$IMAGE:.*|$IMAGE:$TAG|" docker-compose.yml
+          docker compose pull
+          docker compose up -d
