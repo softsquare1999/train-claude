@@ -1,7 +1,7 @@
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
-WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+FROM mcr.microsoft.com/dotnet/aspnet:9.0-alphine AS base
+
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+ENV ASPNETCORE_HTTP_PORTS=80
 
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 RUN apt-get update && apt-get install -y curl && \
