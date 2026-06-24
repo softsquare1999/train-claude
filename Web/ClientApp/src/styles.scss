@@ -28,9 +28,9 @@
   --dad-outline-variant: #c2c6d3;
   --dad-error: #ba1a1a;
   --dad-success: #2e7d32;
-  --dad-font-family: 'Noto Sans Thai', sans-serif;
+  --dad-font-family: 'Sarabun', sans-serif;
   --dad-form-font-size: 14px;
-  --dad-form-line-height: 22px;
+  --dad-form-line-height: 22px; 
   --dad-form-padding-y: 6px;
   --dad-form-padding-x: 12px;
   --dad-form-height: 36px;
@@ -647,6 +647,11 @@ p-datepicker,
   outline: none;
 }
 
+/* invalid → ขอบแดง (class ng-invalid อยู่ที่ wrapper .p-datepicker ส่งต่อมาที่ input) */
+.p-datepicker.ng-invalid.ng-dirty .p-datepicker-input {
+  border-color: #ff2f4f !important;
+}
+
 .p-datepicker .p-datepicker-input-icon-container {
   position: absolute;
   inset-inline-end: 12px;
@@ -971,11 +976,20 @@ p-datepicker,
   font-size: 14px;
   padding: 0 16px;
   border: 1px solid transparent;
+  font-family: var(--dad-font-family);
+  line-height: 1;
   /* Default = primary */
   background: var(--p-button-primary-background, #003878) !important;
   color: var(--p-button-primary-color, #ffffff) !important;
   border-color: var(--p-button-primary-border-color, #003878) !important;
   transition: background .2s, color .2s, border-color .2s;
+}
+
+.p-button .p-button-icon,
+.p-button .p-button-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 .p-button:hover:not(:disabled) {
@@ -1251,8 +1265,8 @@ p-datepicker,
 }
 
 /* ── PrimeNG Table (header = primary / zebra rows = light blue) ── */
-/* ไม่กำหนด text-align ที่นี่ → ให้คุม alignment ด้วย Tailwind (text-start/center/end) ที่ th/td ได้
-   (Tailwind utilities อยู่ใน layer ที่ชนะ ส่วน rule นี้ unlayered ถ้าใส่ text-align จะทับ Tailwind) */
+/* Don't set text-align here → control alignment with Tailwind (text-start/center/end) on th/td
+   (Tailwind utilities sit in a winning layer while this rule is unlayered, so setting text-align would override Tailwind) */
 .p-datatable .p-datatable-thead>tr>th {
   background: #ffffff !important;
   color: var(--dad-primary) !important;
@@ -1282,7 +1296,7 @@ p-sortIcon, p-sort-icon, p-sorticon {
   transition: opacity .15s ease;
 }
 
-/* เจาะเฉพาะ ascending/descending — คอลัมน์ที่ยังไม่เรียง PrimeNG ใส่ aria-sort="none" จึงห้ามใช้ th[aria-sort] ลอย ๆ */
+/* Target ascending/descending only — unsorted columns get aria-sort="none" from PrimeNG, so don't use a bare th[aria-sort] */
 .p-datatable .p-datatable-thead>tr>th:hover p-sortIcon,
 .p-datatable .p-datatable-thead>tr>th:hover p-sort-icon,
 .p-datatable .p-datatable-thead>tr>th:hover p-sorticon,
@@ -1343,11 +1357,20 @@ th[aria-sort="descending"] p-sorticon::before {
   background: #eef3fb !important;
 }
 
+/* กรอบตาราง — scroll แนวนอนได้เมื่อหลายคอลัมน์ (overflow:auto ยัง clip มุมโค้งให้) */
 .p-datatable.dad-table-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   border: 1px solid #dce4ea;
   border-radius: 8px;
-  overflow: hidden;
+  overflow: auto;
   background: #ffffff;
+}
+
+/* เผื่อ scrollable mode ที่มี container ครอบ */
+.p-datatable .p-datatable-table-container {
+  overflow-x: auto;
 }
 
 .p-datatable.dad-table-frame .p-datatable-thead>tr>th {
@@ -1568,8 +1591,8 @@ th[aria-sort="descending"] p-sorticon::before {
   border-radius: 5px !important;
 }
 
-/* Modal sizes (มาตรฐาน) — ใช้ผ่าน styleClass เช่น <p-dialog styleClass="modal-lg">
-   width คงที่ตาม size แต่ไม่เกิน 95vw (จอเล็กย่อให้อัตโนมัติ) */
+/* Modal sizes (standard) — use via styleClass, e.g. <p-dialog styleClass="modal-lg">
+   width is fixed per size but capped at 95vw (shrinks automatically on small screens) */
 .p-dialog.modal-sm,
 .p-dialog.modal-md,
 .p-dialog.modal-lg,
@@ -1725,8 +1748,8 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 /* ── 12-column form grid ──
-   container ใช้ .form-grid → ลูกใส่ความกว้างด้วย Tailwind: col-span-12 md:col-span-6 ฯลฯ (รวมต้องได้ 12)
-   จอเล็ก (<768px) ทุกฟิลด์เต็มแถวอัตโนมัติ */
+   container uses .form-grid → children set their width with Tailwind: col-span-12 md:col-span-6 etc. (must total 12)
+   on small screens (<768px) every field spans the full row automatically */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1739,8 +1762,8 @@ th[aria-sort="descending"] p-sorticon::before {
   }
 }
 
-/* ── Page frame (กรอบหน้า — surface ขาววางบนพื้นหลัง shell สีเทา) ──
-   ใช้ครอบเนื้อหาทั้งหน้าให้แยกชัดจากพื้นหลัง เทียบเท่า <p-card> ในหน้าอื่น */
+/* ── Page frame (white surface placed over the gray shell background) ──
+   wraps the whole page's content to separate it from the background, equivalent to <p-card> on other pages */
 .page-card {
   background: #ffffff;
   border-radius: 1rem;
@@ -1755,7 +1778,7 @@ th[aria-sort="descending"] p-sorticon::before {
   margin-bottom: 20px;
 }
 
-/* ── Demo info bar (แถบ toggle/control เหนือ table/section) ── */
+/* ── Demo info bar (toggle/control bar above a table/section) ── */
 .demo-info-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1802,44 +1825,49 @@ th[aria-sort="descending"] p-sorticon::before {
 /* ── App Shell — Figma layout (header + sidebar + main) ── */
 .dad-shell {
   --dad-shell-gutter: 24px;
-  --dad-shell-sidebar-gap: 16px;
+  --dad-shell-sidebar-gap: 0px;
 
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;            /* fixed shell — เลื่อนเฉพาะ main */
+  overflow: hidden;
   background: var(--dad-background);
 }
 
 .dad-shell__content {
   display: flex;
   flex: 1;
+  min-height: 0;
   align-items: stretch;
   width: 100%;
-  padding: 24px var(--dad-shell-gutter) 0;
+  padding: 0;
+  overflow: hidden;
 }
+
 
 .dad-shell__main-row {
   display: flex;
-  align-items: stretch;
+  align-items: stretch;    
   flex: 1;
+  min-height: 0;
   gap: var(--dad-shell-sidebar-gap);
   width: 100%;
-  min-height: 100%;
-  padding-bottom: 24px;
 }
 
 .dad-shell__main {
+  --dad-content-pad: 24px;
+  // --dad-content-top: 16px;
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
   background: var(--dad-background);
   border-radius: 12px;
-  padding: 0 0 24px;
+  padding: 0 var(--dad-content-pad) 24px;
 }
 
-/* Top header — 68px total (64px inner + 4px gold border) */
+/* Top header — 68px total (64px inner + 4px gold border) — เลื่อนหายตอน scroll (ไม่ sticky) */
 .dad-top-header {
-  position: sticky;
-  top: 0;
   flex-shrink: 0;
   height: 68px;
   background: var(--dad-primary);
@@ -2119,16 +2147,16 @@ th[aria-sort="descending"] p-sorticon::before {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   padding: 16px;
   background: var(--dad-surface-container-low);
-  border-radius: 12px;
+  // border-radius: 12px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .dad-sidebar__portal {
   width: 100%;
-  padding: 0 4px 24px;
+  padding: 0 0 12px;
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -2139,6 +2167,11 @@ th[aria-sort="descending"] p-sorticon::before {
   column-gap: 8px;
   row-gap: 4px;
   align-items: start;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 5px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.05);
 }
 
 .dad-sidebar__portal-icon {
@@ -2178,6 +2211,69 @@ th[aria-sort="descending"] p-sorticon::before {
   gap: 4px;
   padding-top: 8px;
   box-sizing: border-box;
+}
+
+/* ── Sidebar tabs (เมนูหลัก / รายการโปรด) ── */
+.dad-sidebar__tabs {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  margin: 0 0 8px;
+  box-sizing: border-box;
+  background: #eef2f7;
+  border-radius: 8px;
+}
+.dad-sidebar__tab {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  padding: 8px 6px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #5a6b7b;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.dad-sidebar__tab:hover { color: #003878; }
+.dad-sidebar__tab--active {
+  background: #ffffff;
+  color: #003878;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+}
+
+/* ── ปุ่มดาวรายการโปรด (ขวาสุดของเมนู) ── */
+.dad-sidebar__fav {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  line-height: 1;
+  color: #b6c0cc;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .15s, color .15s;
+}
+.dad-sidebar__fav:hover { color: #f59e0b; background: rgba(245, 158, 11, .12); }
+.dad-sidebar__fav--on { color: #f59e0b; }
+.dad-sidebar__fav i { font-size: 14px; }
+
+/* ซ่อนดาวตอน rail (collapsed) */
+.dad-sidebar--collapsed .dad-sidebar__fav { display: none; }
+
+.dad-sidebar__empty {
+  margin: 16px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8a97a6;
+  text-align: center;
 }
 
 .dad-sidebar__nav-item {
@@ -2255,16 +2351,16 @@ th[aria-sort="descending"] p-sorticon::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 
 .dad-sidebar__bullet {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
   background: #0f172a;
-  border-radius: 1.5px;
+  border-radius: 1px;
 }
 
 .dad-sidebar__nav-item--active {
@@ -2299,7 +2395,7 @@ th[aria-sort="descending"] p-sorticon::before {
   font-weight: 700;
 }
 
-/* Sidebar — group wrapper (จุดอ้างอิงตำแหน่ง flyout) */
+/* Sidebar — group wrapper (positioning anchor for the flyout) */
 .dad-sidebar__group {
   position: relative;
   display: flex;
@@ -2307,7 +2403,7 @@ th[aria-sort="descending"] p-sorticon::before {
   gap: 4px;
 }
 
-/* Flyout — ซ่อนโดยปริยาย (โหมดเต็มไม่ใช้งาน) */
+/* Flyout — hidden by default (not used in expanded mode) */
 .dad-sidebar__flyout {
   display: none;
 }
@@ -2326,7 +2422,7 @@ th[aria-sort="descending"] p-sorticon::before {
   gap: 10px;
 }
 
-/* Portal header — เหลือเฉพาะไอคอน */
+/* Portal header — icon only */
 .dad-sidebar--collapsed .dad-sidebar__portal {
   padding: 0 0 16px;
 }
@@ -2341,7 +2437,7 @@ th[aria-sort="descending"] p-sorticon::before {
   display: none;
 }
 
-/* Nav items — ไอคอนกึ่งกลาง ซ่อนข้อความ/chevron/ลูกเมนู */
+/* Nav items — centered icon, hide text/chevron/submenu */
 .dad-sidebar--collapsed .dad-sidebar__nav-item {
   justify-content: center;
   padding: 8px;
@@ -2357,12 +2453,12 @@ th[aria-sort="descending"] p-sorticon::before {
   display: none;
 }
 
-/* ลูกเมนูแบบ inline ไม่แสดงในโหมด rail (ใช้ flyout แทน) */
+/* Inline submenu items aren't shown in rail mode (use the flyout instead) */
 .dad-sidebar--collapsed .dad-sidebar__nav-item--child {
   display: none;
 }
 
-/* Flyout — แสดงเมื่อ hover group ในโหมด rail */
+/* Flyout — shown when hovering the group in rail mode */
 .dad-sidebar--collapsed .dad-sidebar__flyout {
   display: block;
   position: absolute;
@@ -2392,7 +2488,7 @@ th[aria-sort="descending"] p-sorticon::before {
   pointer-events: auto;
 }
 
-/* สะพานกันเมาส์หลุดช่องว่างระหว่าง rail กับ flyout */
+/* Bridge to keep the mouse from slipping through the gap between rail and flyout */
 .dad-sidebar--collapsed .dad-sidebar__flyout::before {
   content: '';
   position: absolute;
@@ -2439,7 +2535,7 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 
-/* ── Inline Banner (สถานะ/แจ้งเตือน) — หัวข้อ + คำอธิบาย + ไอคอน + เส้นขอบซ้าย ── */
+/* ── Inline Banner (status/notification) — title + description + icon + left border ── */
 .dad-banner {
   display: flex;
   align-items: flex-start;
@@ -2518,7 +2614,7 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 .dad-banner--error .dad-banner__icon { color: #ef4444; }
 
-/* ── PrimeNG Toast — ใช้ดีไซน์เดียวกับ Inline Banner ── */
+/* ── PrimeNG Toast — uses the same design as the Inline Banner ── */
 .p-toast {
   width: 22rem;
   max-width: 90vw;
@@ -2577,7 +2673,7 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 .p-toast .p-toast-close-button:hover { opacity: 1; }
 
-/* variants — สีเดียวกับ .dad-banner */
+/* variants — same colors as .dad-banner */
 .p-toast .p-toast-message-success {
   background: #ecfdf3 !important;
   border-color: #22c55e !important;
@@ -2606,12 +2702,43 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 .p-toast .p-toast-message-error .p-toast-message-icon { color: #ef4444 !important; }
 
-@media (max-width: 768px) {
-  .dad-sidebar {
-    display: none;
-  }
+/* ── Mobile drawer (sidebar overlay) ── */
+.dad-shell__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
 
-  .dad-shell__main-row {
-    padding: 16px 0;
-  }
+/* top-nav ที่ย้ายมาไว้ใน drawer (เฉพาะมือถือ) */
+.dad-sidebar__mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e3e9f0;
+}
+.dad-sidebar__mobile-nav-item {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #424751;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dad-sidebar__mobile-nav-item:hover {
+  background: rgba(0, 56, 120, 0.06);
+  color: #003878;
+}
+
+@media (max-width: 767px) {
+  /* top nav ใน header ย้ายเข้า drawer แล้ว → ซ่อนใน header */
+  .dad-top-header__nav { display: none; }
+  /* ลด gutter เนื้อหาบนมือถือ */
+  .dad-shell__main { --dad-content-pad: 16px; }
+}
+
+@media (max-width: 480px) {
+  .dad-shell__main { --dad-content-pad: 12px; }
 }

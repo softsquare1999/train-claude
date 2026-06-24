@@ -30,7 +30,7 @@ export class DemoOverlayTabComponent {
       message: 'กรุณายืนยันการลบข้อมูล !',
       header: 'ยืนยันการลบ',
       icon: 'pi pi-exclamation-triangle',
-      // ปุ่มตามมาตรฐานกลาง: ยกเลิก = แดง outline, ยืนยัน(ลบ) = แดงทึบ (destructive)
+      // Buttons follow the central standard: cancel = red outline, confirm (delete) = solid red (destructive)
       rejectButtonProps: { label: 'ยกเลิก', severity: 'danger', outlined: true, icon: 'pi pi-times' },
       acceptButtonProps: { label: 'ยืนยัน', severity: 'danger', icon: 'pi pi-trash' },
       accept: () => this.toast('success', 'ลบแล้ว'),

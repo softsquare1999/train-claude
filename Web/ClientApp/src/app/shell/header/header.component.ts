@@ -25,6 +25,8 @@ interface LangOption {
   selector: 'app-header',
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, AvatarModule, MenuModule],
+  // display:contents → .dad-top-header เป็นลูกตรงของ .dad-shell เพื่อให้ position:sticky เกาะได้จริง
+  styles: [`:host { display: contents; }`],
   template: `
     <header class="dad-top-header">
       <div class="dad-top-header__inner">

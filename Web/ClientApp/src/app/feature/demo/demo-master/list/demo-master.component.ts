@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -16,9 +17,8 @@ import {
   TableDefaultsDirective,
   ButtonActionDirective,
   TextboxComponent,
-  InputNumberComponent,
-  TextareaComponent
-} from '../../../shared/components';
+  InputNumberComponent
+} from '../../../../shared/components';
 import {
   DEMO_MASTER_FONT_PREVIEW_SAMPLE,
   DEMO_MASTER_MOCK_ROWS,
@@ -27,7 +27,7 @@ import {
   DEMO_MASTER_STATUSES,
   DemoMasterRow,
   DemoMasterSearchForm,
-} from './demo-master.interface';
+} from '../demo-master.interface';
 
 @Component({
   selector: 'app-demo-master',
@@ -48,13 +48,12 @@ import {
     ButtonActionDirective,
     TextboxComponent,
     InputNumberComponent,
-    TextareaComponent
-
   ],
   templateUrl: './demo-master.component.html',
 })
 export class DemoMasterComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
   private readonly messageService = inject(MessageService, { optional: true });
 
   searchForm!: FormGroup;
@@ -138,12 +137,7 @@ export class DemoMasterComponent implements OnInit {
 
   addRow(): void {
     try {
-      this.messageService?.add({
-        severity: 'success',
-        summary: 'เพิ่ม',
-        detail: 'เปิดหน้าสร้างคำขอรับบริการ (demo)',
-        life: 3000,
-      });
+      this.router.navigate(['/demo/master/form']);
     } catch (error) {
       console.error('DemoMasterComponent.addRow failed', error);
     }

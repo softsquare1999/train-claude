@@ -1,7 +1,7 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, Input, inject, DoCheck, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
-import { AutoCompleteModule, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { AutoCompleteModule, AutoCompleteCompleteEvent, AutoComplete } from 'primeng/autocomplete';
 
 let _uid = 0;
 
@@ -28,13 +28,13 @@ let _uid = 0;
         [dropdown]="true"
         [forceSelection]="forceSelection"
         [showClear]="showClear"
-        [completeOnFocus]="true"
         [placeholder]="placeholder"
         [emptyMessage]="emptyMessage"
         [scrollHeight]="scrollHeight"
         [disabled]="isDisabled"
         [styleClass]="hasError ? 'w-full ng-invalid ng-dirty' : 'w-full'"
         class="w-full"
+        (click)="onFieldClick($event)"
         (onClear)="onCleared()"
         (onBlur)="onBlur()"
       >
@@ -56,7 +56,7 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
   @Input() optionValue = 'value';
   @Input() placeholder = 'กรุณาเลือก';
   @Input() showClear = true;
-  /** บังคับให้เลือกได้เฉพาะค่าจากรายการ (กันพิมพ์ค่ามั่ว) */
+  /** force selection to values from the list only (prevents typing arbitrary values) */
   @Input() forceSelection = true;
   @Input() emptyMessage = 'ไม่พบข้อมูล';
   @Input() scrollHeight = '240px';
@@ -64,21 +64,23 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
 
   @Input() set options(v: any[]) {
     this._options = v ?? [];
-    // options อาจมาทีหลัง writeValue → resolve selected ใหม่จากค่าที่ค้างไว้
+    // options may arrive after writeValue → re-resolve selected from the pending value
     if (this.selected == null && this._value != null) {
       this.selected = this.findByValue(this._value);
     }
   }
   get options(): any[] { return this._options; }
 
+  @ViewChild(AutoComplete) private readonly ac?: AutoComplete;
+
   protected readonly ngControl = inject(NgControl, { optional: true, self: true });
   readonly uid = 'sel-' + (++_uid);
 
   private _options: any[] = [];
   private _value: any = null;
-  /** option object ที่เลือกอยู่ (model ของ p-autocomplete) */
+  /** currently selected option object (model of p-autocomplete) */
   selected: any = null;
-  /** รายการที่กรองตามคำค้น */
+  /** list filtered by the search query */
   suggestions: any[] = [];
   private query = '';
 
@@ -109,7 +111,7 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
     }
   }
 
-  // ── helpers แปลง option ⇄ label/value ──
+  // ── helpers to convert option ⇄ label/value ──
   private labelOf(opt: any): string {
     if (opt == null) return '';
     return opt && typeof opt === 'object' ? (opt[this.optionLabel] ?? '') : String(opt);
@@ -123,14 +125,20 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
   }
 
   filterOptions(e: AutoCompleteCompleteEvent): void {
-    const q = (e.query ?? '').toLowerCase();
-    this.query = e.query ?? '';
-    this.suggestions = !q
-      ? [...this._options]
-      : this._options.filter(o => this.labelOf(o).toLowerCase().includes(q));
+    const raw = e.query ?? '';
+    const q = raw.toLowerCase();
+    const selectedLabel = this.labelOf(this.selected).toLowerCase();
+    // เปิด dropdown โดยยังไม่ได้พิมพ์ค้นหาใหม่ (ค่าในช่อง = label ที่เลือกไว้) → แสดงทั้งหมด
+    if (!q || q === selectedLabel) {
+      this.query = '';
+      this.suggestions = [...this._options];
+      return;
+    }
+    this.query = raw;
+    this.suggestions = this._options.filter(o => this.labelOf(o).toLowerCase().includes(q));
   }
 
-  /** ไฮไลต์ส่วนที่ตรงกับคำค้นด้วย <strong> (Angular จะ sanitize ให้) */
+  /** highlights the part matching the search query with <strong> (Angular will sanitize it) */
   highlight(opt: any): string {
     const text = this.labelOf(opt);
     const q = this.query.trim();
@@ -144,11 +152,21 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
   }
 
   onSelectionChanged(sel: any): void {
-    // forceSelection → sel เป็น option object เมื่อเลือกจากรายการ, เป็น null เมื่อล้าง
+    // forceSelection → sel is an option object when chosen from the list, null when cleared
     this.selected = sel;
     const v = this.valueOf(sel);
     this._value = v;
     this._onChange(v);
+  }
+
+  /** คลิกที่ตัว select ตรงไหนก็เปิด dropdown (ไม่ต้องกดลูกศรอย่างเดียว) */
+  onFieldClick(ev: MouseEvent): void {
+    const target = ev.target as HTMLElement;
+    // ปล่อยให้ปุ่มลูกศร/ปุ่มล้าง จัดการเองตามปกติ
+    if (target.closest('.p-autocomplete-dropdown') || target.closest('.p-autocomplete-clear-icon')) return;
+    if (this.ac && !this.ac.overlayVisible) {
+      this.ac.handleDropdownClick(ev);   // เปิด + แสดงทั้งหมด (เหมือนกดลูกศร)
+    }
   }
 
   onCleared(): void {

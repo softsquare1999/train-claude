@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Noto Sans Thai', 'sans-serif'],
+        sans: ['Sarabun', 'sans-serif'],
       },
       colors: {
         // Primary

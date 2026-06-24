@@ -7,7 +7,7 @@ import {
 } from '../constants/table.constants';
 
 /**
- * appTable — default มาตรฐานให้ p-table:
+ * appTable — standard defaults for p-table:
  *   rows = 10, rowsPerPageOptions, showCurrentPageReport, pageLinks = 5
  */
 @Directive({

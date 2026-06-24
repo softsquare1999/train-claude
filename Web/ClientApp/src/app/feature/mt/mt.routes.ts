@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 
 /**
- * Master (EREMT01–16) — route slug = รหัส program ตัวพิมพ์เล็ก
+ * Master (EREMT01–16) — route slug = lowercase program code
  *
- * เพิ่มหน้าจอใหม่ตาม pattern นี้ (ตัวอย่าง EREMT04 จัดการผู้ใช้งาน):
+ * Add a new screen following this pattern (example EREMT04 user management):
  *
  *   {
  *     path: 'eremt04',
@@ -12,9 +12,9 @@ import { Routes } from '@angular/router';
  *     data: { code: 'EREMT04', title: 'จัดการผู้ใช้งาน' },
  *   },
  *
- * suffix A/B/C = หน้าจอย่อยของ feature เดียวกัน → แยกเป็น subfolder
- *   เช่น EREMT01A ค้นหา = list/, EREMT01B ดู = view/, EREMT01C ลงทะเบียน = form/
+ * suffix A/B/C = sub-screens of the same feature → split into subfolders
+ *   e.g. EREMT01A search = list/, EREMT01B view = view/, EREMT01C register = form/
  */
 export const MT_ROUTES: Routes = [
-  // ยังไม่มีหน้าจอ — เพิ่ม route ตาม pattern ด้านบนเมื่อสร้าง feature จริง
+  // No screens yet — add routes per the pattern above when the actual feature is built
 ];

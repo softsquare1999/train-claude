@@ -1,11 +1,11 @@
-/** โซนแสดงผลเมนู — ตรงกับ column ใน DB (เช่น DISPLAY_ZONE) */
+/** Menu display zone — matches a column in the DB (e.g. DISPLAY_ZONE) */
 export type MenuDisplayZone = 'TOP' | 'SIDE';
 
 /**
- * รายการเมนูจาก DB (mock ชั่วคราวจนกว่า API พร้อม)
- * - sortOrder = SEQ สำหรับเรียงลำดับ
- * - parentMenuCode = layer ชั้นลูก
- * - displayZone = TOP (แถบบน, สูงสุด 8) | SIDE (sidebar)
+ * Menu record from the DB (temporary mock until the API is ready)
+ * - sortOrder = SEQ used for ordering
+ * - parentMenuCode = child layer
+ * - displayZone = TOP (top bar, max 8) | SIDE (sidebar)
  */
 export interface NavigationMenuRecord {
   menuCode: string;
@@ -22,12 +22,12 @@ export interface SidebarMenuNode extends NavigationMenuRecord {
   children: SidebarMenuNode[];
 }
 
-/** รายการ sidebar แบบ flat ตาม Figma (parent → children ต่อกัน) */
+/** Flat sidebar list per Figma (parent → children in sequence) */
 export type SidebarNavKind = 'link' | 'parent' | 'child';
 
 export interface SidebarNavItem extends NavigationMenuRecord {
   kind: SidebarNavKind;
 }
 
-/** จำนวนเมนูแถบบนสูงสุดตาม design */
+/** Maximum number of top bar menu items per design */
 export const MAX_TOP_MENU_ITEMS = 8;

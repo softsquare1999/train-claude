@@ -68,11 +68,13 @@ import { CommonModule } from '@angular/common';
     .card__body-wrap {
       display: grid;
       grid-template-rows: 1fr;
+      grid-template-columns: minmax(0, 1fr);  /* กันลูก (เช่นตารางกว้าง) ดัน card บวม → ให้ scroll แทน */
       transition: grid-template-rows var(--card-collapse-duration, 280ms) ease;
     }
     .card__body-wrap--collapsed { grid-template-rows: 0fr; }
     .card__body-wrap--static { display: block; }
     .card__body-inner {
+      min-width: 0;
       min-height: 0;
       overflow: hidden;
     }
@@ -120,13 +122,13 @@ import { CommonModule } from '@angular/common';
 export class CardComponent {
   @Input() header = '';
   @Input() icon   = '';
-  /** เปิดปุ่มย่อ/ขยาย (ลูกศร chevron ระดับเดียวกับ header) */
+  /** Enable collapse/expand button (chevron arrow at the same level as the header) */
   @Input() set collapsible(v: boolean | string) { this._collapsible = v === '' || !!v; }
   get collapsible(): boolean { return this._collapsible; }
   private _collapsible = false;
-  /** ระยะเวลาแอนิเมชันย่อ/ขยาย (ms) */
+  /** Collapse/expand animation duration (ms) */
   @Input() collapseDurationMs = 280;
-  /** สถานะย่อ (รองรับ two-way [(collapsed)]) */
+  /** Collapsed state (supports two-way [(collapsed)]) */
   @Input() collapsed = false;
   @Output() collapsedChange = new EventEmitter<boolean>();
 

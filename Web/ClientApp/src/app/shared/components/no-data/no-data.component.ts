@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
 
 /**
- * app-no-data — สถานะ "ไม่พบข้อมูล" (empty state) กลาง
- * ใช้ใน emptymessage ของ p-table หรือที่ใดก็ได้ที่ต้องการแสดงเมื่อไม่มีข้อมูล
+ * app-no-data — shared "no data found" (empty state)
+ * Used in the emptymessage of p-table or anywhere a no-data display is needed
  */
 @Component({
   selector: 'app-no-data',

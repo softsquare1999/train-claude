@@ -19,7 +19,7 @@ export class NavigationMenuService {
     }
   }
 
-  /** โหลดเมนู — ใช้ mock จนกว่า API/DB พร้อม */
+  /** Load menus — use mock until API/DB is ready */
   loadMenus(): void {
     try {
       this.records.set([...NAVIGATION_MENU_MOCK]);
@@ -29,7 +29,7 @@ export class NavigationMenuService {
     }
   }
 
-  /** เมนูแถบบน — root + displayZone TOP, เรียง SEQ, สูงสุด 8 */
+  /** Top bar menus — root + displayZone TOP, sorted by SEQ, max 8 */
   getTopMenus(): NavigationMenuRecord[] {
     try {
       return this.records()
@@ -42,7 +42,7 @@ export class NavigationMenuService {
     }
   }
 
-  /** เมนู sidebar — tree จาก parent + displayZone SIDE */
+  /** Sidebar menus — tree built from parent + displayZone SIDE */
   getSidebarTree(): SidebarMenuNode[] {
     try {
       const sideRecords = this.records()
@@ -54,7 +54,7 @@ export class NavigationMenuService {
     }
   }
 
-  /** เมนู sidebar แบบ flat list ตาม Figma */
+  /** Sidebar menus as a flat list per Figma */
   getSidebarFlatNav(): SidebarNavItem[] {
     try {
       const flat: SidebarNavItem[] = [];

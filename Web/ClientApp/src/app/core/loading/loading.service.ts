@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class LoadingService {
-  /** แสดง overlay loading ทั้งหน้า */
+  /** Show the full-page loading overlay */
   readonly visible = signal(true);
 
   show(): void {

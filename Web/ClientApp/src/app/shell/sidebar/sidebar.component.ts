@@ -1,26 +1,48 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { NavigationMenuService } from '../../core/navigation/navigation-menu.service';
 import { SidebarMenuNode } from '../../core/navigation/navigation-menu.model';
+import { FavoritesService } from '../../core/navigation/favorites.service';
 import { LayoutService } from '../../core/layout/layout.service';
+
+type SidebarTab = 'main' | 'fav';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink],
   host: { '[class.is-collapsed]': 'collapsed()' },
   styles: [`
     :host {
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      align-self: stretch;
+      align-self: stretch;     /* เต็มสูงพื้นที่ content (fixed shell) */
       width: 280px;
-      min-height: 100%;
+      min-height: 0;
       transition: width 0.2s ease;
     }
     :host(.is-collapsed) { width: 60px; }
+
+    /* Mobile: off-canvas drawer (overlay) */
+    @media (max-width: 767px) {
+      :host {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 2px 0 16px rgba(0, 0, 0, 0.18);
+      }
+      :host(.is-collapsed) { width: 280px; }   /* ไม่ใช้ rail บนมือถือ */
+      :host-context(.dad-shell--drawer-open) { transform: translateX(0); }
+    }
   `],
   template: `
     <aside class="dad-sidebar" [class.dad-sidebar--collapsed]="collapsed()">
@@ -37,7 +59,70 @@ import { LayoutService } from '../../core/layout/layout.service';
         </div>
       </div>
 
+      <!-- Top nav (ย้ายมาจาก header) — เฉพาะมือถือ -->
+      @if (isMobile()) {
+        <div class="dad-sidebar__mobile-nav">
+          @for (m of topMenus; track m.menuCode) {
+            <a
+              [routerLink]="m.routePath || '/'"
+              (click)="onNavClick()"
+              class="dad-sidebar__mobile-nav-item"
+            >{{ m.menuName }}</a>
+          }
+        </div>
+      }
+
+      <!-- Tabs: เมนูหลัก / รายการโปรด (ซ่อนตอน rail) -->
+      @if (!collapsed()) {
+        <div class="dad-sidebar__tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            class="dad-sidebar__tab"
+            [class.dad-sidebar__tab--active]="activeTab === 'main'"
+            [attr.aria-selected]="activeTab === 'main'"
+            (click)="activeTab = 'main'"
+          >เมนูหลัก</button>
+          <button
+            type="button"
+            role="tab"
+            class="dad-sidebar__tab"
+            [class.dad-sidebar__tab--active]="activeTab === 'fav'"
+            [attr.aria-selected]="activeTab === 'fav'"
+            (click)="activeTab = 'fav'"
+          >รายการโปรด</button>
+        </div>
+      }
+
       <nav class="dad-sidebar__nav" aria-label="เมนูด้านข้าง">
+        <!-- ── รายการโปรด ── -->
+        @if (activeTab === 'fav' && !collapsed()) {
+          @for (item of favoriteItems(); track item.menuCode) {
+            <div class="dad-sidebar__group">
+              <a
+                [routerLink]="item.routePath || '/'"
+                (click)="onNavClick()"
+                [class.dad-sidebar__nav-item--active]="isActive(item.routePath)"
+                class="dad-sidebar__nav-item dad-sidebar__nav-item--child"
+              >
+                <span class="dad-sidebar__nav-label dad-sidebar__nav-label--child">{{ item.menuName }}</span>
+                <button
+                  type="button"
+                  class="dad-sidebar__fav dad-sidebar__fav--on"
+                  title="เอาออกจากรายการโปรด"
+                  (click)="toggleFav(item.routePath, $event)"
+                >
+                  <i class="pi pi-star-fill"></i>
+                </button>
+              </a>
+            </div>
+          } @empty {
+            <p class="dad-sidebar__empty">ยังไม่มีรายการโปรด<br />กดดาวที่เมนูเพื่อเพิ่ม</p>
+          }
+        }
+
+        <!-- ── เมนูหลัก ── -->
+        @if (activeTab === 'main' || collapsed()) {
         @for (node of menuTree; track node.menuCode) {
           @if (node.children.length) {
             <div class="dad-sidebar__group">
@@ -66,26 +151,33 @@ import { LayoutService } from '../../core/layout/layout.service';
                 @for (child of node.children; track child.menuCode) {
                   <a
                     [routerLink]="child.routePath || '/'"
-                    routerLinkActive="dad-sidebar__nav-item--active"
-                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="onNavClick()"
+                    [class.dad-sidebar__nav-item--active]="isActive(child.routePath)"
                     class="dad-sidebar__nav-item dad-sidebar__nav-item--child"
                   >
                     <span class="dad-sidebar__bullet-slot" aria-hidden="true">
                       <span class="dad-sidebar__bullet"></span>
                     </span>
                     <span class="dad-sidebar__nav-label dad-sidebar__nav-label--child">{{ child.menuName }}</span>
+                    <button
+                      type="button"
+                      class="dad-sidebar__fav"
+                      [class.dad-sidebar__fav--on]="isFav(child.routePath)"
+                      [title]="isFav(child.routePath) ? 'เอาออกจากรายการโปรด' : 'เพิ่มเป็นรายการโปรด'"
+                      (click)="toggleFav(child.routePath, $event)"
+                    >
+                      <i class="pi" [class.pi-star-fill]="isFav(child.routePath)" [class.pi-star]="!isFav(child.routePath)"></i>
+                    </button>
                   </a>
                 }
               }
 
-              <!-- Flyout — แสดงเฉพาะตอน rail (collapsed) เมื่อ hover -->
+              <!-- Flyout (rail/collapsed hover) — แสดงเฉพาะรายการลูก ไม่แสดงหัวเมนูหลัก -->
               <div class="dad-sidebar__flyout" role="menu">
-                <span class="dad-sidebar__flyout-title">{{ node.menuName }}</span>
                 @for (child of node.children; track child.menuCode) {
                   <a
                     [routerLink]="child.routePath || '/'"
-                    routerLinkActive="dad-sidebar__flyout-item--active"
-                    [routerLinkActiveOptions]="{ exact: true }"
+                    [class.dad-sidebar__flyout-item--active]="isActive(child.routePath)"
                     class="dad-sidebar__flyout-item"
                     role="menuitem"
                   >{{ child.menuName }}</a>
@@ -96,8 +188,8 @@ import { LayoutService } from '../../core/layout/layout.service';
             <div class="dad-sidebar__group">
               <a
                 [routerLink]="node.routePath || '/'"
-                routerLinkActive="dad-sidebar__nav-item--active"
-                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="onNavClick()"
+                [class.dad-sidebar__nav-item--active]="isActive(node.routePath)"
                 class="dad-sidebar__nav-item dad-sidebar__nav-item--link"
                 [class.dad-sidebar__nav-item--pwd]="node.menuCode === 'EREMT07'"
                 [attr.title]="collapsed() ? node.menuName : null"
@@ -108,6 +200,15 @@ import { LayoutService } from '../../core/layout/layout.service';
                   </span>
                 }
                 <span class="dad-sidebar__nav-label">{{ node.menuName }}</span>
+                <button
+                  type="button"
+                  class="dad-sidebar__fav"
+                  [class.dad-sidebar__fav--on]="isFav(node.routePath)"
+                  [title]="isFav(node.routePath) ? 'เอาออกจากรายการโปรด' : 'เพิ่มเป็นรายการโปรด'"
+                  (click)="toggleFav(node.routePath, $event)"
+                >
+                  <i class="pi" [class.pi-star-fill]="isFav(node.routePath)" [class.pi-star]="!isFav(node.routePath)"></i>
+                </button>
               </a>
 
               <!-- Flyout label — แสดงเฉพาะตอน rail (collapsed) เมื่อ hover -->
@@ -117,6 +218,7 @@ import { LayoutService } from '../../core/layout/layout.service';
             </div>
           }
         }
+        }
       </nav>
     </aside>
   `,
@@ -125,18 +227,88 @@ export class SidebarComponent implements OnInit {
   private readonly navMenu = inject(NavigationMenuService);
   private readonly router = inject(Router);
   private readonly layout = inject(LayoutService);
+  private readonly favorites = inject(FavoritesService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly collapsed = this.layout.sidebarCollapsed;
+  readonly isMobile = this.layout.isMobile;
 
   menuTree: SidebarMenuNode[] = this.navMenu.getSidebarTree();
+  topMenus = this.navMenu.getTopMenus();
   private readonly collapsedParents = new Set<string>();
+  activeTab: SidebarTab = 'main';
+  activeRoutePath = '';
 
   ngOnInit(): void {
     try {
+      this.computeActive(this.router.url);
       this.initCollapsedState();
+      this.router.events
+        .pipe(
+          filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+          takeUntilDestroyed(this.destroyRef),
+        )
+        .subscribe(e => this.computeActive(e.urlAfterRedirects));
     } catch (error) {
       console.error('[SidebarComponent] ngOnInit error:', error);
     }
+  }
+
+  onNavClick(): void {
+    if (this.layout.isMobile()) this.layout.closeDrawer();
+  }
+
+  // ── favorites ──
+  isFav(routePath?: string): boolean {
+    return this.favorites.isFavorite(routePath);
+  }
+
+  toggleFav(routePath: string | undefined, ev: Event): void {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.favorites.toggle(routePath);
+  }
+
+  favoriteItems(): SidebarMenuNode[] {
+    const flat: SidebarMenuNode[] = [];
+    const walk = (nodes: SidebarMenuNode[]): void => {
+      for (const n of nodes) {
+        if (n.routePath && this.favorites.isFavorite(n.routePath)) flat.push(n);
+        if (n.children?.length) walk(n.children);
+      }
+    };
+    walk(this.menuTree);
+    return flat;
+  }
+
+  // ── active state (longest-prefix) ──
+  private allRoutePaths(): string[] {
+    const paths: string[] = [];
+    const walk = (nodes: SidebarMenuNode[]): void => {
+      for (const n of nodes) {
+        if (n.routePath) paths.push(n.routePath);
+        if (n.children?.length) walk(n.children);
+      }
+    };
+    walk(this.menuTree);
+    return paths;
+  }
+
+  private computeActive(url: string): void {
+    const clean = (url || '').split('?')[0].split('#')[0];
+    let best = '';
+    for (const p of this.allRoutePaths()) {
+      if (p === '/') continue;
+      if ((clean === p || clean.startsWith(p + '/')) && p.length > best.length) {
+        best = p;
+      }
+    }
+    if (!best && clean === '/') best = '/';
+    this.activeRoutePath = best;
+  }
+
+  isActive(routePath?: string): boolean {
+    return !!routePath && routePath === this.activeRoutePath;
   }
 
   private initCollapsedState(): void {

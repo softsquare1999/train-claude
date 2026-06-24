@@ -94,7 +94,7 @@ export const appConfig: ApplicationConfig = {
     }),
     providePrimeNG({
       overlayAppendTo: 'body',
-      // primelocale th ใช้ mm/dd/yy — บังคับรูปแบบไทย dd/mm/yyyy (ปี ค.ศ. 4 หลัก)
+      // primelocale th uses mm/dd/yy — force Thai format dd/mm/yyyy (4-digit Gregorian year)
       translation: { ...th, dateFormat: 'dd/mm/yyyy' },
       theme: {
         preset: DadTheme,

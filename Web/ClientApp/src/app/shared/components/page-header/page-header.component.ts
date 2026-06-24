@@ -1,11 +1,13 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { FavoritesService } from '../../../core/navigation/favorites.service';
 
 /**
- * app-page-header — หัวข้อหน้า (ข้อความ + ดาวรายการโปรด)
- * - `title` ข้อความหัวข้อ
- * - `showFavorite` แสดงปุ่มดาว (UI เท่านั้น — logic บันทึกโปรดทำภายหลัง)
- * - `showActions` ซ่อน/แสดงโซนปุ่มด้านขวา (ผ่าน <ng-content>)
- * - `spaced` มีระยะห่างด้านล่าง
+ * app-page-header — page header (text + favorite star)
+ * - `title` header text
+ * - `showFavorite` show the star button (UI only — favorite-saving logic added later)
+ * - `showActions` hide/show the right-side button area (via <ng-content>)
+ * - `spaced` add bottom spacing
  */
 @Component({
   selector: 'app-page-header',
@@ -17,6 +19,7 @@ import { Component, Input } from '@angular/core';
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      padding: 8px 0;
     }
     .page-header--spaced { margin-bottom: 4px; }
     .page-header__title-row {
@@ -42,6 +45,7 @@ import { Component, Input } from '@angular/core';
       flex-shrink: 0;
     }
     .page-header__favorite:hover { color: #f59e0b; }
+    .page-header__favorite--on { color: #f59e0b; }
     .page-header__favorite i { font-size: 20px; }
     .page-header__actions {
       display: flex;
@@ -58,10 +62,11 @@ import { Component, Input } from '@angular/core';
           <button
             type="button"
             class="page-header__favorite"
-            title="บันทึกรายการโปรด"
+            [class.page-header__favorite--on]="isFavorite"
+            [title]="isFavorite ? 'เอาออกจากรายการโปรด' : 'บันทึกรายการโปรด'"
             aria-label="บันทึกรายการโปรด"
             (click)="onFavoriteClick()">
-            <i class="pi pi-star" aria-hidden="true"></i>
+            <i class="pi" [class.pi-star-fill]="isFavorite" [class.pi-star]="!isFavorite" aria-hidden="true"></i>
           </button>
         }
       </div>
@@ -75,16 +80,29 @@ import { Component, Input } from '@angular/core';
 })
 export class PageHeaderComponent {
   @Input() title = '';
-  /** แสดงปุ่มดาวรายการโปรด (UI — ยังไม่มี logic) */
+  /** Show the favorite star button */
   @Input() showFavorite = false;
-  /** แสดงโซนปุ่มด้านขวา */
+  /** Show the right-side button area */
   @Input() showActions = true;
-  /** มีระยะห่างด้านล่าง */
+  /** Add bottom spacing */
   @Input() spaced = true;
+  /** routePath ที่ใช้เป็น key รายการโปรด (เว้นว่าง = ใช้ route ปัจจุบัน) */
+  @Input() favoriteKey = '';
+
+  private readonly router = inject(Router);
+  private readonly favorites = inject(FavoritesService);
+
+  private get favKey(): string {
+    return this.favoriteKey || this.router.url.split('?')[0].split('#')[0];
+  }
+
+  get isFavorite(): boolean {
+    return this.favorites.isFavorite(this.favKey);
+  }
 
   onFavoriteClick(): void {
     try {
-      // TODO: บันทึกรายการโปรด
+      this.favorites.toggle(this.favKey);
     } catch (error) {
       console.error('PageHeaderComponent.onFavoriteClick failed', error);
     }

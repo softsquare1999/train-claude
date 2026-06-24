@@ -1,6 +1,6 @@
 <div class="grid gap-md">
 
-  <!-- app-textbox (สาธิต collapsible) -->
+  <!-- app-textbox (collapsible demo) -->
   <app-card header="app-textbox — Shared Component" icon="pi pi-code" [collapsible]="true">
     <div class="flex flex-wrap gap-2 mb-4">
       <p-button label="Submit" size="small" (onClick)="textboxForm.markAllAsTouched()" />
@@ -52,13 +52,13 @@
     </div>
   </app-card>
 
-  <!-- app-password · app-inputmask · app-fileupload (Shared Component ใหม่) -->
+  <!-- app-password · app-inputmask · app-fileupload (new Shared Component) -->
   <app-card header="app-password · app-inputmask · app-fileupload — Shared Component" icon="pi pi-code" [collapsible]="true">
     <div class="flex flex-wrap gap-2 mb-4">
       <p-button label="Submit" size="small" (onClick)="validateSection(newForm, $event)" />
       <p-button label="Reset" size="small" severity="secondary" [outlined]="true" (onClick)="newForm.reset()" />
     </div>
-    <!-- สาธิตระบบ 12-col: password 6 + phone 3 + idCard 3 (รวม 12) แล้ว fileupload เต็มแถว -->
+    <!-- 12-col system demo: password 6 + phone 3 + idCard 3 (total 12), then fileupload spans the full row -->
     <div [formGroup]="newForm" class="form-grid">
       <app-password class="col-span-12 md:col-span-6" formControlName="password" label="รหัสผ่าน (required, min 8)"
         placeholder="กรอกรหัสผ่าน" [feedback]="true" />
@@ -74,10 +74,10 @@
     </div>
   </app-card>
 
-  <!-- app-file-attachment (เป็น card ในตัว ไม่ต้องครอบ app-card ซ้ำ) -->
+  <!-- app-file-attachment (is a card itself, no need to wrap in another app-card) -->
   <app-file-attachment [(ngModel)]="attachmentFiles" [ngModelOptions]="{ standalone: true }" />
 
-  <!-- ตัวอย่างเปิดในรูปแบบ Dialog (ปุ่ม "แนบเอกสาร" → dialog + footer ยกเลิก/ยืนยัน) -->
+  <!-- Example of opening in a Dialog (the "Attach document" button → dialog + cancel/confirm footer) -->
   <div>
     <p-button label="แนบเอกสาร" icon="pi pi-paperclip" (onClick)="attachDialogVisible = true" />
     <p-dialog header="แนบเอกสาร" [(visible)]="attachDialogVisible" [modal]="true" [draggable]="false"
@@ -104,7 +104,7 @@
     </div>
   </app-card>
 
-  <!-- DatePicker · InputOtp · IconField · FloatLabel (PrimeNG ดิบ) -->
+  <!-- DatePicker · InputOtp · IconField · FloatLabel (raw PrimeNG) -->
   <!-- <app-card header="DatePicker · InputOtp · IconField · FloatLabel" icon="pi pi-calendar">
     <div class="form-grid-2">
       <div class="field">
@@ -156,7 +156,7 @@
     </div>
   </app-card>
 
-  <!-- InputGroup (PrimeNG ดิบ) -->
+  <!-- InputGroup (raw PrimeNG) -->
   <app-card header="InputGroup" icon="pi pi-sitemap" [collapsible]="true">
     <div class="form-grid-2">
       <div class="field">

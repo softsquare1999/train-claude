@@ -3,16 +3,47 @@ import { Injectable, signal } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class LayoutService {
   private readonly STORAGE_KEY = 'dad-rental-sidebar-collapsed';
+  private static readonly MOBILE_QUERY = '(max-width: 767px)';
 
-  /** true = sidebar ย่อเหลือแถบไอคอน (rail), false = แสดงเต็ม */
+  /** true = sidebar collapsed to an icon rail (desktop/laptop), false = fully shown */
   readonly sidebarCollapsed = signal<boolean>(this.getSavedState());
 
+  /** true = หน้าจอขนาดมือถือ (< 768px) */
+  readonly isMobile = signal<boolean>(false);
+
+  /** true = drawer (เมนู overlay บนมือถือ) เปิดอยู่ */
+  readonly drawerOpen = signal<boolean>(false);
+
+  constructor() {
+    try {
+      if (typeof window !== 'undefined' && window.matchMedia) {
+        const mq = window.matchMedia(LayoutService.MOBILE_QUERY);
+        this.isMobile.set(mq.matches);
+        mq.addEventListener('change', (e) => {
+          this.isMobile.set(e.matches);
+          if (!e.matches) this.drawerOpen.set(false); // ออกจากมือถือ → ปิด drawer
+        });
+      }
+    } catch (error) {
+      console.error('[LayoutService] media query init error:', error);
+    }
+  }
+
+  /** ปุ่มแฮมเบอร์เกอร์: มือถือ → เปิด/ปิด drawer, จอใหญ่ → ย่อ/ขยาย rail */
   toggleSidebar(): void {
     try {
-      this.setSidebarCollapsed(!this.sidebarCollapsed());
+      if (this.isMobile()) {
+        this.drawerOpen.set(!this.drawerOpen());
+      } else {
+        this.setSidebarCollapsed(!this.sidebarCollapsed());
+      }
     } catch (error) {
       console.error('[LayoutService] toggleSidebar error:', error);
     }
+  }
+
+  closeDrawer(): void {
+    this.drawerOpen.set(false);
   }
 
   setSidebarCollapsed(collapsed: boolean): void {
