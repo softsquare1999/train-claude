@@ -22,8 +22,7 @@ jobs:
         run: |
           IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/web
           TAG=${{ steps.set_tag.outputs.tag }}
-          cd Web/ClientApp
-          docker build -t $IMAGE:$TAG -t $IMAGE:latest -f docker/Dockerfile .
+          docker build -t $IMAGE:$TAG -t $IMAGE:latest -f Web/ClientApp/docker/Dockerfile Web/ClientApp
           docker push $IMAGE:$TAG
           docker push $IMAGE:latest
 
