@@ -22,7 +22,8 @@ import { CommonModule } from '@angular/common';
     .section-title {
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 12px;
       font-size: 15px;
       font-weight: 800;
       line-height: 1.25;
@@ -31,7 +32,16 @@ import { CommonModule } from '@angular/common';
       transition: margin-bottom var(--card-collapse-duration, 280ms) ease;
     }
     .section-title--collapsed { margin-bottom: 0; }
-    .section-title__text { display: inline-flex; align-items: center; gap: 4px; }
+    .section-title__text { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+    .section-title__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
     .section-title__text i:not(.pi-chevron-down) { color: var(--dad-primary, #003878); font-size: 17px; }
     .section-title__toggle {
       display: inline-flex;
@@ -91,6 +101,9 @@ import { CommonModule } from '@angular/common';
               </button>
             }
           </span>
+          <div class="section-title__actions">
+            <ng-content select="[cardActions]" />
+          </div>
         </div>
       }
       <div

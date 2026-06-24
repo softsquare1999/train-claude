@@ -15,68 +15,89 @@
         <input pInputText [(ngModel)]="table1SearchQuery" placeholder="ค้นหา ชื่อ / เลขที่เอกสาร..." class="w-full h-[34px]" />
       </div>
     }
-    <p-table [value]="table1Data" [paginator]="table1ShowPaginator" [rows]="5" [rowsPerPageOptions]="[5,10,15]"
-      [showCurrentPageReport]="true" currentPageReportTemplate="แสดง {first}–{last} จาก {totalRecords} รายการ"
-      styleClass="p-datatable-sm" defaultSortOrder="-1">
+    <p-table appTable [value]="table1Data" [paginator]="table1ShowPaginator" [rows]="5">
       <ng-template pTemplate="header">
         <tr>
-          <th pSortableColumn="no" class="w-[55px]">No. <p-sortIcon field="no" /></th>
-          <th pSortableColumn="docNo" class="w-[130px]">เลขที่ <p-sortIcon field="docNo" /></th>
-          <th pSortableColumn="name">ชื่อ <p-sortIcon field="name" /></th>
-          <th pSortableColumn="amount" class="w-[130px] text-right">จำนวนเงิน <p-sortIcon field="amount" /></th>
-          <th class="w-[140px]">สถานะ</th>
-          <th class="w-[80px]">จัดการ</th>
+          <th pSortableColumn="no" class="w-[55px] text-center">No. <p-sortIcon field="no" /></th>
+          <th pSortableColumn="docNo" class="w-[130px] text-center">เลขที่ <p-sortIcon field="docNo" /></th>
+          <th pSortableColumn="name" class="text-center">ชื่อ <p-sortIcon field="name" /></th>
+          <th pSortableColumn="amount" class="w-[130px] text-center">จำนวนเงิน <p-sortIcon field="amount" /></th>
+          <th class="w-[140px] text-center">สถานะ</th>
+          <th class="w-[180px] text-center">จัดการ</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-row>
         <tr>
-          <td>{{ row.no }}</td>
-          <td><a class="link-code cursor-pointer text-center" (click)="toast('info',row.docNo)">{{ row.docNo }}</a></td>
-          <td class="text-left">{{ row.name }}</td>
-          <td class="text-right">{{ row.amount | number:'1.2-2' }}</td>
-          <td><span [class]="'status '+row.statusClass">{{ row.statusLabel }}</span></td>
-          <td class="flex gap-1 justify-center">
-            <p-button icon="pi pi-pencil" size="small" [outlined]="true" severity="secondary" />
-            <p-button icon="pi pi-trash" size="small" [outlined]="true" severity="danger" />
+          <td class="text-center">{{ row.no }}</td>
+          <td class="text-start">
+            <a class="text-primary font-semibold cursor-pointer" (click)="toast('info', row.docNo)">{{ row.docNo }}</a>
+          </td>
+          <td class="text-start">{{ row.name }}</td>
+          <td class="text-end">{{ row.amount | number:'1.2-2' }}</td>
+          <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
+          <td class="text-center">
+            <div class="inline-flex items-center justify-center gap-1.5">
+              <button type="button" title="ดูรายละเอียด" aria-label="ดูรายละเอียด"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="toast('info', row.docNo)">
+                <i class="pi pi-eye"></i>
+              </button>
+              <button type="button" title="แก้ไข" aria-label="แก้ไข"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="toast('info', 'แก้ไข ' + row.docNo)">
+                <i class="pi pi-pen-to-square"></i>
+              </button>
+              <button type="button" title="เพิ่มเติม" aria-label="เพิ่มเติม"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                (click)="table1SelectedRow = row; table1RowMenu.toggle($event)">
+                <i class="pi pi-ellipsis-v"></i>
+              </button>
+              <button type="button" title="ลบ" aria-label="ลบ"
+                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#f2c5c5] bg-[#fff5f5] text-[#d32f2f] hover:bg-[#fde8e8] hover:border-[#d32f2f] transition-colors cursor-pointer"
+                (click)="toast('warn', 'ลบ ' + row.docNo)">
+                <i class="pi pi-trash"></i>
+              </button>
+              <p-menu #table1RowMenu [model]="table1RowMenuItems" [popup]="true" appendTo="body" />
+            </div>
           </td>
         </tr>
       </ng-template>
     </p-table>
   </app-card>
 
-  <!-- Table 2 : Search + Checkbox -->
+  <!-- Table 2 : Search + Checkbox (รูปแบบ demo-master) -->
   <app-card header="Table 2 — Search · Checkbox Selection" icon="pi pi-check-square">
     <div class="max-w-[320px] mb-3">
       <input pInputText [(ngModel)]="table2SearchQuery" placeholder="ค้นหา ชื่อ / เลขที่เอกสาร..." class="w-full h-[34px]" />
     </div>
-    <p-table [value]="table2Data" [(selection)]="table2Selected" dataKey="no" [paginator]="true" [rows]="5"
-      [rowsPerPageOptions]="[5,10,15]" [showCurrentPageReport]="true"
-      currentPageReportTemplate="แสดง {first}–{last} จาก {totalRecords} รายการ" styleClass="p-datatable-sm">
+    <p-table appTable [value]="table2Data" [(selection)]="table2Selected" dataKey="no" [paginator]="true" [rows]="5">
       <ng-template pTemplate="header">
         <tr>
           <th class="w-[42px] text-center"><p-tableHeaderCheckbox /></th>
-          <th class="w-[55px]">No.</th>
-          <th class="w-[130px]">เลขที่เอกสาร</th>
-          <th>ชื่อ</th>
-          <th class="w-[130px] text-right">จำนวนเงิน</th>
-          <th class="w-[140px]">สถานะ</th>
+          <th class="w-[55px] text-center">No.</th>
+          <th class="w-[130px] text-center">เลขที่เอกสาร</th>
+          <th class="text-center">ชื่อ</th>
+          <th class="w-[130px] text-center">จำนวนเงิน</th>
+          <th class="w-[140px] text-center">สถานะ</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-row>
         <tr>
           <td class="text-center"><p-tableCheckbox [value]="row" /></td>
-          <td>{{ row.no }}</td>
-          <td><a class="link-code cursor-pointer" (click)="toast('info',row.docNo)">{{ row.docNo }}</a></td>
-          <td class="text-left">{{ row.name }}</td>
-          <td class="text-right">{{ row.amount | number:'1.2-2' }}</td>
-          <td><span [class]="'status '+row.statusClass">{{ row.statusLabel }}</span></td>
+          <td class="text-center">{{ row.no }}</td>
+          <td class="text-start">
+            <a class="text-primary font-semibold cursor-pointer" (click)="toast('info', row.docNo)">{{ row.docNo }}</a>
+          </td>
+          <td class="text-start">{{ row.name }}</td>
+          <td class="text-end">{{ row.amount | number:'1.2-2' }}</td>
+          <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
         </tr>
       </ng-template>
     </p-table>
   </app-card>
 
-  <!-- Table 3 : Edit Cell + Column Group + Export + Horizontal -->
-  <app-card header="Table 3 — Edit Cell · Column Group · Export · Horizontal Scroll" icon="pi pi-table">
+  <!-- Table 3 : Edit Cell + Column Group + Export + Horizontal (รูปแบบ demo-master) -->
+  <!-- <app-card header="Table 3 — Edit Cell · Column Group · Export · Horizontal Scroll" icon="pi pi-table">
     <div class="demo-info-bar mb-3">
       <label class="flex items-center gap-2 text-[13px] text-[#39454f]">
         Width (px):
@@ -89,47 +110,60 @@
       <p-button label="Export CSV" icon="pi pi-file-export" severity="info" (onClick)="exportCsv()" />
     </div>
     <div [style.width.px]="table3ScrollWidth" class="overflow-x-auto max-w-full">
-      <p-table [value]="tableData" [editMode]="'row'" dataKey="no" styleClass="p-datatable-sm" [scrollable]="true" [scrollHeight]="table3ScrollHeight + 'px'">
+      <p-table appTable [value]="tableData" [editMode]="'row'" dataKey="no" [paginator]="false"
+        [scrollable]="true" [scrollHeight]="table3ScrollHeight + 'px'">
         <ng-template pTemplate="header">
           <tr>
-            <th rowspan="2" class="w-[50px]">No.</th>
+            <th rowspan="2" class="w-[50px] text-center">No.</th>
             <th colspan="2" class="text-center bg-[#f0f4f8]">ข้อมูลเอกสาร</th>
-            <th rowspan="2" class="w-[130px] text-right">จำนวนเงิน</th>
+            <th rowspan="2" class="w-[130px] text-center">จำนวนเงิน</th>
             <th colspan="2" class="text-center bg-[#f0f4f8]">สถานะ</th>
-            <th rowspan="2" class="w-[90px]">จัดการ</th>
+            <th rowspan="2" class="w-[180px] text-center">จัดการ</th>
           </tr>
           <tr>
-            <th class="w-[130px]">เลขที่เอกสาร</th>
-            <th class="min-w-[180px]">ชื่อ</th>
-            <th class="w-[100px]">Code</th>
-            <th class="w-[130px]">Label</th>
+            <th class="w-[130px] text-center">เลขที่เอกสาร</th>
+            <th class="min-w-[180px] text-center">ชื่อ</th>
+            <th class="w-[100px] text-center">Code</th>
+            <th class="w-[130px] text-center">Label</th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-row let-editing="editing" let-ri="rowIndex">
           <tr [pEditableRow]="row">
-            <td>{{ row.no }}</td>
-            <td>
+            <td class="text-center">{{ row.no }}</td>
+            <td class="text-start">
               <p-cellEditor>
                 <ng-template pTemplate="input"><input pInputText [(ngModel)]="row.docNo" class="w-full h-[30px]" /></ng-template>
                 <ng-template pTemplate="output">{{ row.docNo }}</ng-template>
               </p-cellEditor>
             </td>
-            <td class="text-left">
+            <td class="text-start">
               <p-cellEditor>
                 <ng-template pTemplate="input"><input pInputText [(ngModel)]="row.name" class="w-full h-[30px]" /></ng-template>
                 <ng-template pTemplate="output">{{ row.name }}</ng-template>
               </p-cellEditor>
             </td>
-            <td class="text-right">{{ row.amount | number:'1.2-2' }}</td>
-            <td>{{ row.status }}</td>
-            <td><span [class]="'status '+row.statusClass">{{ row.statusLabel }}</span></td>
+            <td class="text-end">{{ row.amount | number:'1.2-2' }}</td>
+            <td class="text-center">{{ row.status }}</td>
+            <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
             <td class="text-center">
               @if (!editing) {
-                <p-button pInitEditableRow icon="pi pi-pencil" size="small" [outlined]="true" severity="secondary" (onClick)="toast('info','แก้ไขแถว '+row.no)" />
+                <button type="button" title="แก้ไข" aria-label="แก้ไข"
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                  pInitEditableRow (click)="toast('info', 'แก้ไขแถว ' + row.no)">
+                  <i class="pi pi-pen-to-square"></i>
+                </button>
               } @else {
-                <div class="flex gap-1 justify-center">
-                  <p-button pSaveEditableRow icon="pi pi-check" size="small" [outlined]="true" severity="success" (onClick)="toast('success','บันทึกแถว '+row.no)" />
-                  <p-button pCancelEditableRow icon="pi pi-times" size="small" [outlined]="true" severity="danger" />
+                <div class="inline-flex items-center justify-center gap-1.5">
+                  <button type="button" title="บันทึก" aria-label="บันทึก"
+                    class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
+                    pSaveEditableRow (click)="toast('success', 'บันทึกแถว ' + row.no)">
+                    <i class="pi pi-check"></i>
+                  </button>
+                  <button type="button" title="ยกเลิก" aria-label="ยกเลิก"
+                    class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#f2c5c5] bg-[#fff5f5] text-[#d32f2f] hover:bg-[#fde8e8] hover:border-[#d32f2f] transition-colors cursor-pointer"
+                    pCancelEditableRow>
+                    <i class="pi pi-times"></i>
+                  </button>
                 </div>
               }
             </td>
@@ -137,12 +171,12 @@
         </ng-template>
       </p-table>
     </div>
-  </app-card>
+  </app-card> -->
 
   <!-- Tree -->
-  <app-card header="Tree" icon="pi pi-sitemap">
+  <!-- <app-card header="Tree" icon="pi pi-sitemap">
     <p-tree [value]="treeNodes" styleClass="w-full" />
-  </app-card>
+  </app-card> -->
 
   <!-- Timeline -->
   <app-card header="Timeline" icon="pi pi-clock">
@@ -160,17 +194,17 @@
   </app-card>
 
   <!-- FileUpload (PrimeNG ดิบ — ดู app-fileupload ใน Form tab สำหรับ wrapper กลาง) -->
-  <app-card header="FileUpload" icon="pi pi-upload">
+  <!-- <app-card header="FileUpload" icon="pi pi-upload">
     <div class="flex flex-col gap-3">
       <p-fileupload mode="basic" name="file" [auto]="false" chooseLabel="เลือกไฟล์" class="w-full" />
       <p-fileupload name="files" [multiple]="true" accept=".pdf,.xlsx,.docx" maxFileSize="10000000"
         [customUpload]="true" (uploadHandler)="toast('success','อัพโหลดแล้ว')" chooseLabel="เลือกไฟล์"
         uploadLabel="อัพโหลด" cancelLabel="ยกเลิก" />
     </div>
-  </app-card>
+  </app-card> -->
 
   <!-- DataView -->
-  <app-card header="DataView" icon="pi pi-th-large">
+  <!-- <app-card header="DataView" icon="pi pi-th-large">
     <p-dataview [value]="dataViewItems">
       <ng-template pTemplate="list" let-items>
         <div class="flex flex-col gap-px">
@@ -192,10 +226,10 @@
         </div>
       </ng-template>
     </p-dataview>
-  </app-card>
+  </app-card> -->
 
   <!-- OrderList / PickList -->
-  <div class="form-grid-2">
+  <!-- <div class="form-grid-2">
     <app-card header="OrderList" icon="pi pi-sort">
       <p-orderlist [value]="orderList" [listStyle]="{'height':'180px'}">
         <ng-template pTemplate="item" let-item>
@@ -212,10 +246,10 @@
         </ng-template>
       </p-picklist>
     </app-card>
-  </div>
+  </div> -->
 
   <!-- TreeTable -->
-  <app-card header="TreeTable" icon="pi pi-table">
+  <!-- <app-card header="TreeTable" icon="pi pi-table">
     <p-treetable [value]="treeTableNodes" styleClass="p-treetable-sm">
       <ng-template pTemplate="header">
         <tr>
@@ -232,13 +266,13 @@
         </tr>
       </ng-template>
     </p-treetable>
-  </app-card>
+  </app-card> -->
 
   <!-- Paginator standalone -->
-  <app-card header="Paginator (Standalone)" icon="pi pi-angle-right">
+  <!-- <app-card header="Paginator (Standalone)" icon="pi pi-angle-right">
     <div class="mb-2 text-[13px] text-[#64727c]">หน้าปัจจุบัน first={{ paginatorFirst }}, rows={{ paginatorRows }}</div>
     <p-paginator [first]="paginatorFirst" [rows]="paginatorRows" [totalRecords]="100" [rowsPerPageOptions]="[5,10,20]"
       (onPageChange)="onPageChange($event)" currentPageReportTemplate="แสดง {first}–{last} จาก {totalRecords} รายการ" [showCurrentPageReport]="true" />
-  </app-card>
+  </app-card> -->
 
 </div>

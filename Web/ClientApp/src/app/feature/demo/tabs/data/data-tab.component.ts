@@ -15,9 +15,10 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { MessageService, TreeNode } from 'primeng/api';
+import { MessageService, MenuItem, TreeNode } from 'primeng/api';
+import { MenuModule } from 'primeng/menu';
 
-import { CardComponent } from '../../../../shared/components/card/card.component';
+import { CardComponent, TableDefaultsDirective } from '../../../../shared/components';
 
 interface DemoItem { id: number; name: string; code: string; }
 
@@ -28,8 +29,8 @@ interface DemoItem { id: number; name: string; code: string; }
     DecimalPipe, FormsModule,
     TableModule, TreeModule, TimelineModule, FileUploadModule, DataViewModule,
     OrderListModule, PickListModule, TreeTableModule, PaginatorModule,
-    ButtonModule, InputTextModule, InputNumberModule, ToggleSwitchModule,
-    CardComponent,
+    ButtonModule, InputTextModule, InputNumberModule, ToggleSwitchModule, MenuModule,
+    CardComponent, TableDefaultsDirective,
   ],
   templateUrl: './data-tab.component.html',
 })
@@ -64,6 +65,12 @@ export class DemoDataTabComponent {
   table1ShowPaginator = true;
   table1SearchEnabled = false;
   table1SearchQuery = '';
+  table1SelectedRow?: { no: number; docNo: string; name: string };
+  readonly table1RowMenuItems: MenuItem[] = [
+    { label: 'ดูประวัติ', icon: 'pi pi-history', command: () => this.toast('info', 'ดูประวัติ') },
+    { label: 'พิมพ์เอกสาร', icon: 'pi pi-print', command: () => this.toast('info', 'พิมพ์เอกสาร') },
+    { label: 'ดาวน์โหลด', icon: 'pi pi-download', command: () => this.toast('info', 'ดาวน์โหลด') },
+  ];
   get table1Data() {
     if (!this.table1SearchEnabled || !this.table1SearchQuery.trim()) return this.tableData;
     const q = this.table1SearchQuery.toLowerCase();

@@ -3,16 +3,43 @@
   <!-- Toast / Message -->
   <app-card header="Toast · Message (inline)" icon="pi pi-bell">
     <div class="flex flex-wrap gap-2 mb-4">
-      <p-button label="Success" severity="success" icon="pi pi-check" (onClick)="toast('success','บันทึกข้อมูลสำเร็จ')" />
-      <p-button label="Info" severity="info" icon="pi pi-info-circle" (onClick)="toast('info','มีข้อมูลใหม่')" />
-      <p-button label="Warning" severity="warn" icon="pi pi-exclamation-triangle" (onClick)="toast('warn','กรุณาตรวจสอบ')" />
-      <p-button label="Error" severity="danger" icon="pi pi-times-circle" (onClick)="toast('error','เกิดข้อผิดพลาด')" />
+      <p-button label="Success" severity="success" icon="pi pi-check" (onClick)="toast('success','สำเร็จ','บันทึกข้อมูลสำเร็จแล้ว')" />
+      <p-button label="Info" severity="info" icon="pi pi-info-circle" (onClick)="toast('info','ข้อมูลเพิ่มเติม','ระบบจะประมวลผลรายการภายในเวลาที่กำหนด')" />
+      <p-button label="Warning" severity="warn" icon="pi pi-exclamation-triangle" (onClick)="toast('warn','ข้อมูลไม่ครบถ้วน','กรุณาตรวจสอบและแก้ไขข้อมูลให้ครบถ้วน')" />
+      <p-button label="Error" severity="danger" icon="pi pi-times-circle" (onClick)="toast('error','เกิดข้อผิดพลาด','ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่อีกครั้ง')" />
     </div>
-    <div class="flex flex-col gap-2">
-      <p-message severity="success" text="บันทึกข้อมูลเรียบร้อยแล้ว" [closable]="true" />
-      <p-message severity="info" text="ระบบกำลังประมวลผล กรุณารอสักครู่" [closable]="true" />
-      <p-message severity="warn" text="ข้อมูลยังไม่ครบถ้วน กรุณาตรวจสอบ" [closable]="true" />
-      <p-message severity="error" text="ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้" [closable]="true" />
+    <div class="flex flex-col gap-3">
+      <div class="dad-banner dad-banner--warn">
+        <i class="dad-banner__icon pi pi-exclamation-triangle"></i>
+        <div class="dad-banner__body">
+          <p class="dad-banner__title">ข้อมูลไม่ครบถ้วน</p>
+          <p class="dad-banner__desc">กรุณาตรวจสอบและแก้ไขข้อมูลให้ครบถ้วน แล้วบันทึกอีกครั้ง</p>
+        </div>
+      </div>
+
+      <div class="dad-banner dad-banner--success">
+        <i class="dad-banner__icon pi pi-check-circle"></i>
+        <div class="dad-banner__body">
+          <p class="dad-banner__title">สำเร็จ</p>
+          <p class="dad-banner__desc">บันทึกข้อมูลสำเร็จแล้ว</p>
+        </div>
+      </div>
+
+      <div class="dad-banner dad-banner--error">
+        <i class="dad-banner__icon pi pi-times-circle"></i>
+        <div class="dad-banner__body">
+          <p class="dad-banner__title">ข้อผิดพลาด</p>
+          <p class="dad-banner__desc">ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+      </div>
+
+      <div class="dad-banner dad-banner--info">
+        <i class="dad-banner__icon pi pi-info-circle"></i>
+        <div class="dad-banner__body">
+          <p class="dad-banner__title">ข้อมูลเพิ่มเติม</p>
+          <p class="dad-banner__desc">ระบบจะประมวลผลรายการภายในเวลาที่กำหนด</p>
+        </div>
+      </div>
     </div>
   </app-card>
 
@@ -20,14 +47,14 @@
   <app-card header="Dialog · ConfirmDialog" icon="pi pi-window-maximize">
     <div class="flex gap-2 flex-wrap">
       <p-button label="เปิด Dialog" icon="pi pi-external-link" (onClick)="dialogVisible=true" />
-      <p-button label="Confirm (ลบ)" severity="danger" [outlined]="true" icon="pi pi-trash" (onClick)="showConfirm()" />
+      <p-button appAction="delete" label="Confirm (ลบ)" (onClick)="showConfirm()" />
     </div>
 
     <p-dialog header="ชื่อ Dialog" [(visible)]="dialogVisible" [modal]="true" [draggable]="false" styleClass="modal-lg">
       <p class="text-[#64727c] m-0">เนื้อหาใน Dialog สามารถใส่ form หรือข้อมูลได้</p>
       <ng-template pTemplate="footer">
-        <p-button label="ยกเลิก" severity="secondary" [outlined]="true" (onClick)="dialogVisible=false" />
-        <p-button label="ยืนยัน" (onClick)="dialogVisible=false; toast('success','ยืนยันแล้ว')" />
+        <p-button appAction="cancel" label="ยกเลิก" (onClick)="dialogVisible=false" />
+        <p-button appAction="confirm" label="ยืนยัน" (onClick)="dialogVisible=false; toast('success','ยืนยันแล้ว')" />
       </ng-template>
     </p-dialog>
   </app-card>

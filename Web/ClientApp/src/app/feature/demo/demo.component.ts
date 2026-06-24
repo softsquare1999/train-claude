@@ -23,10 +23,10 @@ import {
   imports: [
     ToastModule, ConfirmDialogModule, TabsModule,
     DemoFormTabComponent, DemoActionButtonsTabComponent, DemoComponentButtonTabComponent,
-    DemoDataTabComponent, DemoOverlayTabComponent, DemoNavTabComponent,
+    DemoDataTabComponent, DemoOverlayTabComponent,
     DemoPanelTabComponent, DemoMiscTabComponent, DemoMediaTabComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './demo.component.html',
 })
-export class DemoComponent {}
+export class DemoComponent { }

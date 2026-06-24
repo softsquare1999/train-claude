@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { JsonPipe } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, Validators, AbstractControl } from '@angular/forms';
+import { markTouchedAndScroll } from '../../../../shared/utils/form-validation.util';
 
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputOtpModule } from 'primeng/inputotp';
@@ -39,7 +39,7 @@ import { FileAttachmentComponent } from '../../../../shared/components/file-atta
   standalone: true,
   imports: [
     JsonPipe, FormsModule, ReactiveFormsModule,
-    ButtonModule, InputTextModule, SelectModule, TreeSelectModule, DatePickerModule,
+    ButtonModule, InputTextModule, TreeSelectModule, DatePickerModule,
     InputOtpModule, IconFieldModule, InputIconModule, FloatLabelModule,
     InputGroupModule, InputGroupAddonModule, ListboxModule, DialogModule,
     CardComponent, TextboxComponent, TextareaComponent, InputNumberComponent,
@@ -52,8 +52,14 @@ import { FileAttachmentComponent } from '../../../../shared/components/file-atta
 export class DemoFormTabComponent {
   private readonly fb = inject(FormBuilder);
 
+  /** ตรวจฟอร์ม: touch ทุกช่อง + เลื่อนไปยังช่องแรกที่ไม่ผ่าน (จำกัดขอบเขตในการ์ดที่กดปุ่ม) */
+  validateSection(form: AbstractControl, ev: Event): void {
+    const card = (ev.target as HTMLElement | null)?.closest('app-card') as HTMLElement | null;
+    markTouchedAndScroll(form, card);
+  }
+
   form = this.fb.group({
-    select: [null],
+    select: [null as string | null, Validators.required],
   });
 
   textboxForm = this.fb.group({

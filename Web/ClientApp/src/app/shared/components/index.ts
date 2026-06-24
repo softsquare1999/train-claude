@@ -11,6 +11,12 @@ export { DadLoadingOverlayComponent } from './loading/dad-loading-overlay.compon
 
 // directives
 export { TableDefaultsDirective } from '../directives/table-defaults.directive';
+export { ButtonActionDirective } from '../directives/button-action.directive';
+export type { AppButtonAction } from '../directives/button-action.directive';
+export { ValidateOnSubmitDirective } from '../directives/validate-on-submit.directive';
+
+// utils
+export { scrollToFirstInvalid, markTouchedAndScroll } from '../utils/form-validation.util';
 
 // Form controls (ControlValueAccessor)
 export { TextboxComponent } from './textbox/textbox.component';

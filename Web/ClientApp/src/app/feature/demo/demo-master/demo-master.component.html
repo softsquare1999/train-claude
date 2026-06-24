@@ -21,6 +21,8 @@
             placeholder="กรุณาเลือก" />
           <app-number formControlName="refNo" label="เลขที่" placeholder="กรุณาเลือก" />
         </div>
+        <app-textarea formControlName="fontPreview" label="ตัวอย่างข้อความ" [rows]="4"
+          placeholder="พิมพ์หรือแก้ไขข้อความยาวเพื่อเทียบความอ่านง่ายของฟอนต์" />
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg">
           <div class="flex justify-end">
             <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />
@@ -33,8 +35,12 @@
     </form>
   </app-card>
 
-  <app-card header="รายละเอียด" [collapsible]="true">
-    <p-table appTable [value]="tableData" [paginator]="true">
+    <app-card header="รายละเอียด" [collapsible]="true">
+      <div cardActions class="flex flex-wrap items-center gap-2">
+          <p-button appAction="add" label="เพิ่ม" (onClick)="addRow()" />
+          <p-button appAction="export" label="Export" (onClick)="exportExcel()" />
+      </div>
+      <p-table appTable [value]="tableData" [paginator]="true">
       <ng-template pTemplate="header">
         <tr>
           <th pSortableColumn="requestNo" class="w-[160px] text-center">เลขที่คำขอ
@@ -70,28 +76,24 @@
           </td>
           <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
           <td class="text-center">
-            <p-button  icon="pi pi-paperclip" size="small" (onClick)="attachDocument(row)" />
+            <p-button icon="pi pi-paperclip" size="small" (onClick)="attachDocument(row)" />
           </td>
           <td class="text-center">
             <div class="inline-flex items-center justify-center gap-1.5">
               <button type="button" title="ดูรายละเอียด" aria-label="ดูรายละเอียด"
-                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
-                (click)="viewDetail(row)">
+                class="dad-table-action" (click)="viewDetail(row)">
                 <i class="pi pi-eye"></i>
               </button>
               <button type="button" title="แก้ไข" aria-label="แก้ไข"
-                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
-                (click)="editRow(row)">
-                <i class="pi pi-pencil"></i>
+                class="dad-table-action" (click)="editRow(row)">
+                <i class="pi pi-pen-to-square"></i>
               </button>
               <button type="button" title="เพิ่มเติม" aria-label="เพิ่มเติม"
-                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#cfdbe8] text-primary hover:bg-[#eef4fb] hover:border-primary transition-colors cursor-pointer"
-                (click)="selectedRow = row; rowMenu.toggle($event)">
+                class="dad-table-action" (click)="selectedRow = row; rowMenu.toggle($event)">
                 <i class="pi pi-ellipsis-v"></i>
               </button>
               <button type="button" title="ลบ" aria-label="ลบ"
-                class="w-8 h-8 inline-flex items-center justify-center rounded-[8px] border border-[#f2c5c5] bg-[#fff5f5] text-[#d32f2f] hover:bg-[#fde8e8] hover:border-[#d32f2f] transition-colors cursor-pointer"
-                (click)="deleteRow(row)">
+                class="dad-table-action dad-table-action--danger" (click)="deleteRow(row)">
                 <i class="pi pi-trash"></i>
               </button>
               <p-menu #rowMenu [model]="rowMenuItems" [popup]="true" appendTo="body" />
@@ -107,8 +109,7 @@
   (onHide)="onAttachDialogHide()">
   <app-file-attachment [(ngModel)]="attachFiles" [ngModelOptions]="{ standalone: true }" [collapsible]="false" />
   <ng-template pTemplate="footer">
-    <p-button label="ยกเลิก" icon="pi pi-times" severity="secondary" [outlined]="true"
-      (onClick)="cancelAttachDocument()" />
-    <p-button label="ยืนยัน" icon="pi pi-check" (onClick)="confirmAttachDocument()" />
+    <p-button appAction="cancel" label="ยกเลิก" icon="pi pi-times" (onClick)="cancelAttachDocument()" />
+    <p-button appAction="confirm" label="ยืนยัน" icon="pi pi-check" (onClick)="confirmAttachDocument()" />
   </ng-template>
 </p-dialog>

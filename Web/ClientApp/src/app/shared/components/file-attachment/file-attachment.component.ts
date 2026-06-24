@@ -21,11 +21,11 @@ interface AttachItem { no: number; name: string; file: File; }
   host: { class: 'block' },
   template: `
     <div class="bg-white border border-[#dce4ea] rounded-lg overflow-hidden">
-      <div class="flex items-center justify-between gap-sm px-5 py-4 text-[17px] font-extrabold text-[#1f2d52] border-b border-[#eef1f4]">
+      <div class="flex items-center justify-between gap-sm px-5 py-3 text-[17px] font-extrabold text-primary border-b border-[#eef1f4]">
         <span>{{ title }}</span>
         @if (collapsible) {
           <button type="button"
-            class="border-0 bg-transparent text-[#1f2d52] cursor-pointer text-lg leading-none p-1 hover:text-primary"
+            class="border-0 bg-transparent text-primary cursor-pointer text-lg leading-none p-1 hover:text-primary"
             (click)="collapsed = !collapsed" [title]="collapsed ? 'ขยาย' : 'ย่อ'">
             <i [class]="collapsed ? 'pi pi-plus' : 'pi pi-minus'"></i>
           </button>
@@ -35,8 +35,8 @@ interface AttachItem { no: number; name: string; file: File; }
       @if (!collapsed) {
         <div class="px-5 py-[18px]">
           <!-- info / เงื่อนไข -->
-          <div class="flex items-center gap-3 px-4 py-3 mb-4 bg-[#eef4f8] border border-[#dbe6ef] rounded-md text-[#c1122f] font-bold text-sm">
-            <i class="pi pi-image text-xl shrink-0"></i>
+          <div class="flex items-center gap-3 px-4 py-3 mb-4 bg-[#eef4f8] border border-[#dbe6ef] rounded-md text-primary font-bold text-sm">
+            <i class="pi pi-exclamation-triangle text-xl shrink-0 text-[#f59e0b]"></i>
             <span>{{ infoText }}</span>
           </div>
 
@@ -56,7 +56,6 @@ interface AttachItem { no: number; name: string; file: File; }
               [disabled]="isDisabled" (change)="onFileInputChange($event)" />
           </div>
 
-          <!-- ตารางรายการไฟล์ -->
           @if (items.length) {
             <p-table [value]="items" [paginator]="true" [rows]="rows"
               [rowsPerPageOptions]="[5,10,20]" [showCurrentPageReport]="true"
@@ -64,8 +63,8 @@ interface AttachItem { no: number; name: string; file: File; }
               styleClass="p-datatable-sm mt-4">
               <ng-template pTemplate="header">
                 <tr>
-                  <th pSortableColumn="no" class="w-[90px] text-center">ลำดับ <p-sortIcon field="no" /></th>
-                  <th pSortableColumn="name" class="text-start">ชื่อเอกสาร <p-sortIcon field="name" /></th>
+                  <th pSortableColumn="no" class="w-[90px]">ลำดับ <p-sortIcon field="no" /></th>
+                  <th pSortableColumn="name" class="text-center">ชื่อเอกสาร <p-sortIcon field="name" /></th>
                   <th class="w-[80px] text-center">ลบ</th>
                 </tr>
               </ng-template>
@@ -112,7 +111,7 @@ export class FileAttachmentComponent implements ControlValueAccessor {
   private readonly confirmService = inject(ConfirmationService, { optional: true });
 
   value: File[] = [];
-  items: AttachItem[] = [];      // view-model สำหรับตาราง (sort ได้จริงทั้ง no/name)
+  items: AttachItem[] = [];      
   isDisabled = false;
   isDragging = false;
   collapsed = false;
@@ -153,7 +152,7 @@ export class FileAttachmentComponent implements ControlValueAccessor {
   onFileInputChange(e: Event): void {
     const input = e.target as HTMLInputElement;
     if (input.files?.length) this.addFiles(input.files);
-    input.value = ''; // เคลียร์เพื่อให้เลือกไฟล์เดิมซ้ำได้
+    input.value = ''; 
   }
 
   private addFiles(list: FileList): void {

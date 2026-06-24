@@ -14,10 +14,13 @@ import {
   PageHeaderComponent,
   SelectComponent,
   TableDefaultsDirective,
+  ButtonActionDirective,
   TextboxComponent,
-  InputNumberComponent
+  InputNumberComponent,
+  TextareaComponent
 } from '../../../shared/components';
 import {
+  DEMO_MASTER_FONT_PREVIEW_SAMPLE,
   DEMO_MASTER_MOCK_ROWS,
   DEMO_MASTER_REF_REQUESTS,
   DEMO_MASTER_SERVICE_TYPES,
@@ -42,8 +45,10 @@ import {
     DatePickerComponent,
     FileAttachmentComponent,
     TableDefaultsDirective,
+    ButtonActionDirective,
     TextboxComponent,
-    InputNumberComponent
+    InputNumberComponent,
+    TextareaComponent
 
   ],
   templateUrl: './demo-master.component.html',
@@ -91,6 +96,7 @@ export class DemoMasterComponent implements OnInit {
         refRequestNo: null,
         requestStatus: null,
         refNo: null,
+        fontPreview: DEMO_MASTER_FONT_PREVIEW_SAMPLE,
       });
     } catch (error) {
       console.error('DemoMasterComponent.buildForm failed', error);
@@ -122,10 +128,37 @@ export class DemoMasterComponent implements OnInit {
         requestDate: null,
         refRequestNo: null,
         requestStatus: null,
+        fontPreview: DEMO_MASTER_FONT_PREVIEW_SAMPLE,
       });
       this.tableData = [...this.allRows];
     } catch (error) {
       console.error('DemoMasterComponent.clear failed', error);
+    }
+  }
+
+  addRow(): void {
+    try {
+      this.messageService?.add({
+        severity: 'success',
+        summary: 'เพิ่ม',
+        detail: 'เปิดหน้าสร้างคำขอรับบริการ (demo)',
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.addRow failed', error);
+    }
+  }
+
+  exportExcel(): void {
+    try {
+      this.messageService?.add({
+        severity: 'info',
+        summary: 'ส่งออก Excel',
+        detail: `ส่งออก ${this.tableData.length} รายการ (demo)`,
+        life: 3000,
+      });
+    } catch (error) {
+      console.error('DemoMasterComponent.exportExcel failed', error);
     }
   }
 

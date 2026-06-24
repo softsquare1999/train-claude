@@ -83,9 +83,9 @@
 
   <app-card header="Export · Download · Upload" icon="pi pi-download">
     <div class="btn-grid">
-      <p-button label="Export Excel" icon="pi pi-file-export" [outlined]="true" />
-      <p-button label="Export PDF" icon="pi pi-file-pdf" />
-      <p-button label="Export docx" icon="pi pi-file" />
+      <p-button appAction="export" label="Export Excel" icon="pi pi-file-export" severity="info" />
+      <p-button label="Export PDF" icon="pi pi-file-pdf" severity="info" />
+      <p-button label="Export docx" icon="pi pi-file" severity="info" />
       <p-button label="ดาวน์โหลด" icon="pi pi-download" />
       <p-button label="ดาวน์โหลด Template" icon="pi pi-download" [outlined]="true" />
       <p-button label="อัปโหลดข้อมูล" icon="pi pi-upload" />
@@ -97,8 +97,8 @@
     <div class="btn-grid">
       <p-button label="เลือก" icon="pi pi-check-square" />
       <p-button label="ยกเลิกการเลือก" icon="pi pi-minus-circle" />
-      <p-button label="ยกเลิกเอกสาร" icon="pi pi-ban" [outlined]="true" />
-      <p-button label="ยกเลิก" icon="pi pi-times-circle" [outlined]="true" />
+      <p-button label="ยกเลิกเอกสาร" icon="pi pi-ban" severity="danger" [outlined]="true" />
+      <p-button label="ยกเลิก" icon="pi pi-times-circle" severity="danger" [outlined]="true" />
       <p-button label="ปิด" icon="pi pi-times" [outlined]="true" />
       <p-button label="ล้าง" icon="pi pi-eraser" [outlined]="true" />
       <p-button label="ย้อนกลับ" icon="pi pi-undo" [outlined]="true" />
@@ -106,7 +106,7 @@
     </div>
   </app-card>
 
-  <app-card header="SpeedDial · SplitButton" icon="pi pi-bolt">
+  <!-- <app-card header="SpeedDial · SplitButton" icon="pi pi-bolt">
     <div class="flex flex-wrap gap-12 items-end">
       <div>
         <p class="font-bold mb-3">SpeedDial (direction: up)</p>
@@ -119,6 +119,6 @@
         <p-splitbutton label="บันทึก" icon="pi pi-save" [model]="splitItems" (onClick)="toast('success','บันทึกแล้ว')" />
       </div>
     </div>
-  </app-card>
+  </app-card> -->
 
 </div>

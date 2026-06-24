@@ -6,7 +6,11 @@ export interface DemoMasterSearchForm {
   refRequestNo: string | null;
   requestStatus: string | null;
   refNo : number | null;
+  fontPreview: string;
 }
+
+export const DEMO_MASTER_FONT_PREVIEW_SAMPLE =
+  'ขอความอนุเคราะห์ตรวจสอบคำขอรับบริการหรือคำร้องที่ยื่นเข้ามา พร้อมเอกสารประกอบให้ครบถ้วน ถูกต้องตามระเบียบปฏิบัติของกรมที่ดิน เพื่อให้เจ้าหน้าที่สามารถดำเนินการตรวจสอบ ประสานงาน และแจ้งผลการพิจารณาแก่ผู้ยื่นคำขอได้อย่างรวดเร็ว โปร่งใส และเป็นธรรม';
 
 export interface DemoMasterRow {
   requestNo: string;
