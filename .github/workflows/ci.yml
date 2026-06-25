@@ -40,6 +40,5 @@ jobs:
             TAG=$TAG
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
-            nerdctl compose up -d --pull always --force-recreate webspa &&
-            nerdctl exec nginx nginx -s reload
+            docker compose up -d --pull always --force-recreate webspa
           "
