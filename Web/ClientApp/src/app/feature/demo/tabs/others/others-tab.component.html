@@ -1,0 +1,12 @@
+<div class="grid gap-md">
+
+  <!-- Map + Details -->
+  <app-card header="Map + Details (รายละเอียดสถานที่)" icon="pi pi-map">
+    <app-map-detail
+      mapTitle="แผนที่"
+      detailTitle="รายละเอียด"
+      [mapQuery]="mapQuery"
+      [items]="contactItems" />
+  </app-card>
+
+</div>

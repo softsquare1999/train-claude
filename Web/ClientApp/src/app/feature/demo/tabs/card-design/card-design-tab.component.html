@@ -1,0 +1,258 @@
+<div class="grid gap-md">
+
+  <!-- 1) Stat / KPI cards -->
+  <app-card header="Stat Cards (สรุปตัวเลข)" icon="pi pi-chart-line">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      @for (s of stats; track s.label) {
+        <div class="rounded-md bg-white p-5 shadow-level-1 hover:shadow-level-2 transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-lg" [class]="s.iconClass">
+              <i [class]="s.icon"></i>
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold" [class]="s.up ? 'text-success' : 'text-error'">
+              <i [class]="s.up ? 'pi pi-arrow-up-right' : 'pi pi-arrow-down-right'"></i>{{ s.delta }}
+            </span>
+          </div>
+          <p class="mt-4 text-2xl font-extrabold text-on-surface">{{ s.value }}</p>
+          <p class="text-sm text-on-surface-variant">{{ s.label }}</p>
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 2) Listing cards (รูป + ราคา + สถานะ) -->
+  <app-card header="Listing Cards (การ์ดพื้นที่เช่า)" icon="pi pi-building">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (l of listings; track l.title) {
+        <div class="group overflow-hidden rounded-md bg-white shadow-level-1 hover:shadow-level-3 transition-shadow">
+          <div class="relative overflow-hidden">
+            <img [src]="l.image" [alt]="l.title" class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold shadow" [class]="l.statusClass">{{ l.statusLabel }}</span>
+          </div>
+          <div class="p-4">
+            <h3 class="text-base font-bold text-primary">{{ l.title }}</h3>
+            <div class="mt-2 flex items-center gap-4 text-sm text-on-surface-variant">
+              <span class="inline-flex items-center gap-1"><i class="pi pi-expand text-xs"></i>{{ l.area }}</span>
+              <span class="inline-flex items-center gap-1"><i class="pi pi-building text-xs"></i>{{ l.floor }}</span>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-outline-variant/50 pt-3">
+              <span class="text-lg font-extrabold text-on-surface">{{ l.price }}<span class="text-xs font-medium text-on-surface-variant">/เดือน</span></span>
+              <button class="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-container transition-colors">ดูรายละเอียด</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 3) Profile cards -->
+  <app-card header="Profile Cards" icon="pi pi-user">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- centered -->
+      <div class="rounded-md bg-white p-6 text-center shadow-level-1">
+        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary text-2xl font-bold text-white">สม</div>
+        <h3 class="mt-3 text-lg font-bold text-on-surface">สมชาย ใจดี</h3>
+        <p class="text-sm text-on-surface-variant">ผู้ดูแลระบบ</p>
+        <div class="mt-4 flex justify-center gap-6">
+          <div><p class="text-lg font-bold text-primary">128</p><p class="text-xs text-on-surface-variant">สัญญา</p></div>
+          <div><p class="text-lg font-bold text-primary">34</p><p class="text-xs text-on-surface-variant">รออนุมัติ</p></div>
+          <div><p class="text-lg font-bold text-primary">98%</p><p class="text-xs text-on-surface-variant">สำเร็จ</p></div>
+        </div>
+        <div class="mt-5 flex gap-2">
+          <button class="flex-1 rounded-md bg-primary py-2 text-sm font-semibold text-white hover:bg-primary-container transition-colors">ติดตาม</button>
+          <button class="flex-1 rounded-md border border-outline-variant py-2 text-sm font-semibold text-on-surface-variant hover:bg-surface-container-low transition-colors">ข้อความ</button>
+        </div>
+      </div>
+      <!-- cover header -->
+      <div class="overflow-hidden rounded-md bg-white shadow-level-1">
+        <div class="h-24" style="background: linear-gradient(120deg,#002a5c,#0056a8)"></div>
+        <div class="px-6 pb-6">
+          <div class="-mt-10 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-secondary-gold text-2xl font-bold text-white">DA</div>
+          <h3 class="mt-3 text-lg font-bold text-on-surface">ฝ่ายบริหารพื้นที่</h3>
+          <p class="text-sm text-on-surface-variant">DAD Rental Portal</p>
+          <p class="mt-3 text-sm text-on-surface-variant">ดูแลการเช่าพื้นที่ คำขอบริการ และการอนุมัติสัญญาภายในศูนย์ราชการฯ</p>
+          <button class="mt-4 w-full rounded-md bg-primary py-2 text-sm font-semibold text-white hover:bg-primary-container transition-colors">ดูโปรไฟล์</button>
+        </div>
+      </div>
+    </div>
+  </app-card>
+
+  <!-- 4) Pricing cards -->
+  <!-- <app-card header="Pricing Cards" icon="pi pi-tags">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+      @for (p of plans; track p.name) {
+        <div class="relative rounded-lg border bg-white p-6 transition-shadow"
+          [class]="p.popular ? 'border-primary shadow-level-2 ring-1 ring-primary' : 'border-outline-variant shadow-level-1 hover:shadow-level-2'">
+          @if (p.popular) {
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">แนะนำ</span>
+          }
+          <h3 class="text-base font-bold text-on-surface">{{ p.name }}</h3>
+          <p class="mt-2"><span class="text-3xl font-extrabold text-primary">{{ p.price }}</span><span class="text-sm text-on-surface-variant">/{{ p.period }}</span></p>
+          <ul class="mt-4 space-y-2">
+            @for (f of p.features; track f) {
+              <li class="flex items-center gap-2 text-sm text-on-surface-variant"><i class="pi pi-check-circle text-success"></i>{{ f }}</li>
+            }
+          </ul>
+          <button class="mt-6 w-full rounded-md py-2 text-sm font-semibold transition-colors"
+            [class]="p.popular ? 'bg-primary text-white hover:bg-primary-container' : 'border border-primary text-primary hover:bg-primary/5'">{{ p.cta }}</button>
+        </div>
+      }
+    </div>
+  </app-card> -->
+
+ 
+
+  <!-- 6) Horizontal media card -->
+  <app-card header="Horizontal Media Card" icon="pi pi-id-card">
+    <div class="flex flex-col sm:flex-row overflow-hidden rounded-md bg-white shadow-level-1 max-w-2xl">
+      <img src="https://primefaces.org/cdn/primeng/images/demo/nature/nature4.jpg" alt="ประกาศ" class="h-44 w-full object-cover sm:h-auto sm:w-48" />
+      <div class="flex flex-col p-5">
+        <span class="text-xs font-bold uppercase tracking-wide text-primary">ประกาศ</span>
+        <h3 class="mt-1 text-lg font-bold text-on-surface">เปิดให้จองพื้นที่เช่ารอบใหม่</h3>
+        <p class="mt-2 text-sm text-on-surface-variant">เปิดรับคำขอเช่าพื้นที่อาคาร A–D ตั้งแต่วันที่ 1 ก.ค. 2568 เป็นต้นไป ผ่านระบบพอร์ทัลสมาชิก</p>
+        <div class="mt-auto flex items-center gap-4 pt-4 text-xs text-on-surface-variant">
+          <span class="inline-flex items-center gap-1"><i class="pi pi-calendar"></i>25 มิ.ย. 2568</span>
+          <span class="inline-flex items-center gap-1"><i class="pi pi-eye"></i>1,240</span>
+        </div>
+      </div>
+    </div>
+  </app-card>
+
+  <!-- 7) Feature cards -->
+  <app-card header="Feature Cards" icon="pi pi-th-large">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      @for (f of features; track f.title) {
+        <div class="rounded-md border border-outline-variant bg-white p-6 text-center transition hover:border-primary hover:shadow-level-2">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-xl text-primary"><i [class]="f.icon"></i></span>
+          <h3 class="mt-3 font-bold text-on-surface">{{ f.title }}</h3>
+          <p class="mt-1 text-sm text-on-surface-variant">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 8) Gradient / hero card -->
+  <app-card header="Gradient / Highlight Card" icon="pi pi-star">
+    <div class="relative overflow-hidden rounded-lg p-8 text-white" style="background: linear-gradient(135deg,#002a5c 0%,#003878 55%,#0056a8 100%)">
+      <div class="relative z-10 max-w-lg">
+        <h3 class="text-xl font-extrabold">พอร์ทัลสมาชิก DAD</h3>
+        <p class="mt-2 text-sm text-white/80">บริการเช่าพื้นที่อย่างเป็นทางการ — ค้นหา จอง และจัดการสัญญาได้ในที่เดียว</p>
+        <button class="mt-5 rounded-md bg-secondary-fixed px-4 py-2 text-sm font-bold text-on-secondary-fixed transition hover:brightness-95">เริ่มต้นใช้งาน</button>
+      </div>
+      <i class="pi pi-building absolute -bottom-6 -right-4 text-[140px] text-white/10"></i>
+    </div>
+  </app-card>
+
+  <!-- 9) Image overlay cards (ข้อความซ้อนบนภาพ) -->
+  <app-card header="Image Overlay Cards (ข้อความซ้อนบนภาพ)" icon="pi pi-image">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (l of listings; track l.title) {
+        <div class="group relative overflow-hidden rounded-lg shadow-level-1 hover:shadow-level-3 transition-shadow">
+          <img [src]="l.image" [alt]="l.title" class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+          <span class="absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-bold shadow" [class]="l.statusClass">{{ l.statusLabel }}</span>
+          <div class="absolute inset-x-0 bottom-0 p-4 text-white">
+            <h3 class="text-base font-bold">{{ l.title }}</h3>
+            <div class="mt-1 flex items-center justify-between">
+              <span class="text-sm text-white/85"><i class="pi pi-expand text-xs"></i> {{ l.area }} · {{ l.floor }}</span>
+              <span class="text-lg font-extrabold">{{ l.price }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 10) Activity timeline + task/checklist -->
+  <!-- <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+    <app-card header="Activity Timeline Card" icon="pi pi-history">
+      <div class="rounded-md bg-white p-6 shadow-level-1">
+        <ol class="relative">
+          <span class="absolute left-[9px] top-2 bottom-2 w-0.5 bg-outline-variant/60"></span>
+          @for (a of activities; track a.title) {
+            <li class="relative flex gap-4 pb-5 last:pb-0">
+              <span class="relative z-10 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] text-white ring-4 ring-white" [class]="a.dotClass">
+                <i [class]="a.icon"></i>
+              </span>
+              <div class="-mt-0.5">
+                <p class="text-sm font-semibold text-on-surface">{{ a.title }}</p>
+                <p class="text-xs text-on-surface-variant">{{ a.time }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </app-card>
+
+    <app-card header="Task / Checklist Card" icon="pi pi-check-square">
+      <div class="rounded-md bg-white p-6 shadow-level-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-on-surface">ขั้นตอนทำสัญญาเช่า</h3>
+          <span class="text-sm font-bold text-primary">{{ taskProgress }}%</span>
+        </div>
+        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-container-high">
+          <div class="h-full rounded-full bg-primary transition-all duration-500" [style.width.%]="taskProgress"></div>
+        </div>
+        <ul class="mt-4 space-y-3">
+          @for (t of tasks; track t.label) {
+            <li class="flex items-center gap-3">
+              <span class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px]" [class]="t.done ? 'bg-success text-white' : 'border-2 border-outline-variant text-transparent'">
+                <i class="pi pi-check"></i>
+              </span>
+              <span class="text-sm" [class]="t.done ? 'text-on-surface-variant line-through' : 'text-on-surface'">{{ t.label }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </app-card>
+  </div> -->
+
+  <!-- 11) Document / file cards -->
+  <app-card header="Document / File Cards" icon="pi pi-folder">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (d of documents; track d.name) {
+        <div class="flex items-center gap-3 rounded-md border border-outline-variant bg-white p-4 transition hover:border-primary hover:shadow-level-1">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg text-lg" [class]="d.iconClass">
+            <i [class]="d.icon"></i>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-semibold text-on-surface">{{ d.name }}</p>
+            <p class="text-xs text-on-surface-variant">{{ d.size }}</p>
+          </div>
+          <button class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md text-on-surface-variant transition hover:bg-surface-container-low hover:text-primary" aria-label="ดาวน์โหลด">
+            <i class="pi pi-download text-sm"></i>
+          </button>
+        </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 12) Testimonial / quote cards -->
+  <app-card header="Testimonial / Quote Cards" icon="pi pi-comments">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="relative overflow-hidden rounded-lg bg-white p-6 shadow-level-1">
+        <span class="absolute right-5 top-1 font-serif text-6xl leading-none text-primary/15">&rdquo;</span>
+        <p class="relative text-sm leading-relaxed text-on-surface-variant">ระบบใช้งานง่าย ยื่นคำขอเช่าและติดตามสถานะได้สะดวกมาก ช่วยประหยัดเวลาไปได้เยอะ</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">กม</div>
+          <div>
+            <p class="text-sm font-bold text-on-surface">กมล ผู้เช่า</p>
+            <p class="text-xs text-on-surface-variant">ร้านค้า อาคาร A</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative overflow-hidden rounded-lg bg-primary p-6 text-white shadow-level-2">
+        <span class="absolute right-5 top-1 font-serif text-6xl leading-none text-white/20">&rdquo;</span>
+        <p class="relative text-sm leading-relaxed text-white/90">การจัดการสัญญาและเอกสารทั้งหมดอยู่ในที่เดียว ทำให้ทีมงานทำงานได้เร็วขึ้นมาก</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-gold text-sm font-bold text-white">ธน</div>
+          <div>
+            <p class="text-sm font-bold">ธนา ผู้จัดการ</p>
+            <p class="text-xs text-white/70">ฝ่ายบริหารพื้นที่</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-card>
+
+</div>

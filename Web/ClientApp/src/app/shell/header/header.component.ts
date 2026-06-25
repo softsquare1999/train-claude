@@ -1,11 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  HostListener,
-  inject,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AvatarModule } from 'primeng/avatar';
@@ -13,13 +6,7 @@ import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
 import { AuthService } from '../../core/authentication/auth.service';
 import { NavigationMenuService } from '../../core/navigation/navigation-menu.service';
-import { I18nService, SupportedLanguage } from '../../core/i18n/i18n.service';
 import { LayoutService } from '../../core/layout/layout.service';
-
-interface LangOption {
-  code: SupportedLanguage;
-  label: string;
-}
 
 @Component({
   selector: 'app-header',
@@ -55,45 +42,15 @@ interface LangOption {
               [routerLinkActiveOptions]="{ exact: item.routePath === '/' }"
               class="dad-top-header__link"
             >
-              {{ item.menuName }}
+              @if (item.menuIcon) {
+                <i [class]="item.menuIcon" class="dad-top-header__link-icon" aria-hidden="true"></i>
+              }
+              <span class="dad-top-header__link-label">{{ item.menuName }}</span>
             </a>
           }
         </nav>
 
         <div class="dad-top-header__actions">
-          <div class="dad-lang-switcher" #langSwitcher>
-            <button
-              type="button"
-              class="dad-lang-switcher__trigger"
-              title="เปลี่ยนภาษา"
-              aria-label="เปลี่ยนภาษา"
-              aria-haspopup="listbox"
-              [attr.aria-expanded]="langPanelOpen"
-              (click)="toggleLangPanel($event)"
-            >
-              <i class="pi pi-globe dad-lang-switcher__globe" aria-hidden="true"></i>
-              <span class="dad-lang-switcher__label">{{ currentLangOption.label }}</span>
-              <i class="pi pi-chevron-down dad-lang-switcher__chevron" aria-hidden="true"></i>
-            </button>
-
-            @if (langPanelOpen) {
-              <div class="dad-lang-switcher__panel" role="listbox" aria-label="เลือกภาษา">
-                @for (opt of langOptions; track opt.code) {
-                  <button
-                    type="button"
-                    role="option"
-                    class="dad-lang-switcher__option"
-                    [class.dad-lang-switcher__option--active]="currentLang === opt.code"
-                    [attr.aria-selected]="currentLang === opt.code"
-                    (click)="selectLanguage(opt.code)"
-                  >
-                    <span>{{ opt.label }}</span>
-                  </button>
-                }
-              </div>
-            }
-          </div>
-
           <div class="dad-top-header__actions-group">
             <button
               type="button"
@@ -116,23 +73,14 @@ interface LangOption {
   `,
 })
 export class HeaderComponent implements OnInit {
-  @ViewChild('langSwitcher') langSwitcherRef?: ElementRef<HTMLElement>;
-
   private readonly auth = inject(AuthService);
   private readonly navMenu = inject(NavigationMenuService);
-  private readonly i18n = inject(I18nService);
   private readonly layout = inject(LayoutService);
 
   readonly sidebarCollapsed = this.layout.sidebarCollapsed;
 
   topMenus = this.navMenu.getTopMenus();
   username = this.auth.getUsername() ?? 'สมชาย ไทย';
-  langPanelOpen = false;
-
-  readonly langOptions: LangOption[] = [
-    { code: 'th', label: 'ไทย' },
-    { code: 'en', label: 'English' },
-  ];
 
   userMenuItems: MenuItem[] = [
     { label: 'โปรไฟล์', icon: 'pi pi-user' },
@@ -140,25 +88,9 @@ export class HeaderComponent implements OnInit {
     { label: 'ออกจากระบบ', icon: 'pi pi-sign-out', command: () => this.logout() },
   ];
 
-  get currentLang(): SupportedLanguage {
-    try {
-      return this.i18n.currentLang();
-    } catch {
-      return 'th';
-    }
-  }
-
-  get currentLangOption(): LangOption {
-    try {
-      return this.langOptions.find(o => o.code === this.currentLang) ?? this.langOptions[0];
-    } catch {
-      return this.langOptions[0];
-    }
-  }
-
   ngOnInit(): void {
     try {
-      // no-op — lang state from I18nService
+      // no-op
     } catch (error) {
       console.error('[HeaderComponent] ngOnInit error:', error);
     }
@@ -169,39 +101,6 @@ export class HeaderComponent implements OnInit {
       this.layout.toggleSidebar();
     } catch (error) {
       console.error('[HeaderComponent] toggleSidebar error:', error);
-    }
-  }
-
-  toggleLangPanel(event: Event): void {
-    try {
-      event.stopPropagation();
-      this.langPanelOpen = !this.langPanelOpen;
-    } catch (error) {
-      console.error('[HeaderComponent] toggleLangPanel error:', error);
-    }
-  }
-
-  selectLanguage(lang: SupportedLanguage): void {
-    try {
-      this.i18n.switchLanguage(lang);
-      this.langPanelOpen = false;
-    } catch (error) {
-      console.error('[HeaderComponent] selectLanguage error:', error);
-    }
-  }
-
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    try {
-      if (!this.langPanelOpen) {
-        return;
-      }
-      const root = this.langSwitcherRef?.nativeElement;
-      if (root && !root.contains(event.target as Node)) {
-        this.langPanelOpen = false;
-      }
-    } catch (error) {
-      console.error('[HeaderComponent] onDocumentClick error:', error);
     }
   }
 

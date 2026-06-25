@@ -5,8 +5,9 @@
 
 
 <div class="page-card">
-  <p-tabs [value]="'form'">
+  <p-tabs [value]="'dashboard'">
   <p-tablist>
+    <p-tab value="dashboard">Dashboard</p-tab>
     <p-tab value="form">Form</p-tab>
     <p-tab value="action-buttons">Action Buttons</p-tab>
     <p-tab value="component-button">Component-Button</p-tab>
@@ -16,9 +17,12 @@
     <p-tab value="panel">Panel / Layout</p-tab>
     <p-tab value="misc">Misc</p-tab>
     <p-tab value="media">Media</p-tab>
+    <p-tab value="card-design">Card Design</p-tab>
+    <p-tab value="others">Others</p-tab>
   </p-tablist>
 
   <p-tabpanels>
+    <p-tabpanel value="dashboard"><app-demo-dashboard-tab /></p-tabpanel>
     <p-tabpanel value="form"><app-demo-form-tab /></p-tabpanel>
     <p-tabpanel value="action-buttons"><app-demo-action-buttons-tab /></p-tabpanel>
     <p-tabpanel value="component-button"><app-demo-component-button-tab /></p-tabpanel>
@@ -28,6 +32,8 @@
     <p-tabpanel value="panel"><app-demo-panel-tab /></p-tabpanel>
     <p-tabpanel value="misc"><app-demo-misc-tab /></p-tabpanel>
     <p-tabpanel value="media"><app-demo-media-tab /></p-tabpanel>
+    <p-tabpanel value="card-design"><app-demo-card-design-tab /></p-tabpanel>
+    <p-tabpanel value="others"><app-demo-others-tab /></p-tabpanel>
   </p-tabpanels>
   </p-tabs>
 </div>

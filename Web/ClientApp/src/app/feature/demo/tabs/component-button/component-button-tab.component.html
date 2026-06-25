@@ -10,23 +10,23 @@
       <p-button label="สร้างใบจองพื้นที่เช่า" icon="pi pi-file-plus" />
       <p-button label="ลงทะเบียนเข้าใช้งาน" icon="pi pi-arrow-right" iconPos="right" />
       <p-button label="เพิ่ม" icon="pi pi-plus" />
-      <p-button label="แนบเอกสาร" icon="pi pi-paperclip" />
+      <p-button label="แนบเอกสาร" icon="pi pi-paperclip" severity="info" />
       <p-button label="ขอเสนอใบราคาซื้อ" icon="pi pi-send" />
       <p-button label="สร้างเอกสาร" icon="pi pi-file-plus" />
-      <p-button label="ขอ QR" icon="pi pi-qrcode" />
-      <p-button label="แนบเอกสารประกอบ" icon="pi pi-paperclip" />
+      <p-button label="ขอ QR" icon="pi pi-qrcode" [outlined]="true" />
+      <p-button label="แนบเอกสารประกอบ" icon="pi pi-paperclip" severity="info" />
       <p-button label="เพิ่มเอกสารแนบ" icon="pi pi-plus" />
       <p-button label="เพิ่มรายการ" icon="pi pi-plus" />
-      <p-button label="แนบภาพประกอบ" icon="pi pi-image" />
+      <p-button label="แนบภาพประกอบ" icon="pi pi-image" severity="info" />
       <p-button label="ยืนยัน" icon="pi pi-check" />
-      <p-button label="ยืนยันข้อมูล" icon="pi pi-check-circle" />
-      <p-button label="ใช้งาน" icon="pi pi-check" />
+      <p-button label="ยืนยันข้อมูล" icon="pi pi-check" />
+      <!-- <p-button label="ใช้งาน" icon="pi pi-check" /> -->
       <p-button label="บันทึกชำระเงิน" icon="pi pi-wallet" />
-      <p-button label="อัปเดตข้อมูล" icon="pi pi-upload" />
-      <p-button label="อัปเดตสลิป" icon="pi pi-upload" />
-      <p-button label="เลือกรายการ" icon="pi pi-list" />
-      <p-button label="เลือก" icon="pi pi-check-square" />
-      <p-button label="ยกเลิกการเลือก" icon="pi pi-minus-circle" />
+      <p-button label="อัปเดตข้อมูล" icon="pi pi-upload" severity="info" />
+      <p-button label="อัปเดตสลิป" icon="pi pi-upload" severity="info" />
+      <p-button label="เลือกรายการ" icon="pi pi-list" [outlined]="true" />
+      <p-button label="เลือก" icon="pi pi-check-square" [outlined]="true" />
+      <p-button label="ยกเลิกการเลือก" icon="pi pi-minus-circle" severity="danger" [outlined]="true" />
     </div>
   </section>
 
@@ -34,7 +34,7 @@
   <section class="component-button-group">
     <p class="component-button-group__title">Secondary — Outlined</p>
     <div class="btn-grid">
-      <p-button label="ล้าง" icon="pi pi-eraser" [outlined]="true" />
+      <p-button label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" />
       <p-button label="ยกเลิก" icon="pi pi-times" severity="danger" [outlined]="true" />
       <p-button label="ลบข้อมูล" icon="pi pi-trash" severity="danger" [outlined]="true" />
       <p-button label="พิมพ์เอกสาร" icon="pi pi-print" [outlined]="true" />

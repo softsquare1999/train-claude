@@ -3,11 +3,11 @@ import { NavigationMenuRecord } from './navigation-menu.model';
 
 export const NAVIGATION_MENU_MOCK: NavigationMenuRecord[] = [
   // ── Top navigation (displayZone: TOP) — public web pages, not programs ──
-  { menuCode: 'TOP_HOME',     menuName: 'หน้าหลัก',           routePath: '/',              sortOrder: 1, active: true, displayZone: 'TOP' },
-  { menuCode: 'TOP_SEARCH',   menuName: 'ค้นหาพื้นที่เช่า',   routePath: '/search',        sortOrder: 2, active: true, displayZone: 'TOP' },
-  { menuCode: 'TOP_SERVICE',  menuName: 'แจ้งบริการต่างๆ',   routePath: '/services',      sortOrder: 3, active: true, displayZone: 'TOP' },
-  { menuCode: 'TOP_DOWNLOAD', menuName: 'ดาวน์โหลด',          routePath: '/downloads',     sortOrder: 4, active: true, displayZone: 'TOP' },
-  { menuCode: 'TOP_ABOUT',    menuName: 'เกี่ยวกับเรา',       routePath: '/about',         sortOrder: 5, active: true, displayZone: 'TOP' },
+  { menuCode: 'TOP_HOME',     menuName: 'หน้าหลัก',           routePath: '/',              sortOrder: 1, active: true, displayZone: 'TOP', menuIcon: 'pi pi-home' },
+  { menuCode: 'TOP_SEARCH',   menuName: 'ค้นหาพื้นที่เช่า',   routePath: '/search',        sortOrder: 2, active: true, displayZone: 'TOP', menuIcon: 'pi pi-search' },
+  { menuCode: 'TOP_SERVICE',  menuName: 'แจ้งบริการต่างๆ',   routePath: '/services',      sortOrder: 3, active: true, displayZone: 'TOP', menuIcon: 'pi pi-file' },
+  { menuCode: 'TOP_DOWNLOAD', menuName: 'ดาวน์โหลด',          routePath: '/downloads',     sortOrder: 4, active: true, displayZone: 'TOP', menuIcon: 'pi pi-cloud-upload' },
+  { menuCode: 'TOP_ABOUT',    menuName: 'ติดต่อเรา',          routePath: '/about',         sortOrder: 5, active: true, displayZone: 'TOP', menuIcon: 'pi pi-info-circle' },
 
   // ── Sidebar — Demo (standard component playground) ──
   { menuCode: 'SIDE_DEMO',    menuName: 'Demo',                sortOrder: 1, active: true, displayZone: 'SIDE', menuIcon: 'pi pi-palette' },

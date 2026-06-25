@@ -1,5 +1,90 @@
 <div class="grid gap-md">
 
+  <!-- Image Status Card -->
+  <app-card header="Image Status Card (รูป + สถานะ)" icon="pi pi-id-card">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <app-image-status-card
+        image="https://primefaces.org/cdn/primeng/images/demo/nature/nature1.jpg"
+        title="พื้นที่ร้านค้า อาคาร A"
+        subtitle="ขนาด 45 ตร.ม. · ชั้น 1"
+        statusLabel="ว่าง"
+        status="available"
+        [clickable]="true" />
+      <app-image-status-card
+        image="https://primefaces.org/cdn/primeng/images/demo/nature/nature2.jpg"
+        title="พื้นที่ร้านค้า อาคาร B"
+        subtitle="ขนาด 60 ตร.ม. · ชั้น 2"
+        statusLabel="ไม่ว่าง"
+        status="occupied"
+        [clickable]="true" />
+      <app-image-status-card
+        image="https://primefaces.org/cdn/primeng/images/demo/nature/nature3.jpg"
+        title="พื้นที่ร้านค้า อาคาร C"
+        subtitle="ขนาด 38 ตร.ม. · ชั้น 1"
+        statusLabel="จองแล้ว"
+        status="reserved"
+        [clickable]="true" />
+      <app-image-status-card
+        image="https://primefaces.org/cdn/primeng/images/demo/nature/nature4.jpg"
+        title="พื้นที่ร้านค้า อาคาร D"
+        subtitle="ปิดปรับปรุง"
+        statusLabel="ปิดให้บริการ"
+        status="inactive"
+        [clickable]="true" />
+    </div>
+  </app-card>
+
+  <!-- Image Slider — variants showcase -->
+  <app-card header="Image Slider (หลายรูปแบบ)" icon="pi pi-images">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+      <!-- 1) Full: arrows + counter + dashes (slide) -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">1. แบบเต็ม (ลูกศร + ตัวนับ + แถบ)</p>
+        <app-image-slider [images]="spaceImages" statusLabel="ว่าง" status="available" />
+      </div>
+
+      <!-- 2) Dashes only -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">2. แถบด้านล่างอย่างเดียว</p>
+        <app-image-slider [images]="spaceImages" statusLabel="ว่าง" status="available"
+          [showArrows]="false" [showCounter]="false" />
+      </div>
+
+      <!-- 3) Arrows only (no counter) -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">3. ลูกศรอย่างเดียว (ไม่มีตัวนับ)</p>
+        <app-image-slider [images]="spaceImages" statusLabel="ไม่ว่าง" status="occupied"
+          [showCounter]="false" />
+      </div>
+
+      <!-- 4) Fade effect -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">4. เปลี่ยนรูปแบบจางหาย (fade)</p>
+        <app-image-slider [images]="spaceImages" statusLabel="จองแล้ว" status="reserved"
+          effect="fade" />
+      </div>
+
+      <!-- 5) No status badge -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">5. ไม่มีป้ายสถานะ</p>
+        <app-image-slider [images]="spaceImages" />
+      </div>
+
+      <!-- 6) Non-circular (stops at ends) -->
+      <div>
+        <p class="text-sm font-bold text-primary mb-2">6. ไม่วนรูป (หยุดที่รูปแรก/สุดท้าย)</p>
+        <app-image-slider [images]="spaceImages" statusLabel="ว่าง" status="available"
+          [circular]="false" />
+      </div>
+
+    </div>
+    <p class="text-xs text-[#64727c] mt-3">
+      ปรับการแสดงผลได้ด้วย input: <code>showArrows</code>, <code>showCounter</code>,
+      <code>circular</code>, <code>effect</code> ('slide' | 'fade')
+    </p>
+  </app-card>
+
   <!-- Carousel -->
   <app-card header="Carousel" icon="pi pi-images">
     <p-carousel [value]="carouselItems" [numVisible]="2" [numScroll]="1" [circular]="true">

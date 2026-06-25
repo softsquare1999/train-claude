@@ -14,6 +14,9 @@ import {
   DemoPanelTabComponent,
   DemoMiscTabComponent,
   DemoMediaTabComponent,
+  DemoCardDesignTabComponent,
+  DemoDashboardTabComponent,
+  DemoOthersTabComponent,
 } from './tabs';
 
 
@@ -26,6 +29,7 @@ import {
     DemoFormTabComponent, DemoActionButtonsTabComponent, DemoComponentButtonTabComponent,
     DemoDataTabComponent, DemoOverlayTabComponent,
     DemoPanelTabComponent, DemoMiscTabComponent, DemoMediaTabComponent,
+    DemoCardDesignTabComponent, DemoDashboardTabComponent, DemoOthersTabComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './demo.component.html',

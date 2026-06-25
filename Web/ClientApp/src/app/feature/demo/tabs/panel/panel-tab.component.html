@@ -32,39 +32,38 @@
 
   <!-- Stepper -->
   <app-card header="Stepper" icon="pi pi-list-check">
-    <p-stepper [value]="1">
-      <p-step-list>
-        <p-step [value]="1">ข้อมูลทั่วไป</p-step>
-        <p-step [value]="2">เอกสาร</p-step>
-        <p-step [value]="3">ยืนยัน</p-step>
-      </p-step-list>
-      <p-step-panels>
-        <p-step-panel [value]="1">
-          <ng-template pTemplate="content" let-activateCallback="activateCallback">
-            <p class="text-[#64727c]">กรอกข้อมูลทั่วไป</p>
-            <p-button label="ถัดไป" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
-          </ng-template>
-        </p-step-panel>
-        <p-step-panel [value]="2">
-          <ng-template pTemplate="content" let-activateCallback="activateCallback">
-            <p class="text-[#64727c]">แนบเอกสาร</p>
-            <div class="flex gap-2">
-              <p-button label="ย้อนกลับ" severity="secondary" [outlined]="true" (onClick)="activateCallback(1)" />
-              <p-button label="ถัดไป" iconPos="right" icon="pi pi-arrow-right" (onClick)="activateCallback(3)" />
-            </div>
-          </ng-template>
-        </p-step-panel>
-        <p-step-panel [value]="3">
-          <ng-template pTemplate="content" let-activateCallback="activateCallback">
-            <p class="text-[#64727c]">ยืนยันและส่ง</p>
-            <div class="flex gap-2">
-              <p-button label="ย้อนกลับ" severity="secondary" [outlined]="true" (onClick)="activateCallback(2)" />
-              <p-button label="ยืนยัน" icon="pi pi-check" (onClick)="toast('success','ส่งแล้ว')" />
-            </div>
-          </ng-template>
-        </p-step-panel>
-      </p-step-panels>
-    </p-stepper>
+    <app-step-indicator [steps]="stepperSteps" [activeIndex]="stepperActiveIndex" variant="number" />
+    
+  </app-card>
+
+  <!-- Step Indicator — Variant 1: Numbers -->
+  <app-card header="Step Indicator — แบบตัวเลข" icon="pi pi-sort-numeric-up">
+    <app-step-indicator [steps]="numberSteps" [activeIndex]="sharedDemoActiveIndex" variant="number" />
+    <div class="flex gap-2 mt-4">
+      <p-button label="ย้อนกลับ" icon="pi pi-arrow-left" severity="secondary" [outlined]="true"
+        [disabled]="sharedDemoActiveIndex === 0" (onClick)="goToPreviousSharedDemoStep()" />
+      <p-button label="ถัดไป" icon="pi pi-arrow-right" iconPos="right"
+        [disabled]="sharedDemoActiveIndex === numberSteps.length - 1" (onClick)="goToNextSharedDemoStep()" />
+    </div>
+  </app-card>
+
+  <!-- Step Indicator — Variant 2: Icon inside -->
+  <app-card header="Step Indicator — แบบมี Icon" icon="pi pi-images">
+    <app-step-indicator [steps]="iconSteps" [activeIndex]="sharedDemoActiveIndex" variant="icon" />
+    <p class="text-[#64727c] text-sm mt-3 mb-0">
+      ใช้ปุ่มด้านบนเพื่อเลื่อนขั้นตอน — ขั้นที่ผ่านแล้วจะแสดงเครื่องหมายถูก ขั้นปัจจุบันไฮไลต์ด้วยสีหลัก
+    </p>
+  </app-card>
+
+  <!-- Step Indicator — Variant 3: Status colors -->
+  <app-card header="Step Indicator — แบบมีสถานะสี" icon="pi pi-flag-fill">
+    <app-step-indicator [steps]="statusSteps" variant="status" />
+    <p class="text-[#64727c] text-sm mt-3 mb-0">
+      แต่ละขั้นตอนกำหนดสถานะของตัวเองได้: <strong class="text-[#2e7d32]">สำเร็จ</strong> ·
+      <strong class="text-[#ba1a1a]">ผิดพลาด</strong> ·
+      <strong class="text-[#003878]">กำลังดำเนินการ</strong> ·
+      <strong class="text-[#9aa3af]">รอดำเนินการ</strong>
+    </p>
   </app-card>
 
   <!-- Toolbar -->
@@ -120,16 +119,35 @@
 
   <!-- Steps -->
   <app-card header="Steps (Wizard Navigation)" icon="pi pi-list-check">
-    <p-steps [model]="stepsItems" [activeIndex]="stepsActiveIndex" [readonly]="false" (activeIndexChange)="stepsActiveIndex=$event" />
-    <div class="p-4 bg-[#f3f7f9] rounded-md text-[#64727c] mt-4 text-sm">
-      ขั้นตอนที่ {{ stepsActiveIndex + 1 }} / {{ stepsItems.length }}: <strong>{{ stepsItems[stepsActiveIndex]?.label }}</strong>
+    <app-step-indicator [steps]="numberSteps" [activeIndex]="linearWizardActiveIndex" variant="number" />
+    <div class="dad-step-content">
+      ขั้นตอนที่ {{ linearWizardActiveIndex + 1 }} / {{ numberSteps.length }}: <strong>{{ numberSteps[linearWizardActiveIndex].label }}</strong>
     </div>
     <div class="flex gap-2 mt-3">
       <p-button label="ย้อนกลับ" icon="pi pi-arrow-left" severity="secondary" [outlined]="true"
-        [disabled]="stepsActiveIndex === 0" (onClick)="stepsActiveIndex = stepsActiveIndex - 1" />
+        [disabled]="linearWizardActiveIndex === 0" (onClick)="linearWizardActiveIndex = linearWizardActiveIndex - 1" />
       <p-button label="ถัดไป" icon="pi pi-arrow-right" iconPos="right"
-        [disabled]="stepsActiveIndex === stepsItems.length - 1" (onClick)="stepsActiveIndex = stepsActiveIndex + 1" />
+        [disabled]="linearWizardActiveIndex === numberSteps.length - 1" (onClick)="linearWizardActiveIndex = linearWizardActiveIndex + 1" />
     </div>
+  </app-card>
+
+  <!-- Step Indicator — Free navigation (click any step) -->
+  <app-card header="Step Indicator — กดไปขั้นไหนก็ได้ (Non-linear)" icon="pi pi-directions">
+    <app-step-indicator
+      [steps]="nonLinearSteps"
+      [activeIndex]="nonLinearActiveIndex"
+      [linear]="false"
+      [clickable]="true"
+      variant="number"
+      (activeIndexChange)="nonLinearActiveIndex = $event"
+    />
+    <div class="dad-step-content">
+      ขั้นตอนที่ {{ nonLinearActiveIndex + 1 }} / {{ nonLinearSteps.length }}: <strong>{{ nonLinearSteps[nonLinearActiveIndex].label }}</strong>
+    </div>
+    <p class="text-[#64727c] text-sm mt-3 mb-0">
+      คลิกที่ขั้นตอนใดก็ได้ — ไม่จำเป็นต้องกรอกตามลำดับก่อน-หลัง<br />
+      กำหนดเนื้อหาในวงกลมได้ต่อขั้น: <strong>bulletContent: 'number'</strong> (default) · <strong>'icon'</strong> · <strong>'none'</strong> (ว่าง)
+    </p>
   </app-card>
 
 </div>

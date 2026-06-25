@@ -82,7 +82,10 @@ type SidebarTab = 'main' | 'fav';
             [class.dad-sidebar__tab--active]="activeTab === 'main'"
             [attr.aria-selected]="activeTab === 'main'"
             (click)="activeTab = 'main'"
-          >เมนูหลัก</button>
+          >
+            <i class="pi pi-th-large dad-sidebar__tab-icon" aria-hidden="true"></i>
+            <span>เมนูหลัก</span>
+          </button>
           <button
             type="button"
             role="tab"
@@ -90,7 +93,10 @@ type SidebarTab = 'main' | 'fav';
             [class.dad-sidebar__tab--active]="activeTab === 'fav'"
             [attr.aria-selected]="activeTab === 'fav'"
             (click)="activeTab = 'fav'"
-          >รายการโปรด</button>
+          >
+            <i class="pi pi-star dad-sidebar__tab-icon" aria-hidden="true"></i>
+            <span>รายการโปรด</span>
+          </button>
         </div>
       }
 

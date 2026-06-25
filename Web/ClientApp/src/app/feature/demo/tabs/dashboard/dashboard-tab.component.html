@@ -1,0 +1,170 @@
+<div class="grid gap-md">
+
+  <!-- KPI Card -->
+  <app-card header="KPI Card" icon="pi pi-chart-line">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      @for (k of kpis; track k.label) {
+        <app-kpi-card
+          [label]="k.label" [value]="k.value" [unit]="k.unit"
+          [delta]="k.delta" [up]="k.up" [icon]="k.icon"
+          [iconClass]="k.iconClass" [accent]="k.accent" />
+      }
+    </div>
+  </app-card>
+
+  <!-- Sparkline Stat Card -->
+  <app-card header="Sparkline Stat Card" icon="pi pi-chart-line">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      @for (s of sparkStats; track s.label) {
+        <app-sparkline-stat
+          [label]="s.label" [value]="s.value" [unit]="s.unit"
+          [delta]="s.delta" [up]="s.up" [spark]="s.spark"
+          [color]="s.color" [fillColor]="s.fillColor" />
+      }
+    </div>
+  </app-card>
+
+  <!-- Trend Chart (Bar + Line) -->
+  <app-card header="Trend Chart (Bar + Line)" icon="pi pi-chart-bar">
+    <app-trend-chart
+      badge="ปี 2566"
+      [labels]="trendLabels" [bars]="trendBars" [line]="trendLine" />
+  </app-card>
+
+  <!-- Area Chart -->
+  <app-card header="Area Chart" icon="pi pi-chart-line">
+    <app-area-chart
+      title="แนวโน้มรายได้รวม" unitLabel="(ล้านบาท)" badge="9 เดือนล่าสุด"
+      seriesLabel="รายได้ (ล้านบาท)"
+      [labels]="revenueTrendLabels" [values]="revenueTrendValues" />
+  </app-card>
+
+  <!-- Bar Rank Chart (Horizontal) -->
+  <app-card header="Bar Rank Chart (แนวนอน)" icon="pi pi-chart-bar">
+    <app-bar-rank-chart
+      title="รายได้แยกตามอาคาร (พันบาท)"
+      [labels]="buildingLabels" [values]="buildingValues" />
+  </app-card>
+
+  <!-- Donut Chart -->
+  <app-card header="Donut Chart" icon="pi pi-chart-pie">
+    <div class="max-w-sm">
+      <app-donut-chart
+        title="สัดส่วนประเภทคำขอ"
+        total="158" totalLabel="รายการรวม"
+        [segments]="donutSegments" />
+    </div>
+  </app-card>
+
+  <!-- Gauge (Progress Ring) -->
+  <app-card header="Gauge (Progress Ring)" icon="pi pi-chart-pie">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+      @for (g of gauges; track g.title) {
+        <app-gauge-chart
+          [title]="g.title" [value]="g.value" [label]="g.label"
+          [color]="g.color" [caption]="g.caption" />
+      }
+    </div>
+  </app-card>
+
+  <!-- Revenue Bars -->
+  <app-card header="Revenue Bars" icon="pi pi-align-left">
+    <app-revenue-bars title="รายได้แยกตามประเภทพื้นที่" [bars]="revenueBars" />
+  </app-card>
+
+  <!-- Top Areas Table -->
+  <app-card header="Top Areas Table" icon="pi pi-table">
+    <app-top-areas-table title="5 อันดับพื้นที่เช่ายอดนิยม" [rows]="topAreas" />
+  </app-card>
+
+  <!-- Stacked Bar Chart -->
+  <app-card header="Stacked Bar Chart" icon="pi pi-chart-bar">
+    <app-stacked-bar-chart
+      title="การจองแยกตามประเภทพื้นที่" unitLabel="(รายการ)" badge="รายไตรมาส"
+      [labels]="stackedLabels" [series]="stackedSeries" />
+  </app-card>
+
+  <!-- Multi-line Chart -->
+  <app-card header="Multi-line Chart (เปรียบเทียบ)" icon="pi pi-chart-line">
+    <app-multi-line-chart
+      title="เปรียบเทียบรายได้รายปี" unitLabel="(ล้านบาท)" badge="2566 vs 2565"
+      [labels]="compareLabels" [series]="compareSeries" />
+  </app-card>
+
+  <!-- Radar Chart -->
+  <app-card header="Radar Chart" icon="pi pi-chart-line">
+    <div class="max-w-xl">
+      <app-radar-chart title="คะแนนประเมินคุณภาพบริการ" [labels]="radarLabels" [series]="radarSeries" />
+    </div>
+  </app-card>
+
+  <!-- Funnel Chart -->
+  <app-card header="Funnel Chart" icon="pi pi-filter">
+    <div class="max-w-xl">
+      <app-funnel-chart title="เส้นทางการแปลงคำขอเป็นสัญญา" [steps]="funnelSteps" />
+    </div>
+  </app-card>
+
+  <!-- Status Table -->
+  <app-card header="Status Table" icon="pi pi-list">
+    <app-status-table title="คำขอรับบริการล่าสุด" [rows]="statusRows" />
+  </app-card>
+
+  <!-- Pie + Polar Area -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+    <app-card header="Pie Chart" icon="pi pi-chart-pie">
+      <div class="max-w-sm">
+        <app-pie-chart title="ช่องทางการยื่นคำขอ" [segments]="pieSegments" />
+      </div>
+    </app-card>
+    <app-card header="Polar Area Chart" icon="pi pi-chart-pie">
+      <div class="max-w-sm">
+        <app-polar-area-chart title="ช่องทางการยื่นคำขอ" [segments]="pieSegments" />
+      </div>
+    </app-card>
+  </div>
+
+  <!-- Grouped Bar + Scatter -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+    <app-card header="Grouped Bar Chart" icon="pi pi-chart-bar">
+      <app-grouped-bar-chart
+        title="เปรียบเทียบการจองรายอาคาร" unitLabel="(รายการ)" badge="รายไตรมาส"
+        [labels]="groupedLabels" [series]="groupedSeries" />
+    </app-card>
+    <app-card header="Scatter Chart" icon="pi pi-chart-scatter">
+      <app-scatter-chart
+        title="ขนาดพื้นที่ vs ค่าเช่า" badge="ตัวอย่าง"
+        xLabel="ขนาด (ตร.ม.)" yLabel="ค่าเช่า (บาท/เดือน)"
+        [series]="scatterSeries" />
+    </app-card>
+  </div>
+
+  <!-- Target Progress + Activity Feed -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+    <app-card header="Target Progress (KPI vs เป้าหมาย)" icon="pi pi-flag">
+      <app-target-progress title="ความคืบหน้าเทียบเป้าหมายปีนี้" [items]="targets" />
+    </app-card>
+    <app-card header="Activity Feed" icon="pi pi-history">
+      <app-activity-feed title="กิจกรรมล่าสุด" [items]="activities" />
+    </app-card>
+  </div>
+
+  <!-- Heatmap -->
+  <app-card header="Heatmap (ความหนาแน่นการจอง)" icon="pi pi-calendar">
+    <app-heatmap title="ความหนาแน่นการจองรายวัน (8 สัปดาห์)" [weeks]="heatmapWeeks" />
+  </app-card>
+
+  <!-- Leaderboard + Event List + Notifications -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+    <app-card header="Leaderboard" icon="pi pi-trophy">
+      <app-leaderboard title="เจ้าหน้าที่ดีเด่น (คำขอสำเร็จ)" [items]="leaders" />
+    </app-card>
+    <app-card header="Event List" icon="pi pi-calendar-plus">
+      <app-event-list title="นัดหมายที่จะถึง" [items]="events" />
+    </app-card>
+    <app-card header="Notification List" icon="pi pi-bell">
+      <app-notification-list title="การแจ้งเตือน" [items]="notifications" />
+    </app-card>
+  </div>
+
+</div>

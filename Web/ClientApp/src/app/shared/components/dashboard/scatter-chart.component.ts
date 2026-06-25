@@ -1,0 +1,63 @@
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChartModule } from 'primeng/chart';
+import { ScatterSeries } from './dashboard.models';
+
+/** Scatter chart — plot points by x/y (e.g. area size vs price). */
+@Component({
+  selector: 'app-scatter-chart',
+  standalone: true,
+  imports: [CommonModule, ChartModule],
+  template: `
+    <div class="rounded-lg border border-outline-variant/40 bg-white p-5 shadow-level-1 h-full">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-on-surface">{{ title }}</h3>
+        @if (badge) {
+          <span class="rounded-md bg-surface-container-low px-2 py-1 text-xs font-semibold text-on-surface-variant">{{ badge }}</span>
+        }
+      </div>
+      <div class="h-72">
+        <p-chart type="scatter" [data]="data" [options]="options" [style]="{ height: '100%' }" />
+      </div>
+    </div>
+  `,
+})
+export class ScatterChartComponent {
+  @Input() title = '';
+  @Input() badge = '';
+  @Input() xLabel = '';
+  @Input() yLabel = '';
+  @Input() series: ScatterSeries[] = [];
+
+  get data(): unknown {
+    return {
+      datasets: this.series.map(s => ({
+        label: s.label,
+        data: s.points,
+        backgroundColor: s.color,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      })),
+    };
+  }
+
+  get options(): unknown {
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Sarabun', size: 12 }, color: '#64727c' } },
+      },
+      scales: {
+        x: {
+          title: { display: !!this.xLabel, text: this.xLabel, font: { family: 'Sarabun', size: 11 }, color: '#64727c' },
+          grid: { color: '#eef0f4' }, ticks: { font: { family: 'Sarabun', size: 11 }, color: '#9aa3af' },
+        },
+        y: {
+          title: { display: !!this.yLabel, text: this.yLabel, font: { family: 'Sarabun', size: 11 }, color: '#64727c' },
+          beginAtZero: true, grid: { color: '#eef0f4' }, ticks: { font: { family: 'Sarabun', size: 11 }, color: '#9aa3af' },
+        },
+      },
+    };
+  }
+}
