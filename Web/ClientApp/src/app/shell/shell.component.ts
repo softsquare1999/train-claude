@@ -9,7 +9,7 @@ import { LayoutService } from '../core/layout/layout.service';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, SidebarComponent],
   template: `
-    <div class="dad-shell">
+    <div class="dad-shell" [class.dad-shell--drawer-open]="drawerOpen()">
       <app-header />
       <div class="dad-shell__content">
         <div class="dad-shell__main-row" [class.dad-shell__main-row--rail]="sidebarCollapsed()">
@@ -19,10 +19,20 @@ import { LayoutService } from '../core/layout/layout.service';
           </main>
         </div>
       </div>
+
+      @if (isMobile() && drawerOpen()) {
+        <div class="dad-shell__backdrop" (click)="closeDrawer()" aria-hidden="true"></div>
+      }
     </div>
   `,
 })
 export class ShellComponent {
   private readonly layout = inject(LayoutService);
   readonly sidebarCollapsed = this.layout.sidebarCollapsed;
+  readonly isMobile = this.layout.isMobile;
+  readonly drawerOpen = this.layout.drawerOpen;
+
+  closeDrawer(): void {
+    this.layout.closeDrawer();
+  }
 }

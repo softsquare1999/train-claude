@@ -2,23 +2,23 @@ import { Directive, Input, OnInit, inject } from '@angular/core';
 import { Button } from 'primeng/button';
 
 /**
- * ชนิดปุ่มตามความหมายการใช้งาน — directive จะกำหนด severity/outlined ให้อัตโนมัติ
- * เพื่อให้สีปุ่มเป็นมาตรฐานเดียวกันทั้งระบบ โดยไม่ต้องจำว่าปุ่มไหนใช้สีอะไร
+ * Button type by usage meaning — the directive sets severity/outlined automatically
+ * so button colors are standardized across the system without needing to remember which button uses which color
  */
 export type AppButtonAction =
-  | 'cancel'   // ยกเลิก    → แดง (เส้น)
-  | 'delete'   // ลบ        → แดง (เส้น)
-  | 'export'   // ส่งออก    → ฟ้า info
-  | 'save'     // บันทึก    → primary
-  | 'confirm'  // ยืนยัน    → primary
-  | 'search'   // ค้นหา     → primary
-  | 'add'      // เพิ่ม      → primary (น้ำเงิน)
-  | 'back';    // ย้อนกลับ  → เทา (เส้น)
+  | 'cancel'   // cancel    → red (outlined)
+  | 'delete'   // delete    → red (outlined)
+  | 'export'   // export    → info blue
+  | 'save'     // save      → primary
+  | 'confirm'  // confirm   → primary
+  | 'search'   // search    → primary
+  | 'add'      // add       → primary (blue)
+  | 'back';    // back      → gray (outlined)
 
 interface ActionPreset {
   severity?: 'primary' | 'secondary' | 'success' | 'info' | 'warn' | 'danger' | 'contrast';
   outlined?: boolean;
-  /** icon มาตรฐาน — ใช้เมื่อไม่ได้ระบุ icon เองบนปุ่ม */
+  /** standard icon — used when no icon is specified on the button itself */
   icon?: string;
 }
 
@@ -30,17 +30,17 @@ const ACTION_PRESETS: Record<AppButtonAction, ActionPreset> = {
   confirm: { severity: 'primary',                   icon: 'pi pi-check' },
   search:  { severity: 'primary',                   icon: 'pi pi-search' },
   add:     { severity: 'primary',                   icon: 'pi pi-plus' },
-  back:    { severity: 'secondary', outlined: true, icon: 'pi pi-arrow-left' },
+  back:    { severity: 'secondary', outlined: true, icon: 'pi pi-undo' },
 };
 
 /**
- * appAction — กำหนดสี/รูปแบบปุ่มตามชนิดให้อัตโนมัติ
+ * appAction — sets button color/style by type automatically
  *
- *   <p-button appAction="cancel" label="ยกเลิก" />   → เส้นแดง
- *   <p-button appAction="delete" label="ลบ" />        → เส้นแดง
- *   <p-button appAction="export" label="ส่งออก" />    → ฟ้า info
+ *   <p-button appAction="cancel" label="ยกเลิก" />   → red outlined
+ *   <p-button appAction="delete" label="ลบ" />        → red outlined
+ *   <p-button appAction="export" label="ส่งออก" />    → info blue
  *
- * ถ้าระบุ severity/outlined เองบน p-button จะถือว่าตั้งใจ override ได้
+ * If severity/outlined is specified on p-button, it is treated as an intentional override
  */
 @Directive({
   selector: 'p-button[appAction]',

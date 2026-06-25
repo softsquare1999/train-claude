@@ -36,7 +36,7 @@ export class DemoMiscTabComponent {
     { label: 'จองแล้ว', value: 20, color: '#003878' },
   ];
 
-  // ไอคอน PrimeIcons สำหรับ reference grid
+  // PrimeIcons icons for the reference grid
   readonly icons = [
     'pi-home','pi-user','pi-cog','pi-search','pi-plus','pi-minus','pi-check',
     'pi-times','pi-pencil','pi-trash','pi-save','pi-download','pi-upload','pi-refresh',

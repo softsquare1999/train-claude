@@ -1,3 +1,6 @@
+<!-- <app-toolbar backPath="/demo/master" backLabel="ย้อนกลับ">
+  <p-button appAction="save" label="บันทึก" (onClick)="save()" />
+</app-toolbar> -->
 <app-page-header title="คำขอรับบริการหรือคำร้องต่างๆ" [showActions]="false" [showFavorite]="true" />
 
 <div class="flex flex-col gap-3">
@@ -21,8 +24,8 @@
             placeholder="กรุณาเลือก" />
           <app-number formControlName="refNo" label="เลขที่" placeholder="กรุณาเลือก" />
         </div>
-        <app-textarea formControlName="fontPreview" label="ตัวอย่างข้อความ" [rows]="4"
-          placeholder="พิมพ์หรือแก้ไขข้อความยาวเพื่อเทียบความอ่านง่ายของฟอนต์" />
+        <!-- <app-textarea formControlName="fontPreview" label="ตัวอย่างข้อความ" [rows]="4"
+          placeholder="พิมพ์หรือแก้ไขข้อความยาวเพื่อเทียบความอ่านง่ายของฟอนต์" /> -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg">
           <div class="flex justify-end">
             <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />

@@ -1,11 +1,11 @@
 
 export interface DemoMasterSearchForm {
   serviceType: string | null;
-  requestNo : string;
+  requestNo: string;
   requestDate: Date | null;
   refRequestNo: string | null;
   requestStatus: string | null;
-  refNo : number | null;
+  refNo: number | null;
   fontPreview: string;
 }
 
@@ -18,7 +18,7 @@ export interface DemoMasterRow {
   requestDate: string;
   requestStatus: string;
   statusClass: string;
-  active : boolean;
+  active: boolean;
   statusLabel: string;
 }
 

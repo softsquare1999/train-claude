@@ -1,5 +1,5 @@
 // Barrel — shared/components
-// ใช้ import สั้นลง เช่น:  import { TextboxComponent, SelectComponent } from '@app/shared/components';
+// Shortens imports, e.g.:  import { TextboxComponent, SelectComponent } from '@app/shared/components';
 
 export { CardComponent } from './card/card.component';
 export { ProgramTitleComponent } from './program-title/program-title.component';

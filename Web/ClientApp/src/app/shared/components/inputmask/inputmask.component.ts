@@ -43,7 +43,7 @@ let _uid = 0;
 })
 export class InputMaskComponent implements ControlValueAccessor, DoCheck {
   @Input() label = '';
-  /** Mask pattern, e.g. '999-999-9999' (เบอร์โทร), '9-9999-99999-99-9' (เลขบัตรประชาชน) */
+  /** Mask pattern, e.g. '999-999-9999' (phone number), '9-9999-99999-99-9' (national ID number) */
   @Input() mask = '';
   @Input() placeholder = '';
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }

@@ -1,12 +1,10 @@
 <p-toast />
 <p-confirmdialog />
 
-<div class="page-card">
-  <div class="page-card__header flex items-center gap-sm text-headline-sm text-on-surface">
-    <i class="pi pi-palette text-primary"></i>
-    PrimeNG Component Reference — DAD Design System
-  </div>
+<app-page-header title="PrimeNG Component Reference — DAD Design System" [showActions]="false" [showFavorite]="true" />
 
+
+<div class="page-card">
   <p-tabs [value]="'form'">
   <p-tablist>
     <p-tab value="form">Form</p-tab>

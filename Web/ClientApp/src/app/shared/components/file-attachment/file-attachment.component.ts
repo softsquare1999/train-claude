@@ -1,6 +1,6 @@
-import { Component, Input, ViewChild, ElementRef, inject } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, inject, DoCheck } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { MessageService, ConfirmationService } from 'primeng/api';
@@ -8,33 +8,115 @@ import { MessageService, ConfirmationService } from 'primeng/api';
 interface AttachItem { no: number; name: string; file: File; }
 
 /**
- * app-file-attachment — กล่องแนบไฟล์ (drag-drop + ตารางรายการไฟล์ + ตรวจสอบเงื่อนไข)
+ * app-file-attachment — file attachment box (drag-drop + file list table + validation)
  *
- * - ControlValueAccessor: ค่าเป็น File[] ผูกกับ formControlName / [(ngModel)] ได้
- * - ตรวจ: ชนิดไฟล์ (acceptedExtensions), ขนาดต่อไฟล์ (maxFileSizeMb), ความยาวชื่อไฟล์ (maxFileNameLength)
- * - แจ้ง error ที่ผิดเงื่อนไขผ่าน PrimeNG toast
+ * - ControlValueAccessor: value is File[], bindable via formControlName / [(ngModel)]
+ * - Validates: file type (acceptedExtensions), per-file size (maxFileSizeMb), file name length (maxFileNameLength)
+ * - Reports validation errors via PrimeNG toast
  */
 @Component({
   selector: 'app-file-attachment',
   standalone: true,
   imports: [NgClass, TableModule, ButtonModule],
   host: { class: 'block' },
+  styles: [`
+    .file-attach {
+      background: #fff;
+      border: 1px solid #dce4ea;
+      border-radius: 5px;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, .05);
+      padding: 14px 16px;
+      transition: padding var(--card-collapse-duration, 280ms) ease;
+    }
+    .file-attach--collapsed {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: var(--dad-primary, #003878);
+      transition: margin-bottom var(--card-collapse-duration, 280ms) ease;
+    }
+    .section-title--collapsed { margin-bottom: 0; }
+    .section-title__text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .section-title__toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--dad-primary, #003878);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      width: 24px;
+      height: 24px;
+      margin-left: 2px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .section-title__toggle:hover { color: #002255; }
+    .section-title__toggle i {
+      font-size: 14px;
+      transition: transform var(--card-collapse-duration, 280ms) ease;
+    }
+    .section-title__toggle i.is-collapsed { transform: rotate(-90deg); }
+    .card__body-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      transition: grid-template-rows var(--card-collapse-duration, 280ms) ease;
+    }
+    .card__body-wrap--collapsed { grid-template-rows: 0fr; }
+    .card__body-wrap--static { display: block; }
+    .card__body-inner {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .card__body-wrap:not(.card__body-wrap--collapsed) .card__body-inner {
+      overflow: visible;
+    }
+  `],
   template: `
-    <div class="bg-white border border-[#dce4ea] rounded-lg overflow-hidden">
-      <div class="flex items-center justify-between gap-sm px-5 py-3 text-[17px] font-extrabold text-primary border-b border-[#eef1f4]">
-        <span>{{ title }}</span>
-        @if (collapsible) {
-          <button type="button"
-            class="border-0 bg-transparent text-primary cursor-pointer text-lg leading-none p-1 hover:text-primary"
-            (click)="collapsed = !collapsed" [title]="collapsed ? 'ขยาย' : 'ย่อ'">
-            <i [class]="collapsed ? 'pi pi-plus' : 'pi pi-minus'"></i>
-          </button>
-        }
+    <div
+      class="file-attach"
+      [class.file-attach--collapsed]="collapsible && collapsed"
+      [style.--card-collapse-duration.ms]="280">
+      <div class="section-title" [class.section-title--collapsed]="collapsible && collapsed">
+        <span class="section-title__text">
+          {{ title }}@if (_isRequired) {<span class="text-[#ff2f4f] font-bold"> *</span>}
+          @if (collapsible) {
+            <button
+              type="button"
+              class="section-title__toggle"
+              (click)="toggleCollapsed()"
+              [attr.aria-expanded]="!collapsed"
+              [title]="collapsed ? 'ขยาย' : 'ย่อ'">
+              <i class="pi pi-chevron-down" [class.is-collapsed]="collapsed" aria-hidden="true"></i>
+            </button>
+          }
+        </span>
       </div>
 
-      @if (!collapsed) {
-        <div class="px-5 py-[18px]">
-          <!-- info / เงื่อนไข -->
+      <div
+        class="card__body-wrap"
+        [class.card__body-wrap--collapsed]="collapsible && collapsed"
+        [class.card__body-wrap--static]="!collapsible">
+        <div class="card__body-inner">
+          <!-- info / conditions -->
           <div class="flex items-center gap-3 px-4 py-3 mb-4 bg-[#eef4f8] border border-[#dbe6ef] rounded-md text-primary font-bold text-sm">
             <i class="pi pi-exclamation-triangle text-xl shrink-0 text-[#f59e0b]"></i>
             <span>{{ infoText }}</span>
@@ -43,7 +125,7 @@ interface AttachItem { no: number; name: string; file: File; }
           <!-- dropzone -->
           <div
             class="flex flex-col items-center justify-center gap-3.5 min-h-[220px] border border-[#dce4ea] rounded-lg text-center text-[#6b7785] cursor-pointer transition-colors hover:bg-[#f8fafc]"
-            [ngClass]="{ 'border-primary bg-[#eef4fb]': isDragging, 'opacity-60 pointer-events-none': isDisabled }"
+            [ngClass]="{ 'border-primary bg-[#eef4fb]': isDragging, 'opacity-60 pointer-events-none': isDisabled, '!border-red-400': hasError }"
             (click)="fileInput.click()"
             (dragover)="onDragOver($event)"
             (dragleave)="onDragLeave($event)"
@@ -55,6 +137,12 @@ interface AttachItem { no: number; name: string; file: File; }
             <input #fileInput type="file" hidden [accept]="accept" [multiple]="multiple"
               [disabled]="isDisabled" (change)="onFileInputChange($event)" />
           </div>
+
+          @if (hasError) {
+            <small class="text-red-500 text-xs block mt-1">
+              @if (control?.errors?.['required']) { กรุณาแนบเอกสารอย่างน้อย 1 ไฟล์ }
+            </small>
+          }
 
           @if (items.length) {
             <p-table [value]="items" [paginator]="true" [rows]="rows"
@@ -81,25 +169,25 @@ interface AttachItem { no: number; name: string; file: File; }
             </p-table>
           }
         </div>
-      }
+      </div>
     </div>
   `,
 })
-export class FileAttachmentComponent implements ControlValueAccessor {
+export class FileAttachmentComponent implements ControlValueAccessor, DoCheck {
   @Input() title = 'แนบเอกสารประกอบ';
-  /** ขนาดสูงสุดต่อไฟล์ (MB) */
+  /** Maximum size per file (MB) */
   @Input() maxFileSizeMb = 100;
-  /** นามสกุลที่อนุญาต */
+  /** Allowed file extensions */
   @Input() acceptedExtensions: string[] = ['.pdf', '.xlsx', '.docx'];
-  /** ความยาวชื่อไฟล์สูงสุด (ตัวอักษร) */
+  /** Maximum file name length (characters) */
   @Input() maxFileNameLength = 50;
-  /** แนบได้หลายไฟล์ */
+  /** Allow attaching multiple files */
   @Input() multiple = true;
-  /** มีปุ่มย่อ/ขยาย */
+  /** Show collapse/expand button */
   @Input() collapsible = true;
-  /** จำนวนแถวต่อหน้าในตาราง */
+  /** Number of rows per page in the table */
   @Input() rows = 5;
-  /** ข้อความเงื่อนไข (ปล่อยว่าง = สร้างอัตโนมัติจาก input) */
+  /** Conditions text (leave empty = auto-generated from inputs) */
   @Input() set infoMessage(v: string) { this._infoMessage = v; }
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
@@ -111,10 +199,11 @@ export class FileAttachmentComponent implements ControlValueAccessor {
   private readonly confirmService = inject(ConfirmationService, { optional: true });
 
   value: File[] = [];
-  items: AttachItem[] = [];      
+  items: AttachItem[] = [];
   isDisabled = false;
   isDragging = false;
   collapsed = false;
+  _isRequired = false;
   private _infoMessage = '';
 
   private _onChange: (v: File[]) => void = () => {};
@@ -124,6 +213,23 @@ export class FileAttachmentComponent implements ControlValueAccessor {
     if (this.ngControl) this.ngControl.valueAccessor = this;
   }
 
+  get control(): FormControl | null {
+    return this.ngControl?.control instanceof FormControl
+      ? this.ngControl.control : null;
+  }
+
+  get hasError(): boolean {
+    const c = this.control;
+    return !!(c?.invalid && (c.touched || c.dirty));
+  }
+
+  ngDoCheck(): void {
+    if (this.control?.validator) {
+      const v = this.control.validator(new FormControl(''));
+      this._isRequired = !!(v?.['required']);
+    }
+  }
+
   get accept(): string { return this.acceptedExtensions.join(','); }
 
   get infoText(): string {
@@ -131,6 +237,10 @@ export class FileAttachmentComponent implements ControlValueAccessor {
     const exts = this.acceptedExtensions.join(', ');
     return `ระบบสามารถรับไฟล์แนบได้ขนาดสูงสุด ${this.maxFileSizeMb} MB และแนบได้เฉพาะไฟล์ที่เป็น ${exts} เท่านั้น `
       + `โดยชื่อไฟล์แต่ละไฟล์ต้องมีความยาวไม่เกิน ${this.maxFileNameLength} ตัวอักษร`;
+  }
+
+  toggleCollapsed(): void {
+    this.collapsed = !this.collapsed;
   }
 
   // ── drag & drop ──

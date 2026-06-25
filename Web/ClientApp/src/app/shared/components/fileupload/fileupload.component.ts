@@ -54,11 +54,11 @@ let _uid = 0;
 })
 export class FileUploadComponent implements ControlValueAccessor, DoCheck {
   @Input() label = '';
-  /** 'basic' = ปุ่มเลือกไฟล์อย่างเดียว | 'advanced' = แบบมี preview/list */
+  /** 'basic' = choose-file button only | 'advanced' = with preview/list */
   @Input() mode: 'basic' | 'advanced' = 'basic';
-  /** MIME / extension filter เช่น 'image/*' หรือ '.pdf,.docx' */
+  /** MIME / extension filter, e.g. 'image/*' or '.pdf,.docx' */
   @Input() accept = '';
-  /** ขนาดไฟล์สูงสุด (bytes) */
+  /** Maximum file size (bytes) */
   @Input() maxFileSize = 0;
   @Input() multiple = false;
   @Input() chooseLabel = 'เลือกไฟล์';

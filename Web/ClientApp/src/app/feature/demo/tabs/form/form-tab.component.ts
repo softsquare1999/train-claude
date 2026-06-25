@@ -52,7 +52,7 @@ import { FileAttachmentComponent } from '../../../../shared/components/file-atta
 export class DemoFormTabComponent {
   private readonly fb = inject(FormBuilder);
 
-  /** ตรวจฟอร์ม: touch ทุกช่อง + เลื่อนไปยังช่องแรกที่ไม่ผ่าน (จำกัดขอบเขตในการ์ดที่กดปุ่ม) */
+  /** Validate form: touch every field + scroll to the first invalid one (scoped to the card whose button was clicked) */
   validateSection(form: AbstractControl, ev: Event): void {
     const card = (ev.target as HTMLElement | null)?.closest('app-card') as HTMLElement | null;
     markTouchedAndScroll(form, card);
@@ -90,7 +90,7 @@ export class DemoFormTabComponent {
     amount: [null as number | null],
   });
 
-  // app-password / app-inputmask / app-fileupload (shared wrappers ใหม่)
+  // app-password / app-inputmask / app-fileupload (new shared wrappers)
   newForm = this.fb.group({
     password: ['',                   [Validators.required, Validators.minLength(8)]],
     phone:    ['',                   [Validators.required]],

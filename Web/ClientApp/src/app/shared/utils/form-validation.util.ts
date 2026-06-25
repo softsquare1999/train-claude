@@ -1,12 +1,18 @@
 import { AbstractControl } from '@angular/forms';
 
-/** selector ของ control host ที่ Angular ติด class .ng-invalid ให้ (app-select / app-textbox ฯลฯ) */
+/** selector for control hosts that Angular marks with the .ng-invalid class (app-select / app-textbox etc.) */
 const INVALID_CONTROL_SELECTOR =
   '.ng-invalid[formcontrolname], .ng-invalid[formControlName], .ng-invalid[formgroupname]';
 
 /**
- * เลื่อนหน้าจอ (smooth) ไปยัง control แรกที่ไม่ผ่าน validation แล้วโฟกัสให้
- * @param scope จำกัดขอบเขตการค้นหา (เช่น element ของ form/card) — ถ้าไม่ระบุจะค้นทั้งหน้า
+ * Host components whose focus opens an overlay (dropdown / calendar). Skip auto-focus for these
+ * so validation-scroll doesn't pop their panel open — just scroll to them.
+ */
+const OVERLAY_HOST_TAGS = ['APP-SELECT', 'APP-MULTISELECT', 'APP-DATEPICKER'];
+
+/**
+ * Smoothly scrolls to the first control that fails validation and focuses it
+ * @param scope limits the search scope (e.g. a form/card element) — if not specified, searches the whole page
  */
 export function scrollToFirstInvalid(scope?: HTMLElement | null): void {
   try {
@@ -16,9 +22,12 @@ export function scrollToFirstInvalid(scope?: HTMLElement | null): void {
 
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    const focusable = target.matches('input, textarea, select')
+    // ข้าม focus สำหรับ select/datepicker — เพราะ focus จะเปิด dropdown/ปฏิทินอัตโนมัติ
+    if (OVERLAY_HOST_TAGS.includes(target.tagName)) return;
+
+    const focusable = target.matches('input, textarea')
       ? target
-      : target.querySelector<HTMLElement>('input, textarea, select, button, [tabindex]');
+      : target.querySelector<HTMLElement>('input, textarea, [tabindex]');
     focusable?.focus({ preventScroll: true });
   } catch (error) {
     console.error('scrollToFirstInvalid failed', error);
@@ -26,17 +35,17 @@ export function scrollToFirstInvalid(scope?: HTMLElement | null): void {
 }
 
 /**
- * ตรวจฟอร์ม: mark ทุกช่องเป็น touched (ให้ข้อความ required เด้ง) แล้วถ้าไม่ผ่าน
- * จะเลื่อนไปยังช่องแรกที่ผิด — คืนค่า true เมื่อฟอร์มผ่าน
+ * Validates the form: marks all fields as touched (so required messages appear), and if invalid
+ * scrolls to the first failing field — returns true when the form is valid
  *
- *   if (!markTouchedAndScroll(this.form, hostEl)) return;  // หยุดถ้าไม่ผ่าน
+ *   if (!markTouchedAndScroll(this.form, hostEl)) return;  // stop if invalid
  *
- * @param scope ขอบเขตค้นหาช่องที่ผิด (สำคัญเมื่อมีหลายฟอร์มในหน้าเดียว)
+ * @param scope scope for searching the failing field (important when there are multiple forms on one page)
  */
 export function markTouchedAndScroll(control: AbstractControl, scope?: HTMLElement | null): boolean {
   control.markAllAsTouched();
   if (control.valid) return true;
-  // รอ Angular เรนเดอร์ class .ng-invalid ก่อนแล้วค่อยเลื่อน
+  // wait for Angular to render the .ng-invalid class before scrolling
   setTimeout(() => scrollToFirstInvalid(scope), 0);
   return false;
 }

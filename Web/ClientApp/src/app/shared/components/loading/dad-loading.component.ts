@@ -21,7 +21,7 @@ import { Component, Input } from '@angular/core';
   styleUrl: './dad-loading.component.scss',
 })
 export class DadLoadingComponent {
-  /** path โลโก้ — ใช้รูปเดียวกับ header */
+  /** Logo path — uses the same image as the header */
   @Input() logoSrc = 'images/logo.png';
   @Input() logoAlt = 'DAD Logo';
   @Input() ariaLabel = 'กำลังโหลด DAD Rental Portal';

@@ -3,6 +3,7 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { TabsModule } from 'primeng/tabs';
 import { MessageService, ConfirmationService } from 'primeng/api';
+import { PageHeaderComponent } from '../../shared/components';
 
 import {
   DemoFormTabComponent,
@@ -10,7 +11,6 @@ import {
   DemoComponentButtonTabComponent,
   DemoDataTabComponent,
   DemoOverlayTabComponent,
-  DemoNavTabComponent,
   DemoPanelTabComponent,
   DemoMiscTabComponent,
   DemoMediaTabComponent,
@@ -22,6 +22,7 @@ import {
   standalone: true,
   imports: [
     ToastModule, ConfirmDialogModule, TabsModule,
+    PageHeaderComponent,
     DemoFormTabComponent, DemoActionButtonsTabComponent, DemoComponentButtonTabComponent,
     DemoDataTabComponent, DemoOverlayTabComponent,
     DemoPanelTabComponent, DemoMiscTabComponent, DemoMediaTabComponent,
