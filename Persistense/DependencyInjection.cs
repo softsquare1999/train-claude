@@ -19,7 +19,7 @@ public static class DependencyInjection
             if (useInMemory)
                 options.UseInMemoryDatabase("dad-rental-portal-dev");
             else
-                options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
+                options.UseNpgsql(configuration.GetConnectionString("SQL"));
 
             options.AddInterceptors(sp.GetRequiredService<AuditingInterceptor>());
         });

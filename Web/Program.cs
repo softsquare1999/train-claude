@@ -70,11 +70,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-app.UseSpa(spa =>
+if (app.Environment.IsDevelopment())
 {
-    spa.Options.SourcePath = "ClientApp";
-    if (app.Environment.IsDevelopment())
+    app.UseSpa(spa =>
+    {
+        spa.Options.SourcePath = "ClientApp";
         spa.UseAngularCliServer(npmScript: "start");
-});
+    });
+}
 
 app.Run();
