@@ -22,12 +22,13 @@ import { ButtonModule } from 'primeng/button';
       display: block;
       position: sticky;
       top: var(--dad-toolbar-top, 0);
-      z-index: 19;
+      z-index: var(--z-toolbar);
       /* bleed ออกเต็มความกว้างของ content (หักล้าง padding ของ .dad-shell__main) */
       margin-left: calc(-1 * var(--dad-content-pad, 0px));
       margin-right: calc(-1 * var(--dad-content-pad, 0px));
-      /* ให้ toolbar ห่างจาก header 4px (หักล้าง padding-top ของ main เหลือ 4px) — หน้าที่ไม่มี toolbar คง gap เต็ม */
-      margin-top: calc(4px - var(--dad-content-top, 16px));
+      /* toolbar ชิดใต้ header — หักล้าง padding-top ของหน้า (routed component) จนเหลือ 0
+         scroll container (.dad-shell__main) ไม่มี padding-top แล้ว → ตอน sticky จึงเกาะสนิทไม่มีแถบโผล่ */
+      margin-top: calc(-1 * var(--dad-content-top, 16px));
     }
     .toolbar {
       display: flex;

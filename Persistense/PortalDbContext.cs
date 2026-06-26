@@ -1,14 +1,83 @@
+using System.Data;
+using System.Text;
+using Application.Common.Models;
+using Application.Interfaces;
+using Dapper;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Persistense.Configurations;
 
 namespace Persistense;
 
-public class PortalDbContext : DbContext
+public class PortalDbContext : DbContext, ICleanDbContext
 {
     public PortalDbContext(DbContextOptions<PortalDbContext> options) : base(options) { }
 
+    public DbSet<DemoTmp> DemoTmps => Set<DemoTmp>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasSequence<long>(DemoTmpConfiguration.IdSequenceName);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortalDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
+    }
+
+    // --- Dapper helpers (ICleanDbContext) ---
+
+    private async Task<IDbConnection> OpenConnectionAsync(CancellationToken ct)
+    {
+        var connection = Database.GetDbConnection();
+        if (connection.State != ConnectionState.Open)
+            await Database.OpenConnectionAsync(ct);
+        return connection;
+    }
+
+    public async Task<IEnumerable<T>> QueryAsync<T>(string sql, object? param = null, CancellationToken ct = default)
+    {
+        var connection = await OpenConnectionAsync(ct);
+        return await connection.QueryAsync<T>(new CommandDefinition(sql, param, cancellationToken: ct));
+    }
+
+    public async Task<T?> QueryFirstOrDefaultAsync<T>(string sql, object? param = null, CancellationToken ct = default)
+    {
+        var connection = await OpenConnectionAsync(ct);
+        return await connection.QueryFirstOrDefaultAsync<T>(new CommandDefinition(sql, param, cancellationToken: ct));
+    }
+
+    public async Task<int> ExecuteAsync(string sql, object? param = null, CancellationToken ct = default)
+    {
+        var connection = await OpenConnectionAsync(ct);
+        return await connection.ExecuteAsync(new CommandDefinition(sql, param, cancellationToken: ct));
+    }
+
+    public async Task<PageDto> GetPage(string sql, object param, RequestPageQuery page, CancellationToken ct = default)
+    {
+        var sort = string.IsNullOrWhiteSpace(page.Sort) ? string.Empty : $"ORDER BY {page.Sort}";
+
+        var query = new StringBuilder()
+            .AppendLine("WITH page AS")
+            .AppendLine($"    ({sql})")
+            .AppendLine("    SELECT * FROM (")
+            .AppendLine("        SELECT page.* FROM page LIMIT 1")
+            .AppendLine("    ) AS for_total")
+            .AppendLine($"    CROSS JOIN (SELECT Count(1) AS {nameof(PageDto.Count)} FROM page) AS total")
+            .AppendLine("    UNION ALL")
+            .AppendLine("    SELECT * FROM (")
+            .AppendLine($"        SELECT page.*, 0 AS {nameof(PageDto.Count)} FROM page")
+            .AppendLine($"        {sort} OFFSET {page.Page * page.Size} ROWS FETCH NEXT {page.Size} ROWS ONLY")
+            .AppendLine("    ) AS for_data");
+
+        var connection = await OpenConnectionAsync(ct);
+        var result = (await connection.QueryAsync<dynamic>(
+            new CommandDefinition(query.ToString(), param, cancellationToken: ct))).ToList();
+
+        return new PageDto
+        {
+            Rows = result.Count != 0 ? result.Skip(1) : result,
+            Count = result.FirstOrDefault() is IDictionary<string, object> firstRow
+                && firstRow.TryGetValue(nameof(PageDto.Count).ToLowerInvariant(), out var count)
+                ? Convert.ToInt64(count)
+                : 0,
+        };
     }
 }

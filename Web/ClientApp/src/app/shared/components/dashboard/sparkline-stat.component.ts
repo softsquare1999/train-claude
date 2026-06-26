@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
 
@@ -8,6 +8,7 @@ import { ChartModule } from 'primeng/chart';
 @Component({
   selector: 'app-sparkline-stat',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, ChartModule],
   template: `
     <div class="rounded-lg bg-white p-5 shadow-level-1 h-full">

@@ -1,32 +1,26 @@
-<!-- <app-toolbar backPath="/demo/master" backLabel="ย้อนกลับ">
-  <p-button appAction="save" label="บันทึก" (onClick)="save()" />
-</app-toolbar> -->
 <app-page-header title="คำขอรับบริการหรือคำร้องต่างๆ" [showActions]="false" [showFavorite]="true" />
 
 <div class="flex flex-col gap-3">
   <app-card header="ค้นหา" [collapsible]="true">
     <form [formGroup]="searchForm" (ngSubmit)="search()">
-
       <div class="flex flex-col gap-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md items-end">
           <app-select formControlName="serviceType" label="ประเภทบริการ" [options]="serviceTypeOptions"
             placeholder="กรุณาเลือก" />
           <app-textbox formControlName="requestNo" label="เลขที่คำขอ" placeholder="กรุณาเลือก" />
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md items-end">
           <app-datepicker formControlName="requestDate" label="วันที่แจ้งคำขอรับบริการ"
             placeholder="กรุณาเลือกวันที่" />
           <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions"
             placeholder="กรุณาเลือก" />
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg items-end">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md items-end">
           <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
             placeholder="กรุณาเลือก" />
           <app-number formControlName="refNo" label="เลขที่" placeholder="กรุณาเลือก" />
         </div>
-        <!-- <app-textarea formControlName="fontPreview" label="ตัวอย่างข้อความ" [rows]="4"
-          placeholder="พิมพ์หรือแก้ไขข้อความยาวเพื่อเทียบความอ่านง่ายของฟอนต์" /> -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md">
           <div class="flex justify-end">
             <p-button type="button" label="ล้างข้อมูล" icon="pi pi-eraser" [outlined]="true" (onClick)="clear()" />
           </div>
@@ -38,12 +32,22 @@
     </form>
   </app-card>
 
-    <app-card header="รายละเอียด" [collapsible]="true">
-      <div cardActions class="flex flex-wrap items-center gap-2">
-          <p-button appAction="add" label="เพิ่ม" (onClick)="addRow()" />
-          <p-button appAction="export" label="Export" (onClick)="exportExcel()" />
-      </div>
-      <p-table appTable [value]="tableData" [paginator]="true">
+  <app-card header="รายละเอียด" [collapsible]="true">
+    <div cardActions class="flex flex-wrap items-center gap-2">
+      <p-button appAction="add" label="เพิ่ม" (onClick)="addRow()" />
+      <p-button appAction="export" label="Export" (onClick)="exportExcel()" />
+    </div>
+    <p-table
+      #dt
+      appTable
+      [value]="tableData"
+      [lazy]="true"
+      (onLazyLoad)="load($event)"
+      [paginator]="true"
+      [rows]="pageSize"
+      [totalRecords]="totalRecords"
+      [loading]="loading"
+    >
       <ng-template pTemplate="header">
         <tr>
           <th pSortableColumn="requestNo" class="w-[160px] text-center">เลขที่คำขอ
@@ -74,7 +78,7 @@
           <td class="text-center">{{ row.requestDate }}</td>
           <td class="text-center">
             @if (row.active) {
-            <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
+              <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
             }
           </td>
           <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>

@@ -36,7 +36,7 @@ export class AppComponent implements OnInit {
 
   private hideLoadingWhenReady(): void {
     try {
-      const minMs = 450;
+      const minMs = 150;
       const remain = Math.max(0, minMs - (Date.now() - this.bootedAt));
       setTimeout(() => {
         try {

@@ -9,7 +9,9 @@ import { LayoutService } from '../core/layout/layout.service';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, SidebarComponent],
   template: `
-    <div class="dad-shell" [class.dad-shell--drawer-open]="drawerOpen()">
+    <div class="dad-shell"
+      [class.dad-shell--drawer-open]="drawerOpen()"
+      [class.dad-shell--sidebar-rail]="sidebarCollapsed() && !isMobile()">
       <app-header />
       <div class="dad-shell__content">
         <div class="dad-shell__main-row" [class.dad-shell__main-row--rail]="sidebarCollapsed()">

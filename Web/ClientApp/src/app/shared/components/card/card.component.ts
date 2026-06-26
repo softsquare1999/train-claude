@@ -9,9 +9,9 @@ import { CommonModule } from '@angular/common';
     :host { display: block; }
     .card {
       background: #fff;
-      border: 1px solid #dce4ea;
-      border-radius: 5px;
-      box-shadow: 0 2px 7px rgba(0,0,0,.05);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 10px;
+      box-shadow: var(--dad-elevation-2, 0 4px 14px rgba(0, 56, 120, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05));
       padding: 14px 16px;
       transition: padding var(--card-collapse-duration, 280ms) ease;
     }

@@ -1,3 +1,11 @@
+import { Chart } from 'chart.js';
+
+// Disable chart.js entry animations for every dashboard chart. The dashboard
+// mounts ~13 charts at once and each plays a ~1s grow/sweep on render — all
+// firing together, this dominated the Animations track and main-thread work on
+// load. Static charts render instantly with no per-frame cost.
+Chart.defaults.animation = false as any;
+
 export { KpiCardComponent } from './kpi-card.component';
 export { TrendChartComponent } from './trend-chart.component';
 export { DonutChartComponent } from './donut-chart.component';
