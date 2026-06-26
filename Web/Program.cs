@@ -82,11 +82,13 @@ app.UseAuthorization();
 app.MapControllers();
 
 // --- 6. SPA (Angular) Configuration ---
-app.UseSpa(spa =>
+if (app.Environment.IsDevelopment())
 {
-    spa.Options.SourcePath = "ClientApp";
-    if (app.Environment.IsDevelopment())
+    app.UseSpa(spa =>
+    {
+        spa.Options.SourcePath = "ClientApp";
         spa.UseAngularCliServer(npmScript: "start");
-});
+    });
+}
 
 app.Run();
