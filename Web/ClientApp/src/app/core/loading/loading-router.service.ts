@@ -40,7 +40,7 @@ export class LoadingRouterService {
     try {
       this.router.events.subscribe((event) => {
         if (event instanceof NavigationStart) {
-          this.onNavigationStart(event);
+          this.onNavigationStart();
         } else if (
           event instanceof NavigationEnd ||
           event instanceof NavigationCancel ||
@@ -54,7 +54,7 @@ export class LoadingRouterService {
     }
   }
 
-  private onNavigationStart(_event: NavigationStart): void {
+  private onNavigationStart(): void {
     try {
       if (!this.appReady) return;
 

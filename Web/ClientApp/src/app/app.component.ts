@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
@@ -10,6 +10,7 @@ import { DadLoadingOverlayComponent } from './shared/components/loading/dad-load
 @Component({
   selector: 'app-root',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, ToastModule, ConfirmDialogModule, DadLoadingOverlayComponent],
   template: `
     <app-dad-loading-overlay />

@@ -1,4 +1,4 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
@@ -8,6 +8,7 @@ let _uid = 0;
 @Component({
   selector: 'app-textbox',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, InputTextModule],
   styles: [`:host { display: block; }`],
   template: `

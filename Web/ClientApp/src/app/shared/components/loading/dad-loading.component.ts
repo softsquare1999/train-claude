@@ -1,8 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 
 @Component({
   selector: 'app-dad-loading',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="dad-loader" role="status" [attr.aria-label]="ariaLabel" aria-live="polite">
       <div class="dad-loader__spin-ring" aria-hidden="true"></div>

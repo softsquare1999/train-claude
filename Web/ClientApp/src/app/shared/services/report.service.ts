@@ -10,7 +10,7 @@ import { CompanyService } from '@app/core/authentication/company.service';
 export enum ContentType {
   PDF = 'PDF',
   EXCEL = 'XLSX',
-  WORD = 'DOCX',
+  WORD = 'DOC',
   DOCX = 'DOCX',
 }
 

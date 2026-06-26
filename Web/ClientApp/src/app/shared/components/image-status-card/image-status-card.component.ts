@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type ImageStatusTone = 'available' | 'occupied' | 'reserved' | 'inactive';
@@ -10,6 +10,7 @@ export type ImageStatusTone = 'available' | 'occupied' | 'reserved' | 'inactive'
 @Component({
   selector: 'app-image-status-card',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   styles: [`
     :host { display: block; }

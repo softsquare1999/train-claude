@@ -1,4 +1,4 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -8,6 +8,7 @@ let _uid = 0;
 @Component({
   selector: 'app-number',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, DecimalPipe, FormsModule, InputNumberModule],
   styles: [`:host { display: block; }`],
   template: `

@@ -1,4 +1,4 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -8,6 +8,7 @@ let _uid = 0;
 @Component({
   selector: 'app-checkbox',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, CheckboxModule],
   styles: [`:host { display: block; }`],
   template: `

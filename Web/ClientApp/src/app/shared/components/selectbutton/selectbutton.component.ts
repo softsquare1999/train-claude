@@ -1,4 +1,5 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
@@ -8,6 +9,7 @@ let _uid = 0;
 @Component({
   selector: 'app-selectbutton',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, SelectButtonModule],
   styles: [`:host { display: block; }`],
   template: `

@@ -1,6 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
+import { TooltipItem } from 'chart.js';
 
 export interface DonutSegment {
   label: string;
@@ -14,6 +15,7 @@ export interface DonutSegment {
 @Component({
   selector: 'app-donut-chart',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, ChartModule],
   template: `
     <div class="rounded-lg border border-outline-variant/40 bg-white p-5 shadow-level-1 h-full">
@@ -69,7 +71,7 @@ export class DonutChartComponent {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx: any) => ` ${ctx.label}: ${ctx.parsed}%`,
+            label: (ctx: TooltipItem<'doughnut'>) => ` ${ctx.label}: ${ctx.parsed}%`,
           },
         },
       },

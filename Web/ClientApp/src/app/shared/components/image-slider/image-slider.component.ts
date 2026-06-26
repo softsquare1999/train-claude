@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ImageStatusTone } from '../image-status-card/image-status-card.component';
 
@@ -14,6 +14,7 @@ export interface SliderImage {
 @Component({
   selector: 'app-image-slider',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   styles: [`
     :host { display: block; }

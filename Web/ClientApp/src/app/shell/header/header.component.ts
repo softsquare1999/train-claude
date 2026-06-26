@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AvatarModule } from 'primeng/avatar';
@@ -11,6 +11,7 @@ import { LayoutService } from '../../core/layout/layout.service';
 @Component({
   selector: 'app-header',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink, RouterLinkActive, AvatarModule, MenuModule],
   // display:contents → .dad-top-header เป็นลูกตรงของ .dad-shell เพื่อให้ position:sticky เกาะได้จริง
   styles: [`:host { display: contents; }`],

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NotificationItem } from './dashboard.models';
 
@@ -6,6 +6,7 @@ import { NotificationItem } from './dashboard.models';
 @Component({
   selector: 'app-notification-list',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   template: `
     <div class="rounded-lg border border-outline-variant/40 bg-white p-5 shadow-level-1 h-full">

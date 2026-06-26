@@ -1,4 +1,5 @@
-import { Component, Input, inject, DoCheck, ViewChild } from '@angular/core';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { AutoCompleteModule, AutoCompleteCompleteEvent, AutoComplete } from 'primeng/autocomplete';
@@ -8,6 +9,7 @@ let _uid = 0;
 @Component({
   selector: 'app-select',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, AutoCompleteModule],
   styles: [`:host { display: block; }`],
   template: `
