@@ -54,7 +54,6 @@ const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', '
     TableDefaultsDirective,
     ButtonActionDirective,
     TextboxComponent,
-    InputNumberComponent,
     NoDataComponent,
   ],
   templateUrl: './demo-master.component.html',
@@ -108,7 +107,7 @@ export class DemoMasterComponent implements OnInit {
         switchMap((event) => {
           this.loading.set(true);
           return this.demoMasterService.list(this.toListParams(event)).pipe(
-            timeout(30_000),
+            timeout(1000),
             catchError(() => of({ rows: [], count: 0 })),
             finalize(() => this.loading.set(false)),
           );
@@ -204,11 +203,11 @@ export class DemoMasterComponent implements OnInit {
   }
 
   viewDetail(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { queryParams: { uuid: row.uuid, view: '1' } });
+    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid, view: true } });
   }
 
   editRow(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { queryParams: { uuid: row.uuid } });
+    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid } });
   }
 
   attachDocument(row: DemoMasterRow): void {

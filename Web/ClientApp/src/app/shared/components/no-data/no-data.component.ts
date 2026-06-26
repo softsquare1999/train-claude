@@ -11,7 +11,7 @@ import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
   template: `
     <div
       class="flex flex-col items-center justify-center gap-2 text-on-surface-variant"
-      [class.min-h-48]="layout === 'table'"
+      [class.min-h-20]="layout === 'table'"
       [class.py-10]="layout !== 'table'"
     >
       @if (loading) {

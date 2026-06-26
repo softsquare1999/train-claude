@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { finalize } from 'rxjs';
@@ -60,7 +60,6 @@ type FormMode = 'add' | 'edit';
 export class DemoMasterFormComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly demoMasterService = inject(DemoMasterService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -80,7 +79,7 @@ export class DemoMasterFormComponent implements OnInit {
     return this.mode() === 'add' ? 'เพิ่มคำขอรับบริการ' : 'แก้ไขคำขอรับบริการ';
   });
 
-  readonly saveLabel = computed(() => (this.mode() === 'add' ? 'บันทึก' : 'อัปเดต'));
+  readonly saveLabel = 'บันทึก';
 
   form: FormGroup = this.fb.group({
     titleTh: ['', Validators.required],
@@ -112,8 +111,9 @@ export class DemoMasterFormComponent implements OnInit {
   }
 
   private loadDetailIfNeeded(): void {
-    const uuid = this.route.snapshot.queryParamMap.get('uuid');
-    this.isReadonly.set(this.route.snapshot.queryParamMap.get('view') === '1');
+    const state = history.state as { uuid?: string; view?: boolean };
+    const uuid = state?.uuid ?? null;
+    this.isReadonly.set(state?.view === true);
 
     if (!uuid) return;
 

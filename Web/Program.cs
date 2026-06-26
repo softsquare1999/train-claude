@@ -1,7 +1,6 @@
 using Application;
 using Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.SpaServices.AngularCli;
 using Microsoft.IdentityModel.Tokens;
 using Persistense;
 using Serilog;
@@ -13,7 +12,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
-    .Enrich.FromLogContext());
+    .Enrich.FromLogContext()
+    .WriteTo.Console());
 
 // --- 2. Services Configuration ---
 builder.Services.AddControllers(options =>
@@ -67,6 +67,8 @@ else
 var app = builder.Build();
 
 // --- 5. Middleware Pipeline ---
+app.UseRouting();
+
 app.UseCors("AllowAll");
 
 if (app.Environment.IsDevelopment())
@@ -79,16 +81,14 @@ if (app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.UseEndpoints(endpoints => endpoints.MapControllers());
 
 // --- 6. SPA (Angular) Configuration ---
 if (app.Environment.IsDevelopment())
 {
-    app.UseSpa(spa =>
-    {
-        spa.Options.SourcePath = "ClientApp";
-        spa.UseAngularCliServer(npmScript: "start");
-    });
-}
+    spa.Options.SourcePath = "ClientApp";
+    if (app.Environment.IsDevelopment())
+        spa.UseProxyToSpaDevelopmentServer("http://localhost:4200");
+});
 
 app.Run();

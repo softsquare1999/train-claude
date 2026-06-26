@@ -18,7 +18,6 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md items-end">
           <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
             placeholder="กรุณาเลือก" />
-          <app-number formControlName="refNo" label="เลขที่" placeholder="กรุณาเลือก" />
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md">
           <div class="flex justify-end">
@@ -37,16 +36,8 @@
       <p-button appAction="add" label="เพิ่ม" (onClick)="addRow()" />
       <p-button appAction="export" label="Export" (onClick)="exportExcel()" />
     </div>
-    <p-table
-      #dt
-      appTable
-      [value]="tableData()"
-      [lazy]="true"
-      (onLazyLoad)="load($event)"
-      [paginator]="true"
-      [rows]="pageSize"
-      [totalRecords]="totalRecords()"
-    >
+    <p-table #dt appTable [value]="tableData()" [lazy]="true" (onLazyLoad)="load($event)" [paginator]="true"
+      [rows]="pageSize" [totalRecords]="totalRecords()">
       <ng-template pTemplate="header">
         <tr>
           <th pSortableColumn="requestNo" class="w-[160px] text-center">เลขที่คำขอ
@@ -84,7 +75,7 @@
           <td class="text-center">{{ row.requestDate }}</td>
           <td class="text-center">
             @if (row.active) {
-              <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
+            <i class="pi pi-check text-success text-base" aria-label="ใช้งาน"></i>
             }
           </td>
           <td class="text-center"><span [class]="'status ' + row.statusClass">{{ row.statusLabel }}</span></td>
@@ -93,20 +84,13 @@
           </td>
           <td class="text-center">
             <div class="inline-flex items-center justify-center gap-1.5">
-              <button type="button" title="ดูรายละเอียด" aria-label="ดูรายละเอียด"
-                class="dad-table-action" (click)="viewDetail(row)">
-                <i class="pi pi-eye"></i>
-              </button>
-              <button type="button" title="แก้ไข" aria-label="แก้ไข"
-                class="dad-table-action" (click)="editRow(row)">
+
+              <button type="button" title="แก้ไข" aria-label="แก้ไข" class="dad-table-action" (click)="editRow(row)">
                 <i class="pi pi-pen-to-square"></i>
               </button>
-              <button type="button" title="เพิ่มเติม" aria-label="เพิ่มเติม"
-                class="dad-table-action" (click)="selectedRow = row; rowMenu.toggle($event)">
-                <i class="pi pi-ellipsis-v"></i>
-              </button>
-              <button type="button" title="ลบ" aria-label="ลบ"
-                class="dad-table-action dad-table-action--danger" (click)="deleteRow(row)">
+
+              <button type="button" title="ลบ" aria-label="ลบ" class="dad-table-action dad-table-action--danger"
+                (click)="deleteRow(row)">
                 <i class="pi pi-trash"></i>
               </button>
               <p-menu #rowMenu [model]="rowMenuItems" [popup]="true" appendTo="body" />
