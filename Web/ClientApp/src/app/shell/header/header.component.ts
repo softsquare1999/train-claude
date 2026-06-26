@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AvatarModule } from 'primeng/avatar';
@@ -11,8 +11,8 @@ import { LayoutService } from '../../core/layout/layout.service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterLink, RouterLinkActive, AvatarModule, MenuModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   // display:contents → .dad-top-header เป็นลูกตรงของ .dad-shell เพื่อให้ position:sticky เกาะได้จริง
   styles: [`:host { display: contents; }`],
   template: `
@@ -66,7 +66,7 @@ import { LayoutService } from '../../core/layout/layout.service';
               <p-avatar label="ส" styleClass="dad-top-header__avatar" shape="circle" />
               <span class="dad-top-header__username">สมชาย ไทย</span>
             </button>
-            <p-menu #userMenu [model]="userMenuItems" [popup]="true" />
+            <p-menu #userMenu [model]="userMenuItems" [popup]="true" appendTo="body" />
           </div>
         </div>
       </div>

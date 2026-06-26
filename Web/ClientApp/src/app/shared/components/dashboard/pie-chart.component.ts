@@ -1,8 +1,7 @@
-import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
 import { DonutSegment } from './donut-chart.component';
-import { TooltipItem } from 'chart.js';
 
 /** Pie chart with a custom legend. */
 @Component({
@@ -50,7 +49,7 @@ export class PieChartComponent {
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: (ctx: TooltipItem<'pie'>) => ` ${ctx.label}: ${ctx.parsed}%` } },
+        tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.label}: ${ctx.parsed}%` } },
       },
     };
   }

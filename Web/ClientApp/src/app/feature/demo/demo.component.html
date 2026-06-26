@@ -5,9 +5,8 @@
 
 
 <div class="page-card">
-  <p-tabs [value]="'dashboard'">
+  <p-tabs [value]="activeTab()" (valueChange)="setTab($event)">
   <p-tablist>
-    <p-tab value="dashboard">Dashboard</p-tab>
     <p-tab value="form">Form</p-tab>
     <p-tab value="action-buttons">Action Buttons</p-tab>
     <p-tab value="component-button">Component-Button</p-tab>
@@ -18,22 +17,48 @@
     <p-tab value="misc">Misc</p-tab>
     <p-tab value="media">Media</p-tab>
     <p-tab value="card-design">Card Design</p-tab>
+    <p-tab value="dashboard">Dashboard</p-tab>
     <p-tab value="others">Others</p-tab>
   </p-tablist>
 
+  <!-- Lazy + keep-alive: a tab's component is created the first time it is opened
+       (isRendered), then kept in the DOM so switching back is instant instead of
+       re-instantiating every time. Initial load still mounts only the Form tab. -->
   <p-tabpanels>
-    <p-tabpanel value="dashboard"><app-demo-dashboard-tab /></p-tabpanel>
-    <p-tabpanel value="form"><app-demo-form-tab /></p-tabpanel>
-    <p-tabpanel value="action-buttons"><app-demo-action-buttons-tab /></p-tabpanel>
-    <p-tabpanel value="component-button"><app-demo-component-button-tab /></p-tabpanel>
-    <p-tabpanel value="data"><app-demo-data-tab /></p-tabpanel>
-    <p-tabpanel value="overlay"><app-demo-overlay-tab /></p-tabpanel>
+    <p-tabpanel value="form">
+      @if (isRendered('form')) { <app-demo-form-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="action-buttons">
+      @if (isRendered('action-buttons')) { <app-demo-action-buttons-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="component-button">
+      @if (isRendered('component-button')) { <app-demo-component-button-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="data">
+      @if (isRendered('data')) { <app-demo-data-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="overlay">
+      @if (isRendered('overlay')) { <app-demo-overlay-tab /> }
+    </p-tabpanel>
     <!-- <p-tabpanel value="nav"><app-demo-nav-tab /></p-tabpanel> -->
-    <p-tabpanel value="panel"><app-demo-panel-tab /></p-tabpanel>
-    <p-tabpanel value="misc"><app-demo-misc-tab /></p-tabpanel>
-    <p-tabpanel value="media"><app-demo-media-tab /></p-tabpanel>
-    <p-tabpanel value="card-design"><app-demo-card-design-tab /></p-tabpanel>
-    <p-tabpanel value="others"><app-demo-others-tab /></p-tabpanel>
+    <p-tabpanel value="panel">
+      @if (isRendered('panel')) { <app-demo-panel-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="misc">
+      @if (isRendered('misc')) { <app-demo-misc-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="media">
+      @if (isRendered('media')) { <app-demo-media-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="card-design">
+      @if (isRendered('card-design')) { <app-demo-card-design-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="dashboard">
+      @if (isRendered('dashboard')) { <app-demo-dashboard-tab /> }
+    </p-tabpanel>
+    <p-tabpanel value="others">
+      @if (isRendered('others')) { <app-demo-others-tab /> }
+    </p-tabpanel>
   </p-tabpanels>
   </p-tabs>
 </div>

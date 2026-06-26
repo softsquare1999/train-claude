@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   template: `
-    <div class="relative overflow-hidden rounded-lg bg-white p-5 shadow-level-1 h-full">
+    <div class="relative overflow-hidden rounded-xl bg-white p-5 shadow-level-2 h-full border border-outline-variant/30">
       <div class="flex items-start justify-between">
         <span class="flex h-11 w-11 items-center justify-center rounded-lg text-lg" [class]="iconClass">
           <i [class]="icon"></i>

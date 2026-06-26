@@ -106,7 +106,7 @@ export const appConfig: ApplicationConfig = {
           }
         }
       },
-      ripple: true,
+      ripple: false,
     }),
     provideTranslateService({
       loader: {

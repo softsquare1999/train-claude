@@ -1,7 +1,6 @@
-import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
-import { TooltipItem } from 'chart.js';
 
 export interface DonutSegment {
   label: string;
@@ -71,7 +70,7 @@ export class DonutChartComponent {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx: TooltipItem<'doughnut'>) => ` ${ctx.label}: ${ctx.parsed}%`,
+            label: (ctx: any) => ` ${ctx.label}: ${ctx.parsed}%`,
           },
         },
       },

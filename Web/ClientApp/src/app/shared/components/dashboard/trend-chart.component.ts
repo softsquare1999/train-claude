@@ -1,7 +1,6 @@
-import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
-import { TooltipItem } from 'chart.js';
 
 /**
  * Monthly trend — combined bar (counts) + line (utilization %) chart via PrimeNG/Chart.js.
@@ -85,7 +84,7 @@ export class TrendChartComponent {
         },
         tooltip: {
           callbacks: {
-            label: (ctx: TooltipItem<'line'>) =>
+            label: (ctx: any) =>
               ctx.dataset.yAxisID === 'y1'
                 ? `${ctx.dataset.label}: ${ctx.parsed.y}%`
                 : `${ctx.dataset.label}: ${ctx.parsed.y}`,

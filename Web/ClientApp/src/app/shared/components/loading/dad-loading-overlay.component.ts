@@ -13,16 +13,14 @@ import { DadLoadingComponent } from './dad-loading.component';
     .dad-loading-overlay {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      z-index: var(--z-loading);
       display: grid;
       place-items: center;
       background:
         radial-gradient(circle at 50% 45%, rgba(36, 102, 180, 0.07), transparent 38%),
         radial-gradient(circle at 20% 18%, rgba(0, 56, 120, 0.04), transparent 28%),
         radial-gradient(circle at 82% 78%, rgba(36, 102, 180, 0.05), transparent 32%),
-        rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(2px);
-      transition: opacity 0.5s ease, visibility 0.2s ease;
+        rgba(255, 255, 255, 0.78);
     }
   `],
   template: `

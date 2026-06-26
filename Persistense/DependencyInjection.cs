@@ -1,3 +1,5 @@
+using Application.Interfaces;
+using Application.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,13 +12,22 @@ public static class DependencyInjection
     {
         var useInMemory = configuration.GetValue<bool>("UseInMemoryDb");
 
-        services.AddDbContext<PortalDbContext>(options =>
+        services.AddScoped<AuditingInterceptor>();
+
+        services.AddDbContext<PortalDbContext>((sp, options) =>
         {
             if (useInMemory)
                 options.UseInMemoryDatabase("dad-rental-portal-dev");
             else
                 options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
+
+            options.AddInterceptors(sp.GetRequiredService<AuditingInterceptor>());
         });
+
+        services.AddScoped<DbContext>(sp => sp.GetRequiredService<PortalDbContext>());
+        services.AddScoped<ICleanDbContext>(sp => sp.GetRequiredService<PortalDbContext>());
+
+        services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
         return services;
     }
