@@ -40,5 +40,44 @@ jobs:
             TAG=$TAG
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
-            docker compose up -d --pull always --force-recreate webspa
+            docker compose up -d webspa
+          "
+
+  build-backend:
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.set_tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image tag
+        id: set_tag
+        run: echo "tag=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
+
+      - name: Login to registry
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login git.softsquaregroup.com -u ${{ secrets.REGISTRY_USERNAME }} --password-stdin
+
+      - name: Build and push image
+        run: |
+          IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/api
+          TAG=${{ steps.set_tag.outputs.tag }}
+          docker build -t $IMAGE:$TAG -t $IMAGE:latest -f docker/Dockerfile .
+          docker push $IMAGE:$TAG
+          docker push $IMAGE:latest
+
+  deploy-backend:
+    runs-on: ubuntu-latest
+    needs: build-backend
+    env:
+      IMAGE: git.softsquaregroup.com/softsquare-int/dad-rental-portal/api
+      TAG: ${{ needs.build-backend.outputs.image_tag }}
+    steps:
+      - name: Deploy via SSH
+        run: |
+          ssh -i ~/.ssh/dad_deploy -o StrictHostKeyChecking=no daddev@${{ secrets.DEPLOY_HOST }} "
+            IMAGE=$IMAGE
+            TAG=$TAG
+            cd ~/dad-service/app &&
+            sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
+            docker compose up -d api
           "
