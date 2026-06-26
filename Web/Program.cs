@@ -27,7 +27,7 @@ builder.Services.AddInfrastructure();
 builder.Services.AddPersistense(builder.Configuration);
 builder.Services.AddHttpContextAccessor();
 
-// --- 3. CORS Configuration ---
+// --- 3. CORS Configuration  ---
 builder.Services.AddCors(options =>
     options.AddPolicy("AllowAll", p => p
         .SetIsOriginAllowed(_ => true)
@@ -84,7 +84,8 @@ app.MapControllers();
 // --- 6. SPA (Angular) Configuration ---
 app.UseSpa(spa =>
 {
-        spa.Options.SourcePath = "ClientApp";
+    spa.Options.SourcePath = "ClientApp";
+    if (app.Environment.IsDevelopment())
         spa.UseAngularCliServer(npmScript: "start");
 });
 
