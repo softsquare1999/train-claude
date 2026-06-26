@@ -10,12 +10,12 @@ export const DEMO_ROUTES: Routes = [
   {
     path: 'master',
     loadComponent: () =>
-      import('./demo-master/list/demo-master.component').then((m) => m.DemoMasterComponent),
+      import('./demo-master/pages/list/demo-master.component').then((m) => m.DemoMasterComponent),
   },
   {
     path: 'master/form',
     loadComponent: () =>
-      import('./demo-master/form/demo-master-form.component').then((m) => m.DemoMasterFormComponent),
+      import('./demo-master/pages/form/demo-master-form.component').then((m) => m.DemoMasterFormComponent),
   },
   {
     path: 'demo01',

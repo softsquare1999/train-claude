@@ -1221,6 +1221,20 @@ th[aria-sort="descending"] p-sorticon::before {
   line-height: 1.5 !important;
 }
 
+.p-datatable.dad-table-frame .dad-table-empty-row > td {
+  padding: 0 !important;
+  border: none !important;
+  text-align: center !important;
+}
+
+.p-datatable.dad-table-frame .dad-table-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  width: 100%;
+}
+
 .p-datatable.dad-table-frame .p-paginator {
   padding: 14px 18px !important;
   background: #fafbfc !important;
