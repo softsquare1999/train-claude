@@ -1,7 +1,11 @@
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
-WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+
+LABEL org.opencontainers.image.title="DAD Backend"
+LABEL org.opencontainers.image.authors="Peer<peer_p@softsquaregroup.com>"
+LABEL org.opencontainers.image.source="https://git.softsquaregroup.com/softsquare-int/dad-rental-portal"
+
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+ENV ASPNETCORE_HTTP_PORTS=80
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 RUN apt-get update && apt-get install -y curl && \
@@ -24,6 +28,9 @@ FROM build AS publish
 RUN dotnet publish "Web.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
+
 WORKDIR /app
 COPY --from=publish /app/publish .
+EXPOSE 80
+
 ENTRYPOINT ["dotnet", "Web.dll"]

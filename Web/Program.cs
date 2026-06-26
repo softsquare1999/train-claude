@@ -84,8 +84,7 @@ app.MapControllers();
 // --- 6. SPA (Angular) Configuration ---
 app.UseSpa(spa =>
 {
-    spa.Options.SourcePath = "ClientApp";
-    if (app.Environment.IsDevelopment())
+        spa.Options.SourcePath = "ClientApp";
         spa.UseAngularCliServer(npmScript: "start");
 });
 
