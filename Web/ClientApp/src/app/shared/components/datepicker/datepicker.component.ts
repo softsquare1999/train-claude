@@ -178,6 +178,7 @@ export class DatePickerComponent implements ControlValueAccessor, DoCheck {
 
   isDisabled = false;
   _isRequired = false;
+  private _lastValidator: unknown = null;
 
   private readonly _value = signal<DpValue>(null);
   readonly cursor = signal<Date>(startOfMonth(new Date()));
@@ -197,8 +198,10 @@ export class DatePickerComponent implements ControlValueAccessor, DoCheck {
   }
 
   ngDoCheck(): void {
-    if (this.control?.validator) {
-      const v = this.control.validator(new FormControl(''));
+    const validator = this.control?.validator ?? null;
+    if (validator !== this._lastValidator) {
+      this._lastValidator = validator;
+      const v = validator ? validator(new FormControl('')) : null;
       this._isRequired = !!v?.['required'];
     }
   }

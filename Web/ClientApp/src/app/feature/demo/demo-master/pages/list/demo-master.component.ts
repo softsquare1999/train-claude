@@ -1,5 +1,7 @@
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { Subject, catchError, finalize, of, switchMap, timeout } from 'rxjs';
 import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -13,6 +15,7 @@ import {
   DatePickerComponent,
   FileAttachmentComponent,
   InputNumberComponent,
+  NoDataComponent,
   PageHeaderComponent,
   SelectComponent,
   TableDefaultsDirective,
@@ -22,17 +25,19 @@ import {
   DEMO_MASTER_FONT_PREVIEW_SAMPLE,
   DEMO_MASTER_SERVICE_TYPES,
   DEMO_MASTER_STATUSES,
+  DemoMasterListParams,
   DemoMasterRow,
   DemoMasterSearchForm,
   toApiDate,
-} from '../demo-master.interface';
-import { DemoMasterService } from '../service/demo-master.service';
+} from '../../models/demo-master.model';
+import { DemoMasterService } from '../../services/demo-master.service';
 
 const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', 'requestStatus']);
 
 @Component({
   selector: 'app-demo-master',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
     FormsModule,
@@ -49,24 +54,27 @@ const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', '
     TableDefaultsDirective,
     ButtonActionDirective,
     TextboxComponent,
-    InputNumberComponent,
+    NoDataComponent,
   ],
   templateUrl: './demo-master.component.html',
 })
 export class DemoMasterComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly api = inject(DemoMasterService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly demoMasterService = inject(DemoMasterService);
   private readonly message = inject(MessageService);
   private readonly confirm = inject(ConfirmationService);
+  private readonly loadRequest$ = new Subject<TableLazyLoadEvent>();
 
   @ViewChild('dt') private table?: Table;
 
   searchForm!: FormGroup;
-  tableData: DemoMasterRow[] = [];
-  totalRecords = 0;
-  loading = false;
+  readonly tableData = signal<DemoMasterRow[]>([]);
+  readonly totalRecords = signal(0);
+  readonly loading = signal(false);
   readonly pageSize = 10;
+  readonly tableColCount = 7;
   private lastEvent: TableLazyLoadEvent = { first: 0, rows: 10 };
 
   selectedRow?: DemoMasterRow;
@@ -78,7 +86,9 @@ export class DemoMasterComponent implements OnInit {
 
   readonly serviceTypeOptions = DEMO_MASTER_SERVICE_TYPES;
   readonly statusOptions = DEMO_MASTER_STATUSES;
-  refRequestOptions: { label: string; value: string | null }[] = [{ label: 'ทั้งหมด', value: null }];
+  readonly refRequestOptions = signal<{ label: string; value: string | null }[]>([
+    { label: 'ทั้งหมด', value: null },
+  ]);
 
   attachDialogVisible = false;
   attachFiles: File[] = [];
@@ -87,14 +97,39 @@ export class DemoMasterComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
-    this.api.combobox('requestno').subscribe({
-      next: (items) => {
-        this.refRequestOptions = [
+    this.watchTableLoad();
+    this.loadRefRequestOptions();
+  }
+
+  private watchTableLoad(): void {
+    this.loadRequest$
+      .pipe(
+        switchMap((event) => {
+          this.loading.set(true);
+          return this.demoMasterService.list(this.toListParams(event)).pipe(
+            timeout(1000),
+            catchError(() => of({ rows: [], count: 0 })),
+            finalize(() => this.loading.set(false)),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((res) => {
+        this.tableData.set(res.rows);
+        this.totalRecords.set(res.count);
+      });
+  }
+
+  private loadRefRequestOptions(): void {
+    this.demoMasterService
+      .combobox('requestno')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((items) => {
+        this.refRequestOptions.set([
           { label: 'ทั้งหมด', value: null },
           ...items.map((i) => ({ label: i.text, value: String(i.value) })),
-        ];
-      },
-    });
+        ]);
+      });
   }
 
   buildForm(): void {
@@ -111,6 +146,10 @@ export class DemoMasterComponent implements OnInit {
 
   load(event: TableLazyLoadEvent): void {
     this.lastEvent = event;
+    this.loadRequest$.next(event);
+  }
+
+  private toListParams(event: TableLazyLoadEvent): DemoMasterListParams {
     const first = event.first ?? 0;
     const rows = event.rows ?? this.pageSize;
     const page = Math.floor(first / rows);
@@ -121,29 +160,17 @@ export class DemoMasterComponent implements OnInit {
       ? `${sortField} ${event.sortOrder === -1 ? 'desc' : 'asc'}`
       : 'requestNo asc';
 
-    this.loading = true;
-    this.api
-      .list({
-        page,
-        size: rows,
-        sort,
-        serviceType: criteria.serviceType,
-        requestNo: criteria.requestNo?.trim() || null,
-        requestDate: toApiDate(criteria.requestDate),
-        refRequestNo: criteria.refRequestNo,
-        requestStatus: criteria.requestStatus,
-        refNo: criteria.refNo,
-      })
-      .subscribe({
-        next: (res) => {
-          this.tableData = res.rows;
-          this.totalRecords = res.count;
-          this.loading = false;
-        },
-        error: () => {
-          this.loading = false;
-        },
-      });
+    return {
+      page,
+      size: rows,
+      sort,
+      serviceType: criteria.serviceType,
+      requestNo: criteria.requestNo?.trim() || null,
+      requestDate: toApiDate(criteria.requestDate),
+      refRequestNo: criteria.refRequestNo,
+      requestStatus: criteria.requestStatus,
+      refNo: criteria.refNo,
+    };
   }
 
   search(): void {
@@ -170,17 +197,17 @@ export class DemoMasterComponent implements OnInit {
     this.message.add({
       severity: 'info',
       summary: 'ส่งออก Excel',
-      detail: `ส่งออก ${this.tableData.length} รายการ (demo)`,
+      detail: `ส่งออก ${this.tableData().length} รายการ (demo)`,
       life: 3000,
     });
   }
 
   viewDetail(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { queryParams: { uuid: row.uuid, view: '1' } });
+    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid, view: true } });
   }
 
   editRow(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { queryParams: { uuid: row.uuid } });
+    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid } });
   }
 
   attachDocument(row: DemoMasterRow): void {
@@ -230,12 +257,13 @@ export class DemoMasterComponent implements OnInit {
       rejectLabel: 'ยกเลิก',
       acceptButtonStyleClass: 'p-button-danger',
       accept: () => {
-        this.api.delete(row.uuid).subscribe({
-          next: () => {
+        this.demoMasterService
+          .delete(row.uuid)
+          .pipe(takeUntilDestroyed(this.destroyRef))
+          .subscribe(() => {
             this.message.add({ severity: 'success', summary: 'สำเร็จ', detail: 'ลบข้อมูลแล้ว' });
             this.load(this.lastEvent);
-          },
-        });
+          });
       },
     });
   }

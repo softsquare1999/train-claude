@@ -87,7 +87,6 @@ export class PageHeaderComponent {
   @Input() showActions = true;
   /** Add bottom spacing */
   @Input() spaced = true;
-  /** routePath ที่ใช้เป็น key รายการโปรด (เว้นว่าง = ใช้ route ปัจจุบัน) */
   @Input() favoriteKey = '';
 
   private readonly router = inject(Router);

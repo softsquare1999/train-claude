@@ -1,4 +1,3 @@
-
 export interface ComboItem {
   value: unknown;
   text: string;
@@ -62,7 +61,6 @@ export interface DemoMasterSavePayload {
   mode: 'add' | 'update';
 }
 
-/** Raw row shape returned by the list API (before UI mapping). */
 export interface DemoMasterApiListRow {
   uuid: string;
   requestNo: string;

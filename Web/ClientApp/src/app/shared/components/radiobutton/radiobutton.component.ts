@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
@@ -50,11 +50,13 @@ export class RadioButtonComponent implements ControlValueAccessor, DoCheck {
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }
 
   protected readonly ngControl = inject(NgControl, { optional: true, self: true });
+  private readonly cdr = inject(ChangeDetectorRef);
   readonly uid = 'rdo-' + (++_uid);
 
   value: any = null;
   isDisabled = false;
   _isRequired = false;
+  private _lastValidator: unknown = null;
 
   private _onChange: (v: any) => void = () => {};
   private _onTouched: () => void = () => {};
@@ -74,8 +76,10 @@ export class RadioButtonComponent implements ControlValueAccessor, DoCheck {
   }
 
   ngDoCheck(): void {
-    if (this.control?.validator) {
-      const v = this.control.validator(new FormControl(''));
+    const validator = this.control?.validator ?? null;
+    if (validator !== this._lastValidator) {
+      this._lastValidator = validator;
+      const v = validator ? validator(new FormControl('')) : null;
       this._isRequired = !!(v?.['required']);
     }
   }
@@ -91,8 +95,8 @@ export class RadioButtonComponent implements ControlValueAccessor, DoCheck {
   onValueChanged(val: any): void     { this._onChange(val); }
   onBlur(): void                     { this._onTouched(); }
 
-  writeValue(val: any): void                  { this.value = val ?? null; }
+  writeValue(val: any): void                  { this.value = val ?? null; this.cdr.markForCheck(); }
   registerOnChange(fn: (v: any) => void): void { this._onChange = fn; }
   registerOnTouched(fn: () => void): void      { this._onTouched = fn; }
-  setDisabledState(d: boolean): void           { this.isDisabled = d; }
+  setDisabledState(d: boolean): void           { this.isDisabled = d; this.cdr.markForCheck(); }
 }

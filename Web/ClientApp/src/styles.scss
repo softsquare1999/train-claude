@@ -50,7 +50,7 @@
   --dad-form-height: 36px;
   --dad-form-min-height: var(--dad-form-height);
   --dad-elevation-1: 0 2px 4px rgba(0, 56, 120, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.95);
-  --dad-elevation-2: 0 4px 14px rgba(0, 56, 120, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.95);
+  // --dad-elevation-2: 0 4px 14px rgba(0, 56, 120, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.95);
   --p-select-padding-y: var(--dad-form-padding-y);
   --p-select-padding-x: var(--dad-form-padding-x);
   --p-form-field-padding-y: var(--dad-form-padding-y);
@@ -1221,6 +1221,20 @@ th[aria-sort="descending"] p-sorticon::before {
   line-height: 1.5 !important;
 }
 
+.p-datatable.dad-table-frame .dad-table-empty-row > td {
+  padding: 0 !important;
+  border: none !important;
+  text-align: center !important;
+}
+
+.p-datatable.dad-table-frame .dad-table-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  width: 100%;
+}
+
 .p-datatable.dad-table-frame .p-paginator {
   padding: 14px 18px !important;
   background: #fafbfc !important;
@@ -1386,9 +1400,9 @@ th[aria-sort="descending"] p-sorticon::before {
 
 /* ── PrimeNG Card ── */
 .p-card {
-  border: 1px solid #dce4ea !important;
+  // border: 0.5px solid #dce4ea !important;
   border-radius: 5px !important;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .05) !important;
+  // box-shadow: 0 2px 7px rgba(0, 0, 0, .05) !important;
 }
 
 /* ── PrimeNG Dialog ── */
@@ -1572,7 +1586,7 @@ th[aria-sort="descending"] p-sorticon::before {
 .page-card {
   background: #ffffff;
   border-radius: 1rem;
-  box-shadow: var(--dad-elevation-2);
+  // box-shadow: var(--dad-elevation-2);
   padding: 24px;
 }
 
@@ -1637,6 +1651,7 @@ th[aria-sort="descending"] p-sorticon::before {
   overflow-y: auto;
   overflow-x: hidden;
   background: #eef1f7;
+  // background: #ffffff;
 }
 
 .dad-shell__content {
@@ -1646,6 +1661,7 @@ th[aria-sort="descending"] p-sorticon::before {
   width: 100%;
   padding: 0;
   background: #eef1f7;
+  // background: #ffffff;
 }
 
 
@@ -1688,14 +1704,13 @@ th[aria-sort="descending"] p-sorticon::before {
       rgba(0, 0, 0, 0.16) 100%),
     linear-gradient(135deg, #002a5c 0%, var(--dad-primary) 52%, #0056a8 100%);
   border-bottom: 4px solid var(--dad-secondary-fixed);
-  box-shadow:
-    0 4px 14px rgba(0, 56, 120, 0.28),
-    0 2px 4px -2px rgba(0, 0, 0, 0.12);
+  // box-shadow:
+  //   0 4px 14px rgba(0, 56, 120, 0.28),
+  //   0 2px 4px -2px rgba(0, 0, 0, 0.12);
   z-index: var(--z-sticky);
+  will-change: transform;
 }
 
-/* Decorative gloss — angled diagonal bands sweeping in from the right + soft glow/shadow
-   (ไม่ใช้ overflow:hidden ที่ header เพราะจะตัด popup เมนูผู้ใช้ — background ถูก clip ในกล่องอยู่แล้ว) */
 .dad-top-header::before {
   content: '';
   position: absolute;
@@ -1941,9 +1956,8 @@ th[aria-sort="descending"] p-sorticon::before {
   align-items: stretch;
   padding: 16px 14px;
   background: linear-gradient(180deg, #f7f8fc 0%, var(--dad-surface-container-low) 100%);
-  /* flush — ชิดขอบจอ ไม่มีมุมโค้ง แยกเลเยอร์ด้วยเส้นคั่นขวา + เงาขอบ */
   border: 0;
-  border-right: 1px solid var(--dad-outline-variant);
+  // border-right: 1px solid var(--dad-outline-variant);
   border-radius: 0;
   box-shadow:
     4px 0 20px -4px rgba(0, 56, 120, 0.14),

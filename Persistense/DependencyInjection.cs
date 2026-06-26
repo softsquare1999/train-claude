@@ -1,8 +1,10 @@
 using Application.Interfaces;
 using Application.Repositories;
+using Dapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Persistense.TypeHandlers;
 
 namespace Persistense;
 
@@ -10,6 +12,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPersistense(this IServiceCollection services, IConfiguration configuration)
     {
+        // ลงทะเบียน Dapper handler ให้รองรับ DateOnly (ครอบคลุม DateOnly? อัตโนมัติ)
+        SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
+
         var useInMemory = configuration.GetValue<bool>("UseInMemoryDb");
 
         services.AddScoped<AuditingInterceptor>();

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, ViewChild, ElementRef, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, Input, ViewChild, ElementRef, inject, DoCheck } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { TableModule } from 'primeng/table';
@@ -196,6 +196,7 @@ export class FileAttachmentComponent implements ControlValueAccessor, DoCheck {
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }
 
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly messageService = inject(MessageService, { optional: true });
   private readonly confirmService = inject(ConfirmationService, { optional: true });
 
@@ -205,6 +206,7 @@ export class FileAttachmentComponent implements ControlValueAccessor, DoCheck {
   isDragging = false;
   collapsed = false;
   _isRequired = false;
+  private _lastValidator: unknown = null;
   private _infoMessage = '';
 
   private _onChange: (v: File[]) => void = () => {};
@@ -225,8 +227,10 @@ export class FileAttachmentComponent implements ControlValueAccessor, DoCheck {
   }
 
   ngDoCheck(): void {
-    if (this.control?.validator) {
-      const v = this.control.validator(new FormControl(''));
+    const validator = this.control?.validator ?? null;
+    if (validator !== this._lastValidator) {
+      this._lastValidator = validator;
+      const v = validator ? validator(new FormControl('')) : null;
       this._isRequired = !!(v?.['required']);
     }
   }
@@ -340,8 +344,8 @@ export class FileAttachmentComponent implements ControlValueAccessor, DoCheck {
   }
 
   // ── CVA ──
-  writeValue(val: File[]): void                   { this.value = val ?? []; this.syncItems(); }
+  writeValue(val: File[]): void                   { this.value = val ?? []; this.syncItems(); this.cdr.markForCheck(); }
   registerOnChange(fn: (v: File[]) => void): void { this._onChange = fn; }
   registerOnTouched(fn: () => void): void          { this._onTouched = fn; }
-  setDisabledState(d: boolean): void               { this.isDisabled = d; }
+  setDisabledState(d: boolean): void               { this.isDisabled = d; this.cdr.markForCheck(); }
 }

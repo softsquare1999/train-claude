@@ -1,7 +1,7 @@
 <form [formGroup]="form" class="flex flex-col">
-  <app-toolbar backPath="/demo/master" backLabel="ย้อนกลับ" [title]="headerTitle">
-    @if (!readonly) {
-      <p-button appAction="save" [label]="saveLabel" [loading]="saving" (onClick)="save()" />
+  <app-toolbar backPath="/demo/master" backLabel="ย้อนกลับ" [title]="headerTitle()">
+    @if (!isReadonly()) {
+      <p-button appAction="save" [label]="saveLabel" [loading]="saving()" (onClick)="save()" />
     }
   </app-toolbar>
 
@@ -16,7 +16,7 @@
         <app-textbox formControlName="titleTh" label="ชื่อเรื่อง (ไทย)" placeholder="กรอกชื่อเรื่องภาษาไทย" />
         <app-textbox formControlName="titleEn" label="ชื่อเรื่อง (อังกฤษ)" placeholder="กรอกชื่อเรื่องภาษาอังกฤษ" />
         <app-datepicker formControlName="requestDate" label="วันที่แจ้งคำขอรับบริการ" placeholder="กรุณาเลือกวันที่" />
-        <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions"
+        <app-select formControlName="refRequestNo" label="อ้างอิงเลขที่คำขอ" [options]="refRequestOptions()"
           placeholder="กรุณาเลือก" />
         <app-select formControlName="requestStatus" label="สถานะคำขอ" [options]="statusOptions"
           placeholder="กรุณาเลือก" />

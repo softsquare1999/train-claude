@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { InputMaskModule } from 'primeng/inputmask';
@@ -50,11 +50,13 @@ export class InputMaskComponent implements ControlValueAccessor, DoCheck {
   @Input() set disabled(v: boolean | string) { this.isDisabled = v === '' || !!v; }
 
   protected readonly ngControl = inject(NgControl, { optional: true, self: true });
+  private readonly cdr = inject(ChangeDetectorRef);
   readonly uid = 'msk-' + (++_uid);
 
   value = '';
   isDisabled = false;
   _isRequired = false;
+  private _lastValidator: unknown = null;
 
   private _onChange: (v: string) => void = () => {};
   private _onTouched: () => void = () => {};
@@ -74,8 +76,10 @@ export class InputMaskComponent implements ControlValueAccessor, DoCheck {
   }
 
   ngDoCheck(): void {
-    if (this.control?.validator) {
-      const v = this.control.validator(new FormControl(''));
+    const validator = this.control?.validator ?? null;
+    if (validator !== this._lastValidator) {
+      this._lastValidator = validator;
+      const v = validator ? validator(new FormControl('')) : null;
       this._isRequired = !!(v?.['required']);
     }
   }
@@ -83,8 +87,8 @@ export class InputMaskComponent implements ControlValueAccessor, DoCheck {
   onValueChanged(val: string): void { this._onChange(val); }
   onBlur(): void                    { this._onTouched(); }
 
-  writeValue(val: string): void                   { this.value = val ?? ''; }
+  writeValue(val: string): void                   { this.value = val ?? ''; this.cdr.markForCheck(); }
   registerOnChange(fn: (v: string) => void): void { this._onChange = fn; }
   registerOnTouched(fn: () => void): void          { this._onTouched = fn; }
-  setDisabledState(d: boolean): void               { this.isDisabled = d; }
+  setDisabledState(d: boolean): void               { this.isDisabled = d; this.cdr.markForCheck(); }
 }

@@ -18,11 +18,6 @@ public class List
         public decimal? RefNo { get; set; }
     }
 
-    private static readonly HashSet<string> SortableColumns = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "request_no", "service_type", "request_date", "is_active", "request_status",
-    };
-
     public class Handler(ICleanDbContext context, ILogger<Handler> logger) : IRequestHandler<Query, PageDto>
     {
         public async Task<PageDto> Handle(Query request, CancellationToken cancellationToken)
@@ -54,7 +49,7 @@ public class List
                     FROM demo_tmp dt
                     WHERE (@ServiceType  IS NULL OR dt.service_type = @ServiceType)
                       AND (@RequestNo    IS NULL OR dt.request_no ILIKE '%' || @RequestNo || '%')
-                      AND (@RequestDate  IS NULL OR dt.request_date = @RequestDate)
+                      AND (CAST(@RequestDate AS date) IS NULL OR dt.request_date = CAST(@RequestDate AS date))
                       AND (@RefRequestNo IS NULL OR dt.ref_request_no = @RefRequestNo)
                       AND (@RequestStatus IS NULL OR dt.request_status = @RequestStatus)
                       AND (@RefNo        IS NULL OR dt.ref_no = @RefNo)
@@ -84,22 +79,23 @@ public class List
 
         private static string ResolveSort(string? sort)
         {
+            const string defaultSort = "\"requestNo\" asc";
+
             if (string.IsNullOrWhiteSpace(sort))
-                return "request_no asc";
+                return defaultSort;
 
             var parts = sort.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length == 0)
-                return "request_no asc";
+                return defaultSort;
 
             var field = parts[0].Trim().ToLowerInvariant() switch
             {
-                "requestno" => "request_no",
-                "servicetype" => "service_type",
-                "requestdate" => "request_date",
-                "active" => "is_active",
-                "requeststatus" => "request_status",
-                var f when SortableColumns.Contains(f) => f,
-                _ => "request_no",
+                "requestno" => "\"requestNo\"",
+                "servicetype" => "\"serviceType\"",
+                "requestdate" => "\"requestDate\"",
+                "active" => "\"active\"",
+                "requeststatus" => "\"requestStatus\"",
+                _ => "\"requestNo\"",
             };
 
             var dir = parts.Length > 1 && parts[1].Equals("desc", StringComparison.OrdinalIgnoreCase)
