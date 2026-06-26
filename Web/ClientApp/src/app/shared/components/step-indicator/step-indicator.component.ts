@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type StepStatus = 'done' | 'active' | 'error' | 'pending';
@@ -38,6 +38,7 @@ export interface StepItem {
 @Component({
   selector: 'app-step-indicator',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   styles: [`
     :host { display: block; }

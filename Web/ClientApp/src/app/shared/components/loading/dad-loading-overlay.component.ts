@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { LoadingService } from '../../../core/loading/loading.service';
 import { DadLoadingComponent } from './dad-loading.component';
 
 @Component({
   selector: 'app-dad-loading-overlay',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DadLoadingComponent],
   styles: [`
     :host { display: contents; }

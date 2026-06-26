@@ -1,4 +1,4 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { TextareaModule } from 'primeng/textarea';
@@ -8,6 +8,7 @@ let _uid = 0;
 @Component({
   selector: 'app-textarea',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, TextareaModule],
   styles: [`:host { display: block; }`],
   template: `

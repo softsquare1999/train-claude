@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, ViewChild, ElementRef, inject, DoCheck } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { TableModule } from 'primeng/table';
@@ -17,6 +17,7 @@ interface AttachItem { no: number; name: string; file: File; }
 @Component({
   selector: 'app-file-attachment',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, TableModule, ButtonModule],
   host: { class: 'block' },
   styles: [`

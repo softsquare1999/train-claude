@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
 import { ScatterSeries } from './dashboard.models';
@@ -7,6 +7,7 @@ import { ScatterSeries } from './dashboard.models';
 @Component({
   selector: 'app-scatter-chart',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, ChartModule],
   template: `
     <div class="rounded-lg border border-outline-variant/40 bg-white p-5 shadow-level-1 h-full">

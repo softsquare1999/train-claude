@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { FavoritesService } from '../../../core/navigation/favorites.service';
 
@@ -12,6 +12,7 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
 @Component({
   selector: 'app-page-header',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   styles: [`
     .page-header {

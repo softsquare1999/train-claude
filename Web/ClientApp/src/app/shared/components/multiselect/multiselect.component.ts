@@ -1,4 +1,4 @@
-import { Component, Input, inject, DoCheck } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, inject, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NgControl, FormControl } from '@angular/forms';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -8,6 +8,7 @@ let _uid = 0;
 @Component({
   selector: 'app-multiselect',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, MultiSelectModule],
   styles: [`:host { display: block; }`],
   template: `
@@ -45,7 +46,7 @@ let _uid = 0;
 })
 export class MultiSelectComponent implements ControlValueAccessor, DoCheck {
   @Input() label = '';
-  @Input() options: any[] = [];
+  @Input() options: unknown[] = [];
   @Input() optionLabel = 'label';
   @Input() optionValue = 'value';
   @Input() placeholder = 'กรุณาเลือก';
@@ -58,11 +59,11 @@ export class MultiSelectComponent implements ControlValueAccessor, DoCheck {
   protected readonly ngControl = inject(NgControl, { optional: true, self: true });
   readonly uid = 'msel-' + (++_uid);
 
-  value: any[] = [];
+  value: unknown[] = [];
   isDisabled = false;
   _isRequired = false;
 
-  private _onChange: (v: any[]) => void = () => {};
+  private _onChange: (v: unknown[]) => void = () => {};
   private _onTouched: () => void = () => {};
 
   constructor() {
@@ -86,11 +87,11 @@ export class MultiSelectComponent implements ControlValueAccessor, DoCheck {
     }
   }
 
-  onValueChanged(val: any[]): void { this._onChange(val ?? []); }
-  onBlur(): void                   { this._onTouched(); }
+  onValueChanged(val: unknown[]): void { this._onChange(val ?? []); }
+  onBlur(): void                       { this._onTouched(); }
 
-  writeValue(val: any[]): void                   { this.value = val ?? []; }
-  registerOnChange(fn: (v: any[]) => void): void  { this._onChange = fn; }
-  registerOnTouched(fn: () => void): void         { this._onTouched = fn; }
+  writeValue(val: unknown): void                     { this.value = Array.isArray(val) ? val : []; }
+  registerOnChange(fn: (v: unknown[]) => void): void { this._onChange = fn; }
+  registerOnTouched(fn: () => void): void            { this._onTouched = fn; }
   setDisabledState(d: boolean): void              { this.isDisabled = d; }
 }

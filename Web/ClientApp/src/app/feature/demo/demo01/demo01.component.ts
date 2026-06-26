@@ -6,7 +6,7 @@ import { CardModule } from 'primeng/card';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageService } from '@app/core/message.service';
-import { ContentType, ReportParam, ReportService } from '@app/share/service/report.service';
+import { ContentType, ReportParam, ReportService } from '@app/shared/services/report.service';
 import { Demo01Enum } from './demo01.interface';
 
 @Component({
