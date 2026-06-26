@@ -9,11 +9,13 @@ using Web.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// --- 1. Logging Configuration ---
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
     .Enrich.FromLogContext());
 
+// --- 2. Services Configuration ---
 builder.Services.AddControllers(options =>
     options.Filters.Add<ApiExceptionFilterAttribute>());
 
@@ -25,6 +27,15 @@ builder.Services.AddInfrastructure();
 builder.Services.AddPersistense(builder.Configuration);
 builder.Services.AddHttpContextAccessor();
 
+// --- 3. CORS Configuration ---
+builder.Services.AddCors(options =>
+    options.AddPolicy("AllowAll", p => p
+        .SetIsOriginAllowed(_ => true)
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials()));
+
+// --- 4. Authentication & Authorization Configuration ---
 var skipAuth = builder.Configuration.GetValue<bool>("SkipAuth");
 
 if (skipAuth)
@@ -53,10 +64,10 @@ else
     builder.Services.AddAuthorization();
 }
 
-builder.Services.AddCors(options =>
-    options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()));
-
 var app = builder.Build();
+
+// --- 5. Middleware Pipeline ---
+app.UseCors("AllowAll");
 
 if (app.Environment.IsDevelopment())
 {
@@ -64,12 +75,13 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
-app.UseCors("AllowAll");
+// app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 
+// --- 6. SPA (Angular) Configuration ---
 app.UseSpa(spa =>
 {
     spa.Options.SourcePath = "ClientApp";
