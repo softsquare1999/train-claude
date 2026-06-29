@@ -64,25 +64,24 @@ public class AttachmentHandlerTests
     }
 
     [Fact]
-    public async Task Delete_WhenExists_SoftDeletes()
+    public async Task Delete_WhenExists_RemovesRow()
     {
         await using var ctx = NewContext();
         var entity = NewAttachment();
         ctx.Set<Attachment>().Add(entity);
         await ctx.SaveChangesAsync();
 
-        var handler = new Delete.Handler(ctx, Substitute.For<ILogger<Delete.Handler>>());
+        var handler = new Delete.Handler(ctx, EchoStorage(), Substitute.For<ILogger<Delete.Handler>>());
         await handler.Handle(new Delete.Command { Id = entity.Id }, CancellationToken.None);
 
-        var reloaded = await ctx.Set<Attachment>().SingleAsync(o => o.Id == entity.Id);
-        reloaded.Active.Should().BeFalse(); // row kept, flag flipped
+        (await ctx.Set<Attachment>().AnyAsync(o => o.Id == entity.Id)).Should().BeFalse(); // row hard-deleted
     }
 
     [Fact]
     public async Task Delete_WhenMissing_ThrowsNotFound()
     {
         await using var ctx = NewContext();
-        var handler = new Delete.Handler(ctx, Substitute.For<ILogger<Delete.Handler>>());
+        var handler = new Delete.Handler(ctx, EchoStorage(), Substitute.For<ILogger<Delete.Handler>>());
 
         var act = () => handler.Handle(new Delete.Command { Id = 999 }, CancellationToken.None);
 

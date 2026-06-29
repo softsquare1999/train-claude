@@ -1333,34 +1333,37 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .p-paginator .p-paginator-rpp-dropdown {
   margin-inline-start: 10px !important;
-  width: 52px !important;
+  width: auto !important;
   min-width: 52px !important;
+  max-width: 96px !important;
   height: 32px !important;
   flex-shrink: 0;
 }
 
 .p-paginator .p-paginator-rpp-dropdown.p-select {
   display: inline-flex !important;
-  align-items: center !important;
+  align-items: baseline !important;
   height: 32px !important;
   min-height: 32px !important;
   max-height: 32px !important;
-  padding: 0 !important;
-  border-color: #dce4ea !important;
+  padding: 0 6px !important;
+  border: 1px solid #dce4ea !important;
   border-radius: 6px !important;
   font-size: 13px !important;
   overflow: hidden;
 }
 
 .p-paginator .p-paginator-rpp-dropdown .p-select-label {
-  padding: 0 2px 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 6px 0 8px !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   color: var(--dad-primary, #003878) !important;
-  min-height: unset !important;
   height: 100% !important;
-  line-height: 1 !important;
-  justify-content: center !important;
+  line-height: 32px !important;
+  transform: none !important;
   flex: 1 1 auto !important;
 }
 
@@ -1382,6 +1385,7 @@ th[aria-sort="descending"] p-sorticon::before {
   height: 11px !important;
   display: block !important;
   color: var(--dad-primary, #003878) !important;
+  transform: none !important;
 }
 
 @media (max-width: 640px) {
@@ -2362,7 +2366,7 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-sidebar__nav-item--link:hover:not(.dad-sidebar__nav-item--active),
 .dad-sidebar__nav-item--child:hover:not(.dad-sidebar__nav-item--active) {
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(201, 211, 231, 0.06);
 }
 
 .dad-sidebar__nav-item--pwd {
@@ -2370,9 +2374,6 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 .dad-sidebar__nav-item--child {
-  /* Same trailing Favorite/Expand columns as parents; the wider lead column
-     indents the submenu bullet + label by 16px (40px - 24px) while keeping the
-     star aligned with every other row (points 2 & 3). */
   grid-template-columns: 40px minmax(0, 1fr) 22px;
   padding: 12px 16px;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
@@ -2390,7 +2391,7 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-sidebar__nav-icon {
   font-size: 17px;
-  color: #64748b;                     /* token: muted slate icon */
+  color: #64748b;                    
   line-height: 1;
 }
 

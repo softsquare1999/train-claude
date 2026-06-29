@@ -5,22 +5,21 @@ using Web.Models;
 
 namespace Web.Controllers.Demo;
 
-// RESTful demo-request resource: /api/Demo01
 // [Authorize(Roles = "DEMO01")]
 [AllowAnonymous]
 public class Demo01Controller : BaseController
 {
-    // GET /api/Demo01 — paged list (filters via query string).
+    // LIST
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] List.Query model, CancellationToken cancellationToken)
         => Ok(ApiResponse.Ok(await Mediator.Send(model, cancellationToken)));
 
-    // GET /api/Demo01/{uuid} — single record detail.
+    // DETAIL
     [HttpGet("{uuid:guid}")]
     public async Task<IActionResult> Detail(Guid uuid, CancellationToken cancellationToken)
         => Ok(ApiResponse.Ok(await Mediator.Send(new Detail.Query { Uuid = uuid }, cancellationToken)));
 
-    // POST /api/Demo01 — create. Returns the new record's bigint id.
+    // INSERT
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] Save.Command model, CancellationToken cancellationToken)
     {
@@ -30,7 +29,7 @@ public class Demo01Controller : BaseController
         return StatusCode(StatusCodes.Status201Created, ApiResponse.Ok(id));
     }
 
-    // PUT /api/Demo01/{uuid} — full update. Returns the record's bigint id.
+    // UPDATE
     [HttpPut("{uuid:guid}")]
     public async Task<IActionResult> Update(Guid uuid, [FromBody] Save.Command model, CancellationToken cancellationToken)
     {
@@ -40,7 +39,7 @@ public class Demo01Controller : BaseController
         return Ok(ApiResponse.Ok(id));
     }
 
-    // DELETE /api/Demo01/{uuid}
+    // DELETE 
     [HttpDelete("{uuid:guid}")]
     public async Task<IActionResult> Delete(Guid uuid, CancellationToken cancellationToken)
     {

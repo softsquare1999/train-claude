@@ -15,7 +15,8 @@ public class Delete
         public long Id { get; set; }
     }
 
-    public class Handler(ICleanDbContext context, ILogger<Handler> logger) : IRequestHandler<Command>
+    public class Handler(ICleanDbContext context, IFileStorageService storage, ILogger<Handler> logger)
+        : IRequestHandler<Command>
     {
         public async Task Handle(Command request, CancellationToken cancellationToken)
         {
@@ -23,10 +24,12 @@ public class Delete
             try
             {
                 var entity = await context.Set<Attachment>()
-                    .FirstOrDefaultAsync(o => o.Id == request.Id && o.Active == true, cancellationToken)
+                    .FirstOrDefaultAsync(o => o.Id == request.Id, cancellationToken)
                     ?? throw new NotFoundException(nameof(Attachment), request.Id);
 
-                entity.Active = false;
+                // Hard delete: drop any external file (no-op for the DB provider) then remove the row.
+                await storage.RemoveAsync(entity, cancellationToken);
+                context.Set<Attachment>().Remove(entity);
                 await context.SaveChangesAsync(cancellationToken);
 
                 logger.LogInformation("[Delete] End attachment Id: {Id} success", request.Id);
