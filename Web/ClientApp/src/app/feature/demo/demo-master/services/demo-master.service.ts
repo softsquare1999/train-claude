@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '@env/environment';
+import { normalizeApiUrl, joinUrl } from '@app/shared/utils/url.util';
 import {
   ComboItem,
   DemoMasterApiListRow,
@@ -13,11 +14,13 @@ import {
   mapDemoMasterRow,
 } from '../models/demo-master.model';
 
+const apiPrefix = normalizeApiUrl(environment.apiUrl);
+
 @Injectable({ providedIn: 'root' })
 export class DemoMasterService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}/api/Demo01`;
-  private readonly commonUrl = `${environment.apiUrl}/api/Common`;
+  private readonly baseUrl = joinUrl(apiPrefix, 'Demo01');
+  private readonly commonUrl = joinUrl(apiPrefix, 'Common');
 
   list(params: DemoMasterListParams): Observable<PageResult<DemoMasterRow>> {
     return this.http
