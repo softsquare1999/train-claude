@@ -1,0 +1,164 @@
+export interface ComboItem {
+  value: unknown;
+  text: string;
+}
+
+export interface PageResult<T> {
+  rows: T[];
+  count: number;
+}
+
+export interface Demo01SearchForm {
+  serviceType: string | null;
+  requestNo: string;
+  requestDate: Date | null;
+  refRequestNo: string | null;
+  requestStatus: string | null;
+  refNo: number | null;
+  fontPreview: string;
+}
+
+export const DEMO01_FONT_PREVIEW_SAMPLE =
+  'ขอความอนุเคราะห์ตรวจสอบคำขอรับบริการหรือคำร้องที่ยื่นเข้ามา พร้อมเอกสารประกอบให้ครบถ้วน ถูกต้องตามระเบียบปฏิบัติของกรมที่ดิน เพื่อให้เจ้าหน้าที่สามารถดำเนินการตรวจสอบ ประสานงาน และแจ้งผลการพิจารณาแก่ผู้ยื่นคำขอได้อย่างรวดเร็ว โปร่งใส และเป็นธรรม';
+
+export interface Demo01Row {
+  id: number;
+  uuid: string;
+  requestNo: string;
+  serviceType: string;
+  requestDate: string;
+  requestStatus: string;
+  statusClass: string;
+  active: boolean;
+  statusLabel: string;
+}
+
+export interface Demo01Detail {
+  id: number;
+  uuid: string;
+  requestNo: string;
+  titleTh: string;
+  titleEn: string | null;
+  serviceType: string;
+  requestDate: string | null;
+  refRequestNo: string | null;
+  requestStatus: string;
+  detail: string | null;
+  refNo: number | null;
+  active: boolean;
+}
+
+export interface Demo01SavePayload {
+  uuid?: string | null;
+  requestNo?: string | null;
+  titleTh: string;
+  titleEn: string | null;
+  serviceType: string;
+  requestDate: string | null;
+  refRequestNo: string | null;
+  requestStatus: string;
+  detail: string | null;
+  refNo: number | null;
+  active: boolean;
+  mode: 'add' | 'update';
+}
+
+export interface Demo01ApiListRow {
+  id: number;
+  uuid: string;
+  requestNo: string;
+  serviceType: string;
+  requestDate: string | null;
+  requestStatus: string;
+  active: boolean;
+}
+
+export interface Demo01ListParams {
+  page: number;
+  size: number;
+  sort?: string;
+  serviceType?: string | null;
+  requestNo?: string | null;
+  requestDate?: string | null;
+  refRequestNo?: string | null;
+  requestStatus?: string | null;
+  refNo?: number | null;
+}
+
+export const DEMO01_SERVICE_TYPES = [
+  { label: 'ทั้งหมด', value: null },
+  { label: 'แจ้งซ่อมบำรุง', value: 'MAINTENANCE' },
+  { label: 'ขอเอกสาร', value: 'DOCUMENT' },
+  { label: 'สอบถามข้อมูล', value: 'INQUIRY' },
+  { label: 'ร้องเรียน/แจ้งปัญหา', value: 'COMPLAINT' },
+];
+
+export const DEMO01_STATUSES = [
+  { label: 'ทั้งหมด', value: null },
+  { label: 'รอดำเนินการ', value: 'PENDING' },
+  { label: 'กำลังดำเนินการ', value: 'IN_PROGRESS' },
+  { label: 'ดำเนินการแล้ว', value: 'COMPLETED' },
+  { label: 'ยกเลิก', value: 'CANCELLED' },
+];
+
+export function serviceTypeLabel(code: string): string {
+  return DEMO01_SERVICE_TYPES.find((o) => o.value === code)?.label ?? code;
+}
+
+export function statusLabel(code: string): string {
+  return DEMO01_STATUSES.find((o) => o.value === code)?.label ?? code;
+}
+
+export function statusClass(code: string): string {
+  switch (code) {
+    case 'PENDING':
+      return 'status-pending';
+    case 'IN_PROGRESS':
+      return 'status-waiting';
+    case 'COMPLETED':
+      return 'status-approved';
+    case 'CANCELLED':
+      return 'status-rejected';
+    default:
+      return 'status-pending';
+  }
+}
+
+export function formatDisplayDate(value: string | null | undefined): string {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const year = d.getUTCFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+export function toApiDate(value: Date | null | undefined): string | null {
+  if (!value) return null;
+  const y = value.getFullYear();
+  const m = String(value.getMonth() + 1).padStart(2, '0');
+  const d = String(value.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function parseApiDate(value: string | null | undefined): Date | null {
+  if (!value) return null;
+  const [y, m, d] = value.split('-').map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d);
+}
+
+export function mapDemo01Row(row: Demo01ApiListRow): Demo01Row {
+  return {
+    id: row.id,
+    uuid: row.uuid,
+    requestNo: row.requestNo,
+    serviceType: serviceTypeLabel(row.serviceType),
+    requestDate: formatDisplayDate(row.requestDate),
+    requestStatus: row.requestStatus,
+    statusClass: statusClass(row.requestStatus),
+    active: row.active,
+    statusLabel: statusLabel(row.requestStatus),
+  };
+}
