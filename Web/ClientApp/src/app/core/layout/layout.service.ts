@@ -8,10 +8,10 @@ export class LayoutService {
   /** true = sidebar collapsed to an icon rail (desktop/laptop), false = fully shown */
   readonly sidebarCollapsed = signal<boolean>(this.getSavedState());
 
-  /** true = หน้าจอขนาดมือถือ (< 768px) */
+  /** true = mobile-sized screen (< 768px) */
   readonly isMobile = signal<boolean>(false);
 
-  /** true = drawer (เมนู overlay บนมือถือ) เปิดอยู่ */
+  /** true = drawer (overlay menu on mobile) is open */
   readonly drawerOpen = signal<boolean>(false);
 
   constructor() {
@@ -21,7 +21,7 @@ export class LayoutService {
         this.isMobile.set(mq.matches);
         mq.addEventListener('change', (e) => {
           this.isMobile.set(e.matches);
-          if (!e.matches) this.drawerOpen.set(false); // ออกจากมือถือ → ปิด drawer
+          if (!e.matches) this.drawerOpen.set(false); // left mobile view → close drawer
         });
       }
     } catch (error) {
@@ -29,7 +29,7 @@ export class LayoutService {
     }
   }
 
-  /** ปุ่มแฮมเบอร์เกอร์: มือถือ → เปิด/ปิด drawer, จอใหญ่ → ย่อ/ขยาย rail */
+  /** hamburger button: mobile → toggle drawer, desktop → collapse/expand rail */
   toggleSidebar(): void {
     try {
       if (this.isMobile()) {

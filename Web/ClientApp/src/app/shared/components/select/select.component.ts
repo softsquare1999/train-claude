@@ -134,7 +134,7 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
     const raw = e.query ?? '';
     const q = raw.toLowerCase();
     const selectedLabel = this.labelOf(this.selected).toLowerCase();
-    // เปิด dropdown โดยยังไม่ได้พิมพ์ค้นหาใหม่ (ค่าในช่อง = label ที่เลือกไว้) → แสดงทั้งหมด
+    // Opening the dropdown without a new search typed (field value = selected label) → show all options
     if (!q || q === selectedLabel) {
       this.query = '';
       this.suggestions = [...this._options];
@@ -165,13 +165,13 @@ export class SelectComponent implements ControlValueAccessor, DoCheck {
     this._onChange(v);
   }
 
-  /** คลิกที่ตัว select ตรงไหนก็เปิด dropdown (ไม่ต้องกดลูกศรอย่างเดียว) */
+  /** Click anywhere on the select to open the dropdown (not only the arrow) */
   onFieldClick(ev: MouseEvent): void {
     const target = ev.target as HTMLElement;
-    // ปล่อยให้ปุ่มลูกศร/ปุ่มล้าง จัดการเองตามปกติ
+    // Let the arrow/clear buttons handle it themselves as usual
     if (target.closest('.p-autocomplete-dropdown') || target.closest('.p-autocomplete-clear-icon')) return;
     if (this.ac && !this.ac.overlayVisible) {
-      this.ac.handleDropdownClick(ev);   // เปิด + แสดงทั้งหมด (เหมือนกดลูกศร)
+      this.ac.handleDropdownClick(ev);   // open + show all (same as clicking the arrow)
     }
   }
 

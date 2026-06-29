@@ -68,7 +68,7 @@ import { CommonModule } from '@angular/common';
     .card__body-wrap {
       display: grid;
       grid-template-rows: 1fr;
-      grid-template-columns: minmax(0, 1fr);  /* กันลูก (เช่นตารางกว้าง) ดัน card บวม → ให้ scroll แทน */
+      grid-template-columns: minmax(0, 1fr);  /* prevent children (e.g. wide tables) from bloating the card → scroll instead */
       transition: grid-template-rows var(--card-collapse-duration, 280ms) ease;
     }
     .card__body-wrap--collapsed { grid-template-rows: 0fr; }

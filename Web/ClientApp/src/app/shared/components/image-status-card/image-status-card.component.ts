@@ -5,7 +5,7 @@ export type ImageStatusTone = 'available' | 'occupied' | 'reserved' | 'inactive'
 
 /**
  * Image card with a status badge overlay + optional caption.
- * e.g. a rental space thumbnail showing "ว่าง" / "ไม่ว่าง".
+ * e.g. a rental space thumbnail showing "available" / "occupied".
  */
 @Component({
   selector: 'app-image-status-card',
