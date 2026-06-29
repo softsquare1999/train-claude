@@ -186,9 +186,9 @@ interface AttachItem { no: number; name: string; size: number; item: AttachmentI
                 <tr>
                   <td class="text-center">{{ row.no }}</td>
                   <td class="text-start">
-                    <a class="inline-flex items-center gap-2 text-primary font-semibold cursor-pointer break-all hover:underline"
+                    <a class="inline-flex items-center text-primary font-semibold cursor-pointer break-all hover:underline"
                       (click)="download(row.item)">
-                      <i class="pi pi-paperclip text-xs opacity-70"></i>{{ row.name }}
+                      {{ row.name }}
                     </a>
                   </td>
                   @if (!viewOnly) {
