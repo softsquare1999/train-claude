@@ -38,7 +38,7 @@ src/app/
 └── layouts/        # shell layouts (sidebar, topbar)
 ```
 
-> **หมายเหตุ:** `features/demo/` เป็นโมดูล showcase สำหรับ dev เท่านั้น — **ไม่ขึ้น production** จึงได้รับการยกเว้นจากกฎ hardcode hex/style (§3) ต้อง lazy-load และไม่ import เข้า prod build
+> **หมายเหตุ:** `features/demo/` เป็นโมดูล showcase ที่ควร lazy-load เสมอ แต่ในโปรเจคนี้จะถูกรวมเข้าใน route ของ production ด้วย จึงต้องยังปฏิบัติตามมาตรฐานหลักของโปรเจค ยกเว้นเฉพาะส่วนตัวอย่างที่ออกแบบมาเพื่อ demo เท่านั้น
 
 ### Angular — Naming
 
