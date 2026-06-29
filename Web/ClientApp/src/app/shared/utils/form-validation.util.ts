@@ -22,7 +22,7 @@ export function scrollToFirstInvalid(scope?: HTMLElement | null): void {
 
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    // ข้าม focus สำหรับ select/datepicker — เพราะ focus จะเปิด dropdown/ปฏิทินอัตโนมัติ
+    // Skip focus for select/datepicker — focusing them auto-opens the dropdown/calendar
     if (OVERLAY_HOST_TAGS.includes(target.tagName)) return;
 
     const focusable = target.matches('input, textarea')

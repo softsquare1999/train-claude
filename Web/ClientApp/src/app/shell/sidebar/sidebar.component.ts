@@ -110,7 +110,7 @@ type SidebarTab = 'main' | 'fav';
       white-space: normal;
       line-height: 1.4;
     }
-    /* bullet เฉพาะรายการลูก (popup ที่มีหัวข้อเมนู) — เมนูไม่มีลูกจะไม่มีจุด */
+    /* bullet only on child items (popup with a menu heading) — menus without children have no dot */
     .dad-rail-pop__title ~ .dad-rail-pop__item::before {
       content: '';
       flex-shrink: 0;

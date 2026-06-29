@@ -9,14 +9,7 @@ import {
   eachDayOfInterval, isSameDay, isSameMonth, isToday, isWithinInterval, parse, isValid,
 } from 'date-fns';
 
-/**
- * app-datepicker — Buddhist-Era datepicker.
- *
- * Built on @angular/cdk Overlay + date-fns + native Intl. The model is always a
- * normal Gregorian JS Date (single) or [start, end] (range); the พ.ศ. display is
- * produced at the *formatting* layer via Intl 'th-TH-u-ca-buddhist' — no +543
- * DOM hacking, no dependency on a third-party calendar library.
- */
+
 
 const beHeader = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', { month: 'long', year: 'numeric' });
 const beFull = new Intl.DateTimeFormat('th-TH-u-ca-buddhist', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -35,8 +28,6 @@ type DpValue = Date | Date[] | null;
   imports: [CommonModule, OverlayModule],
   styles: [`
     :host { display: block; }
-    .field label { display:block; margin-bottom:6px; font-weight:600; color:var(--dad-on-surface); font-size:var(--dad-form-font-size); }
-    .field .required { color:var(--dad-error); margin-left:2px; }
     .dp-input-wrap { position:relative; }
     .dp-input {
       width:100%; height:var(--dad-form-height); box-sizing:border-box;
@@ -303,7 +294,7 @@ export class DatePickerComponent implements ControlValueAccessor, DoCheck {
     this._onChange(Array.isArray(v) && !v[1] ? null : v);
   }
 
-  // ---- manual typing (single mode): accept พ.ศ. → convert to ค.ศ. ----
+  // ---- manual typing (single mode): accept Buddhist era (B.E.) → convert to Gregorian (C.E.) ----
   onType(e: Event) {
     if (this.selectionMode === 'range') return;
     const raw = (e.target as HTMLInputElement).value.trim();
@@ -314,8 +305,8 @@ export class DatePickerComponent implements ControlValueAccessor, DoCheck {
   }
 
   // ---- ControlValueAccessor ----
-  private _onChange: (v: DpValue) => void = () => {};
-  private _onTouched: () => void = () => {};
+  private _onChange: (v: DpValue) => void = () => { };
+  private _onTouched: () => void = () => { };
   writeValue(v: DpValue) {
     this._value.set(v ?? null);
     const anchor = Array.isArray(v) ? v[0] : v;

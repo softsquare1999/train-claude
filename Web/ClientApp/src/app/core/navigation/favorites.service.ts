@@ -1,8 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 
 /**
- * FavoritesService — เก็บรายการโปรด (key = routePath ของเมนู) ใน localStorage
- * ใช้ร่วมกันระหว่าง sidebar (แท็บรายการโปรด + ปุ่มดาว) และ page-header (ปุ่มดาวบนหน้าจอ)
+ * FavoritesService — stores favorite items (key = menu routePath) in localStorage
+ * Shared by the sidebar (favorites tab + star button) and page-header (on-screen star button)
  */
 @Injectable({ providedIn: 'root' })
 export class FavoritesService {

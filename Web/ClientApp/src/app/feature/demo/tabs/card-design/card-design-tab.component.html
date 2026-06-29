@@ -20,7 +20,7 @@
     </div>
   </app-card>
 
-  <!-- 2) Listing cards (รูป + ราคา + สถานะ) -->
+  <!-- 2) Listing cards (image + price + status) -->
   <app-card header="Listing Cards (การ์ดพื้นที่เช่า)" icon="pi pi-building">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       @for (l of listings; track l.title) {
@@ -143,7 +143,7 @@
     </div>
   </app-card>
 
-  <!-- 9) Image overlay cards (ข้อความซ้อนบนภาพ) -->
+  <!-- 9) Image overlay cards (text overlaid on image) -->
   <app-card header="Image Overlay Cards (ข้อความซ้อนบนภาพ)" icon="pi pi-image">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       @for (l of listings; track l.title) {

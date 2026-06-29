@@ -13,7 +13,7 @@ import { LayoutService } from '../../core/layout/layout.service';
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive, AvatarModule, MenuModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // display:contents → .dad-top-header เป็นลูกตรงของ .dad-shell เพื่อให้ position:sticky เกาะได้จริง
+  // display:contents → makes .dad-top-header a direct child of .dad-shell so position:sticky actually works
   styles: [`:host { display: contents; }`],
   template: `
     <header class="dad-top-header">

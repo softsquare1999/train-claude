@@ -663,7 +663,7 @@ p-datepicker,
   outline: none;
 }
 
-/* invalid → ขอบแดง (class ng-invalid อยู่ที่ wrapper .p-datepicker ส่งต่อมาที่ input) */
+/* invalid → red border (the ng-invalid class sits on the .p-datepicker wrapper and is forwarded to the input) */
 .p-datepicker.ng-invalid.ng-dirty .p-datepicker-input {
   border-color: #ff2f4f !important;
 }
@@ -1162,7 +1162,7 @@ th[aria-sort="descending"] p-sorticon::before {
   background: #eef3fb !important;
 }
 
-/* กรอบตาราง — scroll แนวนอนได้เมื่อหลายคอลัมน์ (overflow:auto ยัง clip มุมโค้งให้) */
+/* table frame — horizontal scroll when many columns (overflow:auto still clips the rounded corners) */
 .p-datatable.dad-table-frame {
   display: block;
   width: 100%;
@@ -1173,7 +1173,7 @@ th[aria-sort="descending"] p-sorticon::before {
   background: #ffffff;
 }
 
-/* เผื่อ scrollable mode ที่มี container ครอบ */
+/* allow for scrollable mode with a wrapping container */
 .p-datatable .p-datatable-table-container {
   overflow-x: auto;
 }
@@ -1647,7 +1647,7 @@ th[aria-sort="descending"] p-sorticon::before {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  /* ทั้ง shell คือ scroll container → header (อยู่ใน flow) เลื่อนหายตอน scroll */
+  /* the whole shell is the scroll container → the header (in flow) scrolls away on scroll */
   overflow-y: auto;
   overflow-x: hidden;
   background: #eef1f7;
@@ -1656,7 +1656,7 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-shell__content {
   display: flex;
-  flex: 1 0 auto;            /* อย่างน้อยเต็มจอ และยืดตามเนื้อหา (ไม่หด) เพื่อให้ shell เลื่อนได้ */
+  flex: 1 0 auto;            /* at least full screen and grows with content (no shrink) so the shell can scroll */
   align-items: flex-start;
   width: 100%;
   padding: 0;
@@ -1667,7 +1667,7 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-shell__main-row {
   display: flex;
-  align-items: flex-start;   /* sidebar (sticky 100vh) ไม่ยืดเต็มความสูง row → ค้างบนได้ */
+  align-items: flex-start;   /* sidebar (sticky 100vh) doesn't stretch to the full row height → can stick to the top */
   flex: 1;
   gap: var(--dad-shell-sidebar-gap);
   width: 100%;
@@ -1678,13 +1678,13 @@ th[aria-sort="descending"] p-sorticon::before {
   --dad-content-top: 16px;
   flex: 1;
   min-width: 0;
-  /* main ไม่ใช่ scroll container แล้ว (ทั้ง shell เลื่อนแทน) — ไม่มี overflow/padding-top
-     เพื่อให้ toolbar (sticky) เกาะบนได้สนิท */
+  /* main is no longer the scroll container (the whole shell scrolls instead) — no overflow/padding-top
+     so the sticky toolbar can stick flush to the top */
   padding: 0 var(--dad-content-pad) 24px;
 }
 
-/* ระยะห่างด้านบนย้ายมาไว้ที่หน้า (routed component) แทน scroll container
-   → หน้าที่ไม่มี toolbar ยังเว้นบน 16px / หน้าที่มี toolbar จะถูก margin-top ลบของ toolbar หักล้างให้ชิด */
+/* top spacing moved to the page (routed component) instead of the scroll container
+   → pages without a toolbar still keep 16px top / pages with a toolbar have it cancelled out by the toolbar's negative margin-top */
 .dad-shell__main > router-outlet + * {
   display: block;
   padding-top: var(--dad-content-top, 16px);
@@ -1695,7 +1695,7 @@ th[aria-sort="descending"] p-sorticon::before {
   position: relative;
   flex-shrink: 0;
   height: 68px;
-  /* เฉด side menu + เคลือบ gloss แนวตั้ง (ไฮไลต์บน → เงาล่าง) ให้ดูนูนเป็นมิติแบบกระจก */
+  /* side-menu shade + vertical gloss coating (top highlight → bottom shadow) for a raised, glassy look */
   background:
     linear-gradient(180deg,
       rgba(255, 255, 255, 0.16) 0%,
@@ -2065,7 +2065,7 @@ th[aria-sort="descending"] p-sorticon::before {
   scrollbar-color: rgba(0, 56, 120, 0.2) transparent;
 }
 
-/* ── Sidebar tabs (เมนูหลัก / รายการโปรด) ── */
+/* ── Sidebar tabs (main menu / favorites) ── */
 .dad-sidebar__tabs {
   display: flex;
   gap: 0;
@@ -2122,7 +2122,7 @@ th[aria-sort="descending"] p-sorticon::before {
   box-shadow: inset 0 -3px 0 var(--dad-secondary-fixed);
 }
 
-/* ── ปุ่มดาวรายการโปรด (ขวาสุดของเมนู) ── */
+/* ── Favorite star button (far right of the menu) ── */
 .dad-sidebar__fav {
   display: flex;
   align-items: center;
@@ -2145,7 +2145,7 @@ th[aria-sort="descending"] p-sorticon::before {
 .dad-sidebar__fav--on { color: #f59e0b; }
 .dad-sidebar__fav i { font-size: 14px; }
 
-/* ซ่อนดาวตอน rail (collapsed) */
+/* hide the star in rail (collapsed) mode */
 .dad-sidebar--collapsed .dad-sidebar__fav { display: none; }
 
 .dad-sidebar__empty {
@@ -2483,7 +2483,7 @@ th[aria-sort="descending"] p-sorticon::before {
   padding: 4px 10px;
 }
 
-/* เส้นคั่นใต้ชื่อเมนู เฉพาะ flyout ที่มีเมนูย่อย (ไม่ใช่ label ล้วน) */
+/* divider under the menu name, only for flyouts with submenus (not plain labels) */
 .dad-sidebar__flyout:not(.dad-sidebar__flyout--label) .dad-sidebar__flyout-title {
   margin-bottom: 4px;
   padding-bottom: 6px;
@@ -2708,7 +2708,7 @@ th[aria-sort="descending"] p-sorticon::before {
   z-index: var(--z-backdrop);
 }
 
-/* top-nav ที่ย้ายมาไว้ใน drawer (เฉพาะมือถือ) */
+/* top-nav moved into the drawer (mobile only) */
 .dad-sidebar__mobile-nav {
   display: flex;
   flex-direction: column;

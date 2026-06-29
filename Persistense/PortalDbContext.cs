@@ -33,7 +33,7 @@ public class PortalDbContext : DbContext, ICleanDbContext
         return connection;
     }
 
-    // ให้ Dapper enlist ใน transaction เดียวกับ EF (ถ้ามี transaction เปิดอยู่จาก TransactionBehaviour)
+    // Make Dapper enlist in the same transaction as EF (when one is open from TransactionBehaviour)
     private IDbTransaction? CurrentDbTransaction => Database.CurrentTransaction?.GetDbTransaction();
 
     public async Task<IEnumerable<T>> QueryAsync<T>(string sql, object? param = null, CancellationToken ct = default)

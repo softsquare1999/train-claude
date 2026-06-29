@@ -9,7 +9,7 @@ import { Routes } from '@angular/router';
  *     path: 'eremt04',
  *     loadComponent: () =>
  *       import('./eremt04/list/eremt04.component').then(m => m.Eremt04Component),
- *     data: { code: 'EREMT04', title: 'จัดการผู้ใช้งาน' },
+ *     data: { code: 'EREMT04', title: 'User Management' },
  *   },
  *
  * suffix A/B/C = sub-screens of the same feature → split into subfolders

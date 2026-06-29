@@ -36,9 +36,9 @@ const ACTION_PRESETS: Record<AppButtonAction, ActionPreset> = {
 /**
  * appAction — sets button color/style by type automatically
  *
- *   <p-button appAction="cancel" label="ยกเลิก" />   → red outlined
- *   <p-button appAction="delete" label="ลบ" />        → red outlined
- *   <p-button appAction="export" label="ส่งออก" />    → info blue
+ *   <p-button appAction="cancel" label="Cancel" />   → red outlined
+ *   <p-button appAction="delete" label="Delete" />        → red outlined
+ *   <p-button appAction="export" label="Export" />    → info blue
  *
  * If severity/outlined is specified on p-button, it is treated as an intentional override
  */

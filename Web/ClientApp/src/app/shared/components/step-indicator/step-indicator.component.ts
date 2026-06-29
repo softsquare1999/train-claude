@@ -76,7 +76,7 @@ export interface StepItem {
     .step__line {
       flex: 1 1 0;
       height: 4px;
-      /* เหลื่อมเข้าใต้ bullet 1px ทั้งสองด้าน → เส้นเชื่อมต่อสนิท ไม่มีรอยต่อ */
+      /* overlap 1px under the bullet on both sides → connector meets seamlessly */
       margin: 0 -1px;
       background: var(--dad-outline-variant, #c2c6d3);
     }
@@ -286,9 +286,9 @@ export class StepIndicatorComponent {
   @Input() steps: StepItem[] = [];
   @Input() activeIndex = 0;
   @Input() variant: StepVariant = 'number';
-  /** false = ไม่บังคับลำดับ — แสดงเฉพาะขั้นที่ active */
+  /** false = no enforced order — show only the active step */
   @Input() linear = true;
-  /** true = คลิกขั้นตอนเพื่อเปลี่ยน activeIndex */
+  /** true = click a step to change activeIndex */
   @Input() clickable = false;
   @Output() activeIndexChange = new EventEmitter<number>();
 
