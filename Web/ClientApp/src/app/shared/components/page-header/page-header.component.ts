@@ -31,10 +31,10 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
     }
     .page-header__title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 20px;        /* spec: Page Title 20px / Bold(700) / line-height 1.2 */
+      font-weight: 700;
       color: #003878;
-      line-height: 1.3;
+      line-height: 1.2;
     }
     .page-header__favorite {
       border: 0;
@@ -45,8 +45,8 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
       cursor: pointer;
       flex-shrink: 0;
     }
-    .page-header__favorite:hover { color: #f59e0b; }
-    .page-header__favorite--on { color: #f59e0b; }
+    .page-header__favorite:hover { color: #ffd700; }
+    .page-header__favorite--on { color: #ffd700; }
     .page-header__favorite i { font-size: 20px; }
     .page-header__actions {
       display: flex;

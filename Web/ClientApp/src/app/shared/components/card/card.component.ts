@@ -10,24 +10,24 @@ import { CommonModule } from '@angular/common';
     :host { display: block; }
     .card {
       background: #fff;
-      border-radius: 10px;
-      box-shadow: var(--dad-elevation-2, 0 4px 14px rgba(0, 56, 120, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05));
-      padding: 14px 16px;
+      border-radius: 12px;                          /* spec: card radius 12px */
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);    /* spec: card shadow */
+      padding: 24px;                                /* spec: card padding 24px all sides */
       transition: padding var(--card-collapse-duration, 280ms) ease;
     }
     .card--collapsed {
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding-top: 16px;
+      padding-bottom: 16px;
     }
     .section-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 14px;
+      font-size: 16px;        /* spec: Card Title 16px / Semi-bold(600) / line-height 1.4 */
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
       color: var(--dad-primary, #003878);
       transition: margin-bottom var(--card-collapse-duration, 280ms) ease;
     }

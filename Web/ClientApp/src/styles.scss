@@ -44,10 +44,10 @@
   --dad-success: #2e7d32;
   --dad-font-family: 'Sarabun', sans-serif;
   --dad-form-font-size: 14px;
-  --dad-form-line-height: 22px; 
-  --dad-form-padding-y: 6px;
+  --dad-form-line-height: 22px;
+  --dad-form-padding-y: 4px;
   --dad-form-padding-x: 12px;
-  --dad-form-height: 36px;
+  --dad-form-height: 40px;
   --dad-form-min-height: var(--dad-form-height);
   --dad-elevation-1: 0 2px 4px rgba(0, 56, 120, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.95);
   // --dad-elevation-2: 0 4px 14px rgba(0, 56, 120, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.95);
@@ -179,14 +179,13 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
   font-family: var(--dad-font-family) !important;
   font-size: var(--dad-form-font-size) !important;
   font-weight: 400 !important;
-  line-height: var(--dad-form-line-height) !important;
+  line-height: calc(var(--dad-form-height) - 2px) !important;
   color: #4b5563 !important;
   padding: 0 var(--dad-form-padding-x) !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  display: flex !important;
-  align-items: center !important;
+  display: block !important;
   flex: 1 1 auto;
   min-width: 0;
   height: 100% !important;
@@ -782,7 +781,7 @@ p-datepicker,
   padding: 0 16px;
   border: 1px solid transparent;
   font-family: var(--dad-font-family);
-  line-height: 1;
+  line-height: 1.4;            /* Thai tone marks / lower vowels need >1 line-height */
   /* Default = primary */
   background: var(--p-button-primary-background, #003878) !important;
   color: var(--p-button-primary-color, #ffffff) !important;
@@ -794,7 +793,7 @@ p-datepicker,
 .p-button .p-button-label {
   display: inline-flex;
   align-items: center;
-  line-height: 1;
+  line-height: 1.4;
 }
 
 .p-button:hover:not(:disabled) {
@@ -1643,14 +1642,15 @@ th[aria-sort="descending"] p-sorticon::before {
   --dad-shell-gutter: 24px;
   --dad-shell-sidebar-gap: 0px;
   --dad-sidebar-rail-width: 68px;
+  --dad-header-h: 72px;                     /* sticky top-header footprint: 68px + 4px accent border */
+  --dad-toolbar-top: var(--dad-header-h);   /* page toolbars stick just below the sticky header */
 
   display: flex;
   flex-direction: column;
   height: 100vh;
-  /* the whole shell is the scroll container → the header (in flow) scrolls away on scroll */
   overflow-y: auto;
   overflow-x: hidden;
-  background: #eef1f7;
+  background: #f7f8fa;
   // background: #ffffff;
 }
 
@@ -1660,14 +1660,14 @@ th[aria-sort="descending"] p-sorticon::before {
   align-items: flex-start;
   width: 100%;
   padding: 0;
-  background: #eef1f7;
+  background: #f7f8fa;
   // background: #ffffff;
 }
 
 
 .dad-shell__main-row {
   display: flex;
-  align-items: flex-start;   /* sidebar (sticky 100vh) doesn't stretch to the full row height → can stick to the top */
+  align-items: flex-start;  
   flex: 1;
   gap: var(--dad-shell-sidebar-gap);
   width: 100%;
@@ -1678,13 +1678,9 @@ th[aria-sort="descending"] p-sorticon::before {
   --dad-content-top: 16px;
   flex: 1;
   min-width: 0;
-  /* main is no longer the scroll container (the whole shell scrolls instead) — no overflow/padding-top
-     so the sticky toolbar can stick flush to the top */
   padding: 0 var(--dad-content-pad) 24px;
 }
 
-/* top spacing moved to the page (routed component) instead of the scroll container
-   → pages without a toolbar still keep 16px top / pages with a toolbar have it cancelled out by the toolbar's negative margin-top */
 .dad-shell__main > router-outlet + * {
   display: block;
   padding-top: var(--dad-content-top, 16px);
@@ -1692,10 +1688,13 @@ th[aria-sort="descending"] p-sorticon::before {
 
 
 .dad-top-header {
-  position: relative;
+  /* Sticky so the main menu stays pinned to the top while the page scrolls.
+     Works because the host uses display:contents, making this a direct flex
+     child of the scrolling .dad-shell. */
+  position: sticky;
+  top: 0;
   flex-shrink: 0;
   height: 68px;
-  /* side-menu shade + vertical gloss coating (top highlight → bottom shadow) for a raised, glassy look */
   background:
     linear-gradient(180deg,
       rgba(255, 255, 255, 0.16) 0%,
@@ -1704,9 +1703,6 @@ th[aria-sort="descending"] p-sorticon::before {
       rgba(0, 0, 0, 0.16) 100%),
     linear-gradient(135deg, #002a5c 0%, var(--dad-primary) 52%, #0056a8 100%);
   border-bottom: 4px solid var(--dad-secondary-fixed);
-  // box-shadow:
-  //   0 4px 14px rgba(0, 56, 120, 0.28),
-  //   0 2px 4px -2px rgba(0, 0, 0, 0.12);
   z-index: var(--z-sticky);
   will-change: transform;
 }
@@ -1785,32 +1781,35 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-top-header__nav {
   display: flex;
-  align-items: stretch;
+  align-items: center;            /* 48px items centered within the 64px bar */
   justify-content: center;
-  gap: 32px;
+  gap: 24px;                      /* token: 24px between menu items */
+  padding: 0 12px;                /* token: 12px outer edges */
   flex: 1;
   min-width: 0;
   height: 64px;
   overflow-x: auto;
 }
 
+/* State 1 — Default: muted-white text (~85%). Hover/Active states layer on top. */
 .dad-top-header__link {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 64px;
-  padding: 0;
+  height: 48px;                   /* token: menu height 48px */
+  padding: 0 12px;                /* token: >=12px horizontal click padding */
+  border-radius: 8px;
   font-family: var(--dad-font-family);
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
-  color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;                 /* spec: Header Menu default #FFFFFF */
   text-decoration: none;
   white-space: nowrap;
   box-sizing: border-box;
-  transition: color 0.15s;
+  transition: all 0.2s ease;      /* token: smooth state transition */
 }
 
 .dad-top-header__link-icon {
@@ -1819,10 +1818,13 @@ th[aria-sort="descending"] p-sorticon::before {
   flex-shrink: 0;
 }
 
+/* State 2 — Hover: soft light wash + yellow text/icon (icon inherits currentColor) */
 .dad-top-header__link:hover {
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffd700;
 }
 
+/* State 3 — Active (Selected): white text + 3px yellow underline (spec: #FFFFFF + underline #FFD700) */
 .dad-top-header__link--active {
   color: #ffffff;
 }
@@ -1830,23 +1832,25 @@ th[aria-sort="descending"] p-sorticon::before {
 .dad-top-header__link--active::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   bottom: 0;
-  height: 4px;
-  background: var(--dad-secondary-fixed);
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #ffd700;
+}
+
+/* The active item is already marked by its yellow text + underline, so it gets no
+   hover box — otherwise the box would visually swallow the underline on hover. */
+.dad-top-header__link--active:hover {
+  background: transparent;
 }
 
 .dad-top-header__actions {
   display: flex;
   align-items: center;
+  gap: 16px;                       /* token: 16–24px between right-side icons */
   flex-shrink: 0;
-}
-
-.dad-top-header__actions-group {
-  display: flex;
-  align-items: center;
-  margin-left: 9px;
 }
 
 .dad-top-header__icon-btn {
@@ -1854,19 +1858,50 @@ th[aria-sort="descending"] p-sorticon::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 8px;
   border: none;
   border-radius: 9999px;
   background: transparent;
   color: #ffffff;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 20px;                 /* token: icon size 20px */
+  transition: background 0.2s ease;
 }
 
-.dad-top-header__icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+.dad-top-header__icon-btn:hover,
+.dad-top-header__icon-btn--active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Notification count badge */
+.dad-top-header__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 9999px;
+  // border: 2px solid #0d2b7e;
+}
+
+/* Vertical divider between notification and profile */
+.dad-top-header__divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
@@ -1899,17 +1934,28 @@ th[aria-sort="descending"] p-sorticon::before {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 16px;
-  padding: 4px 12px 4px 4px;
+  padding: 4px 10px 4px 4px;
   border: none;
   border-radius: 9999px;
   background: transparent;
   color: #ffffff;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.dad-top-header__user:hover {
-  background: rgba(255, 255, 255, 0.08);
+.dad-top-header__user:hover,
+.dad-top-header__user--active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dad-top-header__user-caret {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease;
+}
+
+.dad-top-header__user--active .dad-top-header__user-caret {
+  transform: rotate(180deg);
 }
 
 .dad-top-header__avatar {
@@ -1919,7 +1965,8 @@ th[aria-sort="descending"] p-sorticon::before {
   color: #ffffff !important;
   font-size: 14px !important;
   font-weight: 600 !important;
-  border: 1px solid var(--dad-secondary-fixed) !important;
+  border: 1px solid #ffffff !important;
+  // border: 1px solid var(--dad-ffffff-fixed) !important;
 }
 
 .dad-top-header__username {
@@ -1929,6 +1976,114 @@ th[aria-sort="descending"] p-sorticon::before {
   line-height: 20px;
   white-space: nowrap;
 }
+
+/* ── Header dropdown popovers (notification + profile) ──
+   Rendered in the CDK overlay container (body level) → these are global, not scoped. */
+.dad-popover {
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;                              /* token: popup radius 12px */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);       /* token: popup shadow */
+  overflow: hidden;
+  font-family: var(--dad-font-family);
+}
+
+/* Notification panel */
+.dad-notif__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.dad-notif__title { font-size: 15px; font-weight: 700; color: #0f172a; }
+.dad-notif__viewall {
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600; color: var(--dad-primary);
+}
+.dad-notif__viewall:hover { text-decoration: underline; }
+
+.dad-notif__list { list-style: none; margin: 0; padding: 4px; max-height: 360px; overflow-y: auto; }
+.dad-notif__item {
+  display: grid;
+  grid-template-columns: 8px 36px minmax(0, 1fr) 14px;
+  align-items: start;
+  column-gap: 10px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dad-notif__item:hover { background: #f8fafc; }
+
+.dad-notif__dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; }
+.dad-notif__dot--blue { background: #2563eb; }
+.dad-notif__dot--green { background: #16a34a; }
+.dad-notif__dot--yellow { background: #f59e0b; }
+
+.dad-notif__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 9999px; font-size: 16px;
+}
+.dad-notif__icon--blue { background: #eff4ff; color: #2563eb; }
+.dad-notif__icon--green { background: #e7f7ef; color: #16a34a; }
+.dad-notif__icon--yellow { background: #fef6e0; color: #d97706; }
+
+.dad-notif__body { min-width: 0; }
+.dad-notif__item-title { margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; }
+.dad-notif__item-desc { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: #64748b; }
+.dad-notif__time { display: block; margin-top: 4px; font-size: 12px; color: #94a3b8; }
+.dad-notif__chevron { align-self: center; font-size: 12px; color: #cbd5e1; }
+
+.dad-notif__foot {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px; border: 0; border-top: 1px solid #e2e8f0;
+  background: #f8fafc; color: var(--dad-primary); font-family: inherit;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.dad-notif__foot:hover { background: #eef2f8; }
+
+/* Profile panel */
+.dad-profile__head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px; border-bottom: 1px solid #e2e8f0;
+}
+.dad-profile__avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
+  background: #255dad; color: #ffffff; font-size: 18px; font-weight: 700;
+  border: 1px solid #ffffff;
+}
+.dad-profile__id { min-width: 0; }
+.dad-profile__name {
+  margin: 0; font-size: 15px; font-weight: 700; color: #0f172a;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dad-profile__email {
+  margin: 2px 0 0; font-size: 12px; color: #64748b;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dad-profile__role {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+  padding: 2px 8px; border-radius: 9999px;
+  background: #eff4ff; color: var(--dad-primary); font-size: 11px; font-weight: 600;
+}
+.dad-profile__role i { font-size: 11px; }
+
+.dad-profile__menu { padding: 6px; }
+.dad-profile__item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 8px; background: transparent;
+  font-family: inherit; font-size: 14px; font-weight: 500; color: #1e293b;
+  text-align: left; cursor: pointer; transition: background 0.15s ease;
+}
+.dad-profile__item i { width: 18px; font-size: 15px; color: #64748b; }
+.dad-profile__item:hover { background: #f8fafc; }
+.dad-profile__divider { height: 1px; margin: 4px 0; background: #e2e8f0; }
+.dad-profile__item--danger { color: #dc2626; }
+.dad-profile__item--danger i { color: #dc2626; }
+.dad-profile__item--danger:hover { background: #fef2f2; }
 
 @media (max-width: 1024px) {
 
@@ -2066,18 +2221,16 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 /* ── Sidebar tabs (main menu / favorites) ── */
+/* Underline tabs (token: tab height 36px, gap 4px) — softer than the old filled pill.
+   The container's bottom border is the track the active tab's gold underline sits on. */
 .dad-sidebar__tabs {
   display: flex;
-  gap: 0;
+  gap: 4px;
   width: 100%;
   padding: 0;
   margin: 0 0 12px;
   box-sizing: border-box;
-  border: 1px solid var(--dad-outline-variant);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid var(--dad-outline-variant);
 }
 
 .dad-sidebar__tab {
@@ -2087,22 +2240,20 @@ th[aria-sort="descending"] p-sorticon::before {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  height: 36px;
   white-space: nowrap;
   border: 0;
-  background: #f5f7fb;
-  padding: 10px 8px;
-  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;                /* overlap the 1px track so the 2px underline aligns */
+  background: transparent;
+  padding: 0 8px;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.25;
-  color: var(--dad-primary);
+  line-height: 1;
+  color: #64748b;                     /* token: icon/text muted slate */
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-}
-
-.dad-sidebar__tab + .dad-sidebar__tab {
-  border-left: 1px solid var(--dad-outline-variant);
+  transition: color 0.15s, border-color 0.15s;
 }
 
 .dad-sidebar__tab-icon {
@@ -2112,14 +2263,14 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 .dad-sidebar__tab:hover:not(.dad-sidebar__tab--active) {
-  background: #eef2f8;
   color: var(--dad-primary);
 }
 
+/* token: active uses a thin gold underline + colored text, no heavy fill */
 .dad-sidebar__tab--active {
-  background: var(--dad-primary);
-  color: #ffffff;
-  box-shadow: inset 0 -3px 0 var(--dad-secondary-fixed);
+  color: var(--dad-primary);
+  font-weight: 700;
+  border-bottom-color: #ffd700;   /* spec: accent #FFD700 */
 }
 
 /* ── Favorite star button (far right of the menu) ── */
@@ -2136,13 +2287,12 @@ th[aria-sort="descending"] p-sorticon::before {
   background: transparent;
   padding: 0 4px;
   line-height: 1;
-  color: #b6c0cc;
+  color: #94a3b8;       /* spec: Favorite default #94A3B8 */
   cursor: pointer;
   border-radius: 6px;
   transition: background .15s, color .15s;
 }
-.dad-sidebar__fav:hover { color: #f59e0b; background: rgba(245, 158, 11, .12); }
-.dad-sidebar__fav--on { color: #f59e0b; }
+.dad-sidebar__fav--on { color: #ffd700; }   /* spec: Favorite active #FFD700 */
 .dad-sidebar__fav i { font-size: 14px; }
 
 /* hide the star in rail (collapsed) mode */
@@ -2159,14 +2309,14 @@ th[aria-sort="descending"] p-sorticon::before {
 .dad-sidebar__nav-item {
   position: relative;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  grid-template-columns: 24px minmax(0, 1fr) 22px;
   align-items: start;
   column-gap: 8px;
   width: 100%;
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: 8px;
   text-decoration: none;
-  color: #424751;
+  color: #1e293b;
 }
 .dad-sidebar__icon-slot,
 .dad-sidebar__bullet-slot { grid-column: 1; }
@@ -2175,7 +2325,7 @@ th[aria-sort="descending"] p-sorticon::before {
 .dad-sidebar__chevron { grid-column: 3; justify-self: center; }
 
 .dad-sidebar__nav-item--parent {
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -2185,7 +2335,7 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 .dad-sidebar__nav-item--parent:hover {
-  background: rgba(0, 56, 120, 0.07);
+  background: rgba(37, 99, 235, 0.06);
 }
 
 .dad-sidebar__nav-label--grow {
@@ -2201,27 +2351,30 @@ th[aria-sort="descending"] p-sorticon::before {
   flex-shrink: 0;
   height: 20px;
   font-size: 12px;
-  color: #424751;
+  color: #64748b;
   line-height: 1;
 }
 
 .dad-sidebar__nav-item--link {
-  padding: 10px 14px;
+  padding: 12px 16px;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
 .dad-sidebar__nav-item--link:hover:not(.dad-sidebar__nav-item--active),
 .dad-sidebar__nav-item--child:hover:not(.dad-sidebar__nav-item--active) {
-  background: rgba(0, 56, 120, 0.07);
+  background: rgba(37, 99, 235, 0.06);
 }
 
 .dad-sidebar__nav-item--pwd {
-  padding: 10px 14px;
+  padding: 12px 16px;
 }
 
 .dad-sidebar__nav-item--child {
-  grid-template-columns: 10px minmax(0, 1fr) 16px;
-  padding: 9px 14px 9px 30px;
+  /* Same trailing Favorite/Expand columns as parents; the wider lead column
+     indents the submenu bullet + label by 16px (40px - 24px) while keeping the
+     star aligned with every other row (points 2 & 3). */
+  grid-template-columns: 40px minmax(0, 1fr) 22px;
+  padding: 12px 16px;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
@@ -2237,9 +2390,8 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .dad-sidebar__nav-icon {
   font-size: 17px;
-  color: var(--dad-primary);
+  color: #64748b;                     /* token: muted slate icon */
   line-height: 1;
-  opacity: 0.88;
 }
 
 .dad-sidebar__bullet-slot {
@@ -2255,57 +2407,46 @@ th[aria-sort="descending"] p-sorticon::before {
 .dad-sidebar__bullet {
   width: 5px;
   height: 5px;
-  background: var(--dad-primary);
+  background: #64748b;
   border-radius: 50%;
-  opacity: 0.55;
 }
 
 .dad-sidebar__nav-item--active {
-  background: var(--dad-primary);
-  box-shadow: 0 2px 8px rgba(0, 56, 120, 0.22);
+  background: #d6e6ff;
 }
 
-.dad-sidebar__nav-item--active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 7px;
-  bottom: 7px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--dad-secondary-fixed);
-}
+
 
 .dad-sidebar__nav-item--active:hover {
-  background: var(--dad-primary-container);
+  background: #c4daff;
 }
 
+/* On the soft-blue active row, text stays dark and the icon turns blue (no white-on-dark) */
 .dad-sidebar__nav-item--active .dad-sidebar__nav-label {
-  color: #ffffff;
+  color: #1e293b;
 }
 
 .dad-sidebar__nav-item--active .dad-sidebar__nav-icon {
-  color: #ffffff;
+  color: #2563eb;                     /* token: active icon */
   opacity: 1;
 }
 
 .dad-sidebar__nav-item--active .dad-sidebar__chevron {
-  color: rgba(255, 255, 255, 0.85);
+  color: #64748b;
 }
 
 .dad-sidebar__nav-item--active .dad-sidebar__bullet {
-  background: var(--dad-secondary-fixed);
+  background: #2563eb;                 /* token: active icon */
   opacity: 1;
 }
 
 .dad-sidebar__nav-item--active .dad-sidebar__fav {
-  color: rgba(255, 255, 255, 0.55);
+  color: #94a3b8;
 }
 
 .dad-sidebar__nav-item--active .dad-sidebar__fav:hover,
 .dad-sidebar__nav-item--active .dad-sidebar__fav--on {
-  color: var(--dad-secondary-fixed);
-  background: rgba(250, 227, 101, 0.15);
+  color: #ffd700;
 }
 
 .dad-sidebar__nav-label {
@@ -2313,14 +2454,13 @@ th[aria-sort="descending"] p-sorticon::before {
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
-  color: #424751;
+  color: #1e293b;                     /* token: text color */
 }
 
 .dad-sidebar__nav-label--child {
   font-weight: 700;
 }
 
-/* Sidebar — group wrapper (positioning anchor for the flyout) */
 .dad-sidebar__group {
   position: relative;
   display: flex;
@@ -2382,7 +2522,7 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 .dad-sidebar--collapsed .dad-sidebar__nav-item--active {
-  box-shadow: inset 0 0 0 2px var(--dad-secondary-fixed);
+  box-shadow: inset 0 0 0 2px #ffd700;   /* spec: Sidebar Indicator #FFD700 */
 }
 
 .dad-sidebar--collapsed .dad-sidebar__portal-title,
@@ -2730,13 +2870,18 @@ th[aria-sort="descending"] p-sorticon::before {
   color: #003878;
 }
 
+/* Responsive content gutter — spec spacing: Desktop 24px / Tablet 16px / Mobile 8px */
+@media (max-width: 1199px) {
+  .dad-shell__main { --dad-content-pad: 16px; }
+}
+
 @media (max-width: 767px) {
   .dad-top-header__nav { display: none; }
   .dad-shell__content {
     padding: 0 0 0;
   }
   .dad-shell__main {
-    --dad-content-pad: 16px;
+    --dad-content-pad: 8px;
     border-radius: 0;
     border-left: 0;
     border-right: 0;
@@ -2751,5 +2896,5 @@ th[aria-sort="descending"] p-sorticon::before {
 }
 
 @media (max-width: 480px) {
-  .dad-shell__main { --dad-content-pad: 12px; }
+  .dad-shell__main { --dad-content-pad: 8px; }
 }

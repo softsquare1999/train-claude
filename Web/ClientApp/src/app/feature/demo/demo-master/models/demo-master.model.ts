@@ -22,6 +22,7 @@ export const DEMO_MASTER_FONT_PREVIEW_SAMPLE =
   'ขอความอนุเคราะห์ตรวจสอบคำขอรับบริการหรือคำร้องที่ยื่นเข้ามา พร้อมเอกสารประกอบให้ครบถ้วน ถูกต้องตามระเบียบปฏิบัติของกรมที่ดิน เพื่อให้เจ้าหน้าที่สามารถดำเนินการตรวจสอบ ประสานงาน และแจ้งผลการพิจารณาแก่ผู้ยื่นคำขอได้อย่างรวดเร็ว โปร่งใส และเป็นธรรม';
 
 export interface DemoMasterRow {
+  id: number;
   uuid: string;
   requestNo: string;
   serviceType: string;
@@ -33,6 +34,7 @@ export interface DemoMasterRow {
 }
 
 export interface DemoMasterDetail {
+  id: number;
   uuid: string;
   requestNo: string;
   titleTh: string;
@@ -62,6 +64,7 @@ export interface DemoMasterSavePayload {
 }
 
 export interface DemoMasterApiListRow {
+  id: number;
   uuid: string;
   requestNo: string;
   serviceType: string;
@@ -148,6 +151,7 @@ export function parseApiDate(value: string | null | undefined): Date | null {
 
 export function mapDemoMasterRow(row: DemoMasterApiListRow): DemoMasterRow {
   return {
+    id: row.id,
     uuid: row.uuid,
     requestNo: row.requestNo,
     serviceType: serviceTypeLabel(row.serviceType),

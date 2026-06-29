@@ -15,10 +15,12 @@ public class PortalDbContext : DbContext, ICleanDbContext
     public PortalDbContext(DbContextOptions<PortalDbContext> options) : base(options) { }
 
     public DbSet<DemoTmp> DemoTmps => Set<DemoTmp>();
+    public DbSet<Attachment> Attachments => Set<Attachment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasSequence<long>(DemoTmpConfiguration.IdSequenceName);
+        modelBuilder.HasSequence<long>(AttachmentConfiguration.IdSequenceName);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortalDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
     }

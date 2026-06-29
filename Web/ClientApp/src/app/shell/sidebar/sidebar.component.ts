@@ -23,8 +23,9 @@ type SidebarTab = 'main' | 'fav';
       flex-shrink: 0;
       align-self: flex-start;
       position: sticky;
-      top: 0;
-      height: 100vh;
+      /* Stick just below the sticky top-header (its full footprint incl. accent border). */
+      top: var(--dad-header-h, 72px);
+      height: calc(100vh - var(--dad-header-h, 72px));
       width: 280px;
       /* sidebar + hover pop-up paint above content/toolbar */
       z-index: var(--z-flyout);

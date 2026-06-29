@@ -13,14 +13,16 @@ import {
   ButtonActionDirective,
   CardComponent,
   DatePickerComponent,
+  ExistingAttachment,
   FileAttachmentComponent,
-  InputNumberComponent,
   NoDataComponent,
   PageHeaderComponent,
   SelectComponent,
   TableDefaultsDirective,
   TextboxComponent,
 } from '@app/shared/components';
+import { AttachmentService } from '@app/shared/services/attachment.service';
+import { revealBlobInTab } from '@app/shared/utils/file.util';
 import {
   DEMO_MASTER_FONT_PREVIEW_SAMPLE,
   DEMO_MASTER_SERVICE_TYPES,
@@ -33,6 +35,9 @@ import {
 import { DemoMasterService } from '../../services/demo-master.service';
 
 const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', 'requestStatus']);
+
+// Attachment owner discriminator for this page (matches backend OwnerTypes.DemoTmp).
+const DEMO_TMP_OWNER = 'DEMO_TMP';
 
 @Component({
   selector: 'app-demo-master',
@@ -63,6 +68,7 @@ export class DemoMasterComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly demoMasterService = inject(DemoMasterService);
+  private readonly attachmentService = inject(AttachmentService);
   private readonly message = inject(MessageService);
   private readonly confirm = inject(ConfirmationService);
   private readonly loadRequest$ = new Subject<TableLazyLoadEvent>();
@@ -90,10 +96,9 @@ export class DemoMasterComponent implements OnInit {
     { label: 'ทั้งหมด', value: null },
   ]);
 
+  // ── Attachment dialog (per row) — VIEW ONLY: list + open existing files (no upload/delete) ──
   attachDialogVisible = false;
-  attachFiles: File[] = [];
-  private attachTargetRow?: DemoMasterRow;
-  private readonly rowAttachments = new Map<string, File[]>();
+  attachFiles: ExistingAttachment[] = [];
 
   ngOnInit(): void {
     this.buildForm();
@@ -210,33 +215,42 @@ export class DemoMasterComponent implements OnInit {
     this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid } });
   }
 
+  // ── Attachment dialog (read-only view) ──
   attachDocument(row: DemoMasterRow): void {
-    this.attachTargetRow = row;
-    const existing = this.rowAttachments.get(row.requestNo) ?? [];
-    this.attachFiles = [...existing];
+    this.attachFiles = [];
     this.attachDialogVisible = true;
+
+    // Load already-stored files for this record (view only — manage them on the edit page).
+    this.attachmentService
+      .list(DEMO_TMP_OWNER, row.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((files) => {
+        this.attachFiles = files.map((f) => ({
+          id: f.id,
+          name: f.originalFileName,
+          size: f.fileSize,
+          contentType: f.contentType,
+        }));
+      });
   }
 
   cancelAttachDocument(): void {
     this.attachDialogVisible = false;
   }
 
-  confirmAttachDocument(): void {
-    if (!this.attachTargetRow) return;
-
-    this.rowAttachments.set(this.attachTargetRow.requestNo, [...this.attachFiles]);
-    this.message.add({
-      severity: 'success',
-      summary: 'แนบเอกสาร',
-      detail: `บันทึกเอกสาร ${this.attachFiles.length} ไฟล์ สำหรับคำขอ ${this.attachTargetRow.requestNo}`,
-      life: 3000,
-    });
-    this.attachDialogVisible = false;
-  }
-
   onAttachDialogHide(): void {
     this.attachFiles = [];
-    this.attachTargetRow = undefined;
+  }
+
+  onDownloadExisting(item: ExistingAttachment): void {
+    const tab = window.open('', '_blank');
+    this.attachmentService
+      .download(item.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (blob) => revealBlobInTab(tab, blob),
+        error: () => tab?.close(),
+      });
   }
 
   rowAction(action: string): void {

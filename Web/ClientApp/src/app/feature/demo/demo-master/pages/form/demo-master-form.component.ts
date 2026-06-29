@@ -13,20 +13,10 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
-import { finalize } from 'rxjs';
-import {
-  ButtonActionDirective,
-  CardComponent,
-  DatePickerComponent,
-  FileAttachmentComponent,
-  PageHeaderComponent,
-  SelectComponent,
-  TextareaComponent,
-  TextboxComponent,
-  ToggleSwitchComponent,
-  ToolbarComponent,
-  markTouchedAndScroll,
-} from '@app/shared/components';
+import { Observable, finalize, forkJoin, of, switchMap } from 'rxjs';
+import { AttachmentItem, ButtonActionDirective, CardComponent, DatePickerComponent, ExistingAttachment, FileAttachmentComponent, SelectComponent, TextareaComponent, TextboxComponent, ToggleSwitchComponent, ToolbarComponent, markTouchedAndScroll, PageHeaderComponent } from '@app/shared/components';
+import { AttachmentService } from '@app/shared/services/attachment.service';
+import { revealBlobInTab } from '@app/shared/utils/file.util';
 import {
   DEMO_MASTER_SERVICE_TYPES,
   DEMO_MASTER_STATUSES,
@@ -37,6 +27,9 @@ import { DemoMasterService } from '../../services/demo-master.service';
 
 type FormMode = 'add' | 'edit';
 
+// Attachment owner discriminator for this page (matches backend OwnerTypes.DemoTmp).
+const DEMO_TMP_OWNER = 'DEMO_TMP';
+
 @Component({
   selector: 'app-demo-master-form',
   standalone: true,
@@ -45,7 +38,6 @@ type FormMode = 'add' | 'edit';
     ReactiveFormsModule,
     ButtonModule,
     CardComponent,
-    PageHeaderComponent,
     ToolbarComponent,
     SelectComponent,
     TextboxComponent,
@@ -54,7 +46,8 @@ type FormMode = 'add' | 'edit';
     ToggleSwitchComponent,
     FileAttachmentComponent,
     ButtonActionDirective,
-  ],
+    PageHeaderComponent
+],
   templateUrl: './demo-master-form.component.html',
 })
 export class DemoMasterFormComponent implements OnInit {
@@ -62,6 +55,7 @@ export class DemoMasterFormComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly demoMasterService = inject(DemoMasterService);
+  private readonly attachmentService = inject(AttachmentService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly message = inject(MessageService);
 
@@ -69,6 +63,13 @@ export class DemoMasterFormComponent implements OnInit {
   readonly editingUuid = signal<string | null>(null);
   readonly saving = signal(false);
   readonly isReadonly = signal(false);
+
+  // File standard for this page (mirrors the backend FileStorage config).
+  readonly acceptedExtensions = ['.pdf', '.jpg', '.jpeg', '.png', '.doc', '.docx', '.xls', '.xlsx'];
+  readonly maxFileSizeMb = 20;
+
+  // Server attachment ids the user removed while editing — deleted on save.
+  private readonly removedAttachmentIds = signal<number[]>([]);
 
   readonly serviceTypeOptions = DEMO_MASTER_SERVICE_TYPES.filter((o) => o.value !== null);
   readonly refRequestOptions = signal<{ label: string; value: string | null }[]>([]);
@@ -91,7 +92,7 @@ export class DemoMasterFormComponent implements OnInit {
     requestStatus: ['PENDING' as string | null, Validators.required],
     active: [true],
     detail: [''],
-    attachment: [[] as File[]],
+    attachment: [[] as AttachmentItem[]],
   });
 
   ngOnInit(): void {
@@ -135,7 +136,40 @@ export class DemoMasterFormComponent implements OnInit {
           active: detail.active,
           detail: detail.detail ?? '',
         });
+        this.loadAttachments(detail.id);
         if (this.isReadonly()) this.form.disable();
+      });
+  }
+
+  // Load already-stored files for this record so they show in the attachment box.
+  private loadAttachments(ownerId: number): void {
+    this.attachmentService
+      .list(DEMO_TMP_OWNER, ownerId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((files) => {
+        const existing: ExistingAttachment[] = files.map((f) => ({
+          id: f.id,
+          name: f.originalFileName,
+          size: f.fileSize,
+          contentType: f.contentType,
+        }));
+        this.form.patchValue({ attachment: existing });
+      });
+  }
+
+  onRemoveExisting(item: ExistingAttachment): void {
+    this.removedAttachmentIds.update((ids) => [...ids, item.id]);
+  }
+
+  onDownloadExisting(item: ExistingAttachment): void {
+    // Open the tab synchronously (within the click) to avoid popup blockers, then reveal the blob.
+    const tab = window.open('', '_blank');
+    this.attachmentService
+      .download(item.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (blob) => revealBlobInTab(tab, blob),
+        error: () => tab?.close(),
       });
   }
 
@@ -144,6 +178,7 @@ export class DemoMasterFormComponent implements OnInit {
     if (!markTouchedAndScroll(this.form, this.host.nativeElement)) return;
 
     const v = this.form.getRawValue();
+    const isEdit = this.mode() === 'edit';
     this.saving.set(true);
 
     this.demoMasterService
@@ -159,9 +194,11 @@ export class DemoMasterFormComponent implements OnInit {
         detail: v.detail?.trim() ? v.detail.trim() : null,
         refNo: null,
         active: !!v.active,
-        mode: this.mode() === 'edit' ? 'update' : 'add',
+        mode: isEdit ? 'update' : 'add',
       })
+      // save returns the record's bigint id → use it as the attachment owner_id
       .pipe(
+        switchMap((id) => this.syncAttachments(id)),
         finalize(() => this.saving.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
@@ -170,11 +207,32 @@ export class DemoMasterFormComponent implements OnInit {
           this.message.add({
             severity: 'success',
             summary: 'สำเร็จ',
-            detail: this.mode() === 'edit' ? 'อัปเดตข้อมูลแล้ว' : 'บันทึกข้อมูลแล้ว',
+            detail: isEdit ? 'อัปเดตข้อมูลแล้ว' : 'บันทึกข้อมูลแล้ว',
           });
           void this.router.navigate(['/demo/master']);
         },
+        error: () => {
+          this.message.add({
+            severity: 'error',
+            summary: 'ผิดพลาด',
+            detail: 'บันทึกข้อมูลหรือไฟล์แนบไม่สำเร็จ กรุณาลองใหม่',
+          });
+        },
       });
+  }
+
+  // Upload newly-added files and delete removed server files for the saved record.
+  private syncAttachments(ownerId: number): Observable<unknown> {
+    const items = (this.form.getRawValue().attachment ?? []) as AttachmentItem[];
+    const newFiles = items.filter((i): i is File => i instanceof File);
+    const removedIds = this.removedAttachmentIds();
+
+    const ops: Observable<unknown>[] = [
+      ...newFiles.map((f) => this.attachmentService.upload(DEMO_TMP_OWNER, ownerId, f)),
+      ...removedIds.map((id) => this.attachmentService.delete(id)),
+    ];
+
+    return ops.length ? forkJoin(ops) : of(null);
   }
 
   cancel(): void {

@@ -1,6 +1,7 @@
 using Application.Features.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Web.Models;
 
 namespace Web.Controllers;
 
@@ -9,6 +10,6 @@ namespace Web.Controllers;
 public class CommonController : BaseController
 {
     [HttpGet("combobox-get")]
-    public async Task<IActionResult> GetCombobox([FromQuery] Combobox.Query model) =>
-        Ok(await Mediator.Send(model));
+    public async Task<IActionResult> GetCombobox([FromQuery] Combobox.Query model, CancellationToken cancellationToken) =>
+        Ok(ApiResponse.Ok(await Mediator.Send(model, cancellationToken)));
 }
