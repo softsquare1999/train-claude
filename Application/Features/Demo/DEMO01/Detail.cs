@@ -38,7 +38,7 @@ public class Detail
     {
         public async Task<DetailData> Handle(Query request, CancellationToken cancellationToken)
         {
-            logger.LogInformation("[Handle] Start retrieving Detail DEMO01 Uuid: {Uuid}", request.Uuid);
+            logger.LogInformation("[Detail] Start get Detail DEMO01 Uuid: {Uuid}", request.Uuid);
             try
             {
                 var sql = new StringBuilder();
@@ -64,12 +64,18 @@ public class Detail
                     WHERE dt.uuid = @Uuid
                 ");
 
+                var parameter = new { request.Uuid };
+
+                logger.LogInformation("[Detail] DEMO01 sql: {sql}", sql.ToString());
+                logger.LogInformation("[Detail] DEMO01 parameters => {@parameters}", parameter);
+
                 var data = await context.QueryFirstOrDefaultAsync<DetailData>(
-                    sql.ToString(), new { request.Uuid }, cancellationToken);
+                    sql.ToString(), parameter, cancellationToken);
 
                 if (data is null)
                     throw new NotFoundException(nameof(DemoTmp), request.Uuid);
 
+                logger.LogInformation("[Detail] Success get Detail DEMO01 Uuid: {Uuid}", request.Uuid);
                 return data;
             }
             catch (NotFoundException)
@@ -78,8 +84,8 @@ public class Detail
             }
             catch (Exception ex)
             {
-                logger.LogError(ex, "[Handle] Error while retrieving Detail DEMO01");
-                logger.LogError("Error : {exMessage}", ex.Message);
+                logger.LogError(ex, "[Detail] Error while retrieving Detail DEMO01");
+                logger.LogError("[Detail] Error : {exMessage}", ex.Message);
                 throw;
             }
         }

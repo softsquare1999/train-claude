@@ -22,7 +22,7 @@ public class List
     {
         public async Task<PageDto> Handle(Query request, CancellationToken cancellationToken)
         {
-            logger.LogInformation("[Handle] Start service retrieving List DEMO01");
+            logger.LogInformation("[List] Start get List DEMO01");
             try
             {
                 var sort = ResolveSort(request.Sort);
@@ -72,12 +72,18 @@ public class List
                     request.RefNo,
                 };
 
-                return await context.GetPage(sql.ToString(), parameter, request, cancellationToken);
+                logger.LogInformation("[List] DEMO01 sql: {sql}", sql.ToString());
+                logger.LogInformation("[List] DEMO01 parameters => {@parameters}", parameter);
+
+                var result = await context.GetPage(sql.ToString(), parameter, request, cancellationToken);
+
+                logger.LogInformation("[List] Success get List DEMO01");
+                return result;
             }
             catch (Exception ex)
             {
-                logger.LogError(ex, "[Handle] An error occurred while executing the List query DEMO01");
-                logger.LogError("Error : {exMessage}", ex.Message);
+                logger.LogError(ex, "[List] Error get List DEMO01");
+                logger.LogError("[List] Error : {exMessage}", ex.Message);
                 throw;
             }
         }

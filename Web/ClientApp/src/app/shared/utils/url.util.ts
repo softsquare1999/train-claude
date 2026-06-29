@@ -1,5 +1,8 @@
 export function normalizeApiUrl(apiUrl: string): string {
-  const cleaned = apiUrl.replace(/\/+$|^\s+|\s+$/g, '').replace(/\/+/g, '/');
+  const cleaned = apiUrl
+    .trim()
+    .replace(/\/+$/, '') 
+    .replace(/([^:]\/)\/+/g, '$1'); 
   const normalized = cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
   return normalized;
 }
