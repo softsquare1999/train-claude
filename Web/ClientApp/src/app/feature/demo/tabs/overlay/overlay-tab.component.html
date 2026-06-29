@@ -48,6 +48,7 @@
     <div class="flex gap-2 flex-wrap">
       <p-button label="เปิด Dialog" icon="pi pi-external-link" (onClick)="dialogVisible=true" />
       <p-button appAction="delete" label="Confirm (ลบ)" (onClick)="showConfirm()" />
+      <p-button label="Confirm (ออกจากหน้า)" icon="pi pi-sign-out" severity="secondary" [outlined]="true" (onClick)="showLeaveConfirm()" />
     </div>
 
     <p-dialog header="ชื่อ Dialog" [(visible)]="dialogVisible" [modal]="true" [draggable]="false" styleClass="modal-lg">

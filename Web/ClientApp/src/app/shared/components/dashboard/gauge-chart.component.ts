@@ -31,7 +31,7 @@ export class GaugeChartComponent {
   @Input() value = 0;
   @Input() label = '';
   @Input() caption = '';
-  @Input() color = '#003878';
+  @Input() color = '#1F3F8F';
   @Input() trackColor = '#e8e8ef';
 
   get data(): unknown {

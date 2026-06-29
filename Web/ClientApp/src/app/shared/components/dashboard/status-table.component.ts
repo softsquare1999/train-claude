@@ -53,7 +53,7 @@ export class StatusTableComponent {
   tagClass(tone: StatusTone): string {
     switch (tone) {
       case 'success': return 'bg-success/10 text-success';
-      case 'warning': return 'bg-[#b7791f]/10 text-[#b7791f]';
+      case 'warning': return 'bg-warning/15 text-[#B36B00]';
       case 'danger': return 'bg-error/10 text-error';
       case 'info': return 'bg-primary/10 text-primary';
       default: return 'bg-surface-container-high text-on-surface-variant';
@@ -63,7 +63,7 @@ export class StatusTableComponent {
   dotClass(tone: StatusTone): string {
     switch (tone) {
       case 'success': return 'bg-success';
-      case 'warning': return 'bg-[#b7791f]';
+      case 'warning': return 'bg-warning';
       case 'danger': return 'bg-error';
       case 'info': return 'bg-primary';
       default: return 'bg-outline';

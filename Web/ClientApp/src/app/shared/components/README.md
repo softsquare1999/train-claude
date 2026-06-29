@@ -32,7 +32,9 @@ import { TextboxComponent } from '../../shared/components/textbox/textbox.compon
 | `app-program-title` | program-title | หัวเรื่องหน้า (`<ng-content>`) |
 | `app-toolbar` | toolbar | แถบเครื่องมือ + ปุ่มย้อนกลับ (`[backPath]`) |
 | `app-no-data` | no-data | สถานะ "ไม่พบข้อมูล" (empty state) — `message` `icon`; ใช้ใน `emptymessage` ของ p-table |
-| `app-page-header` | page-header | แถบหัวข้อหน้า (title bar) — `title` · `showActions` (ซ่อน/แสดงปุ่มขวา) · `spaced`; ปุ่มใส่ผ่าน `<ng-content>` |
+| `app-page-header` | page-header | แถบหัวข้อหน้า (title bar) — `title` · `showActions` (ซ่อน/แสดงปุ่มขวา) · `spaced` · `showFavorite` + `favoriteKey` (ปุ่มรายการโปรด); ปุ่มใส่ผ่าน `<ng-content>` |
+| `app-dad-loading` | loading | สปินเนอร์โหลด + โลโก้ DAD — `logoSrc` `logoAlt` `ariaLabel` |
+| `app-dad-loading-overlay` | loading | overlay เต็มจอที่ผูกกับ `LoadingService` (โชว์อัตโนมัติเมื่อ `loading.visible()`) — วางครั้งเดียวที่ root |
 
 ### Form controls (รองรับ `formControlName` / `[(ngModel)]`)
 
@@ -54,7 +56,7 @@ import { TextboxComponent } from '../../shared/components/textbox/textbox.compon
 | `app-selectbutton` | selectbutton | `label` `options` `disabled` |
 | `app-datepicker` | datepicker | `label` `selectionMode('single'\|'range')` `placeholder` `disabled` |
 | `app-fileupload` | fileupload | `label` `accept` `maxFileSize` `multiple` `mode('basic'\|'advanced')` `disabled` (ค่าเป็น `File[]`) |
-| `app-file-attachment` | file-attachment | `title` `maxFileSizeMb` `acceptedExtensions` `maxFileNameLength` `multiple` `collapsible` `rows` `infoMessage` `disabled` (ค่าเป็น `File[]`) |
+| `app-file-attachment` | file-attachment | `title` `maxFileSizeMb` `acceptedExtensions` `maxFileNameLength` `multiple` `collapsible` `rows` `infoMessage` `viewOnly` `flat` `disabled`; outputs `downloadExisting` `removeExisting` (ค่าเป็น `AttachmentItem[]` = `File` ใหม่ \| `ExistingAttachment` จาก server) |
 
 ### ตัวอย่าง
 
@@ -96,6 +98,20 @@ form = this.fb.group({
   </ng-template>
 </p-dialog>
 ```
+
+**โหมดแก้ไข (มีไฟล์เดิมจาก server)** — ค่าของ control เป็น `AttachmentItem[]` คือ `File` (เพิ่งเลือก) ปนกับ `ExistingAttachment` (`{ id, name, size, contentType? }`) ที่โหลดมาจาก server ได้
+ไฟล์เดิมจะมีปุ่มดาวน์โหลด/ลบแยก แล้ว emit ผ่าน `downloadExisting` / `removeExisting` ให้ฝั่งหน้างานจัดการเอง:
+
+```html
+<app-file-attachment formControlName="attachments"
+  (downloadExisting)="onDownload($event)" (removeExisting)="onRemoveExisting($event)" />
+```
+```ts
+// prefill ไฟล์เดิม: ใส่ ExistingAttachment[] ลง control ได้ตรง ๆ
+this.form.patchValue({ attachments: doc.files });   // doc.files: ExistingAttachment[]
+```
+
+ใช้ `[viewOnly]="true"` เพื่อโชว์รายการไฟล์อย่างเดียว (ซ่อน dropzone/ปุ่มลบ) และ `[flat]="true"` เมื่อไม่ต้องการกรอบ card ในตัว
 
 ---
 
@@ -177,6 +193,49 @@ global style ของตาราง **ไม่บังคับ text-align �
 </div>
 ```
 จอ < 768px ทุกฟิลด์เต็มแถวอัตโนมัติ
+
+## Directives & utilities
+
+นอกจาก component แล้ว barrel ([`index.ts`](./index.ts)) ยัง export directive/util กลางที่ใช้บ่อยในหน้างาน:
+
+### `appAction` — สีปุ่มมาตรฐานตามชนิดงาน (button-action.directive)
+ใส่ `appAction="..."` ที่ `<p-button>` แล้ว directive จะตั้ง `severity`/`outlined`/`icon` ให้อัตโนมัติ — ไม่ต้องจำว่าปุ่มไหนใช้สีอะไร
+(ถ้าระบุ `severity`/`outlined`/`icon` เองบนปุ่ม จะถือว่าตั้งใจ override)
+
+| ชนิด | สี/สไตล์ | icon เริ่มต้น |
+|------|----------|----------------|
+| `save` `confirm` `search` `add` | primary | `pi-save` / `pi-check` / `pi-search` / `pi-plus` |
+| `export` | info (ฟ้า) | `pi-file-export` |
+| `cancel` `delete` | danger (แดง) outlined | `pi-times` / `pi-trash` |
+| `back` | secondary (เทา) outlined | `pi-undo` |
+
+```html
+<p-button appAction="save"   label="บันทึก" />
+<p-button appAction="cancel" label="ยกเลิก" />
+<p-button appAction="delete" label="ลบ" />
+```
+
+### `appValidateOnSubmit` — ตรวจฟอร์มตอน submit (validate-on-submit.directive)
+ใส่ที่ `<form [formGroup]="...">` แล้วเมื่อ submit ฟอร์มที่ invalid จะ `markAllAsTouched()` (โชว์ error ทุกช่อง) + เลื่อนหน้าไปช่องแรกที่ผิดให้อัตโนมัติ
+
+```html
+<form [formGroup]="form" appValidateOnSubmit (ngSubmit)="save()">…</form>
+```
+
+### form-validation util
+ถ้าต้อง validate เองในโค้ด (เช่น submit จากปุ่มนอกฟอร์ม) ใช้ฟังก์ชันจาก [`utils/form-validation.util.ts`](../utils/form-validation.util.ts):
+
+| ฟังก์ชัน | ทำอะไร |
+|----------|--------|
+| `markTouchedAndScroll(control, scope?)` | mark touched + เลื่อนไปช่องแรกที่ผิด, คืน `true` เมื่อ form valid |
+| `scrollToFirstInvalid(scope?)` | เลื่อน/โฟกัสไปช่อง `.ng-invalid` แรกใน scope (ข้ามการเปิด dropdown/calendar) |
+
+```ts
+save() {
+  if (!markTouchedAndScroll(this.form, this.host.nativeElement)) return;  // หยุดถ้า invalid
+  // … บันทึก
+}
+```
 
 ---
 

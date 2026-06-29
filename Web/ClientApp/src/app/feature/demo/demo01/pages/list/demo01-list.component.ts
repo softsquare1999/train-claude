@@ -8,7 +8,8 @@ import { DialogModule } from 'primeng/dialog';
 import { Table, TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { MenuModule } from 'primeng/menu';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
+import { ConfirmationService, MenuItem } from 'primeng/api';
+import { AlertService } from '@app/shared/services/alert.service';
 import {
   ButtonActionDirective,
   CardComponent,
@@ -69,7 +70,7 @@ export class Demo01Component implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly demo01Service = inject(Demo01Service);
   private readonly attachmentService = inject(AttachmentService);
-  private readonly message = inject(MessageService);
+  private readonly alert = inject(AlertService);
   private readonly confirm = inject(ConfirmationService);
   private readonly loadRequest$ = new Subject<TableLazyLoadEvent>();
 
@@ -199,12 +200,7 @@ export class Demo01Component implements OnInit {
   }
 
   exportExcel(): void {
-    this.message.add({
-      severity: 'info',
-      summary: 'ส่งออก Excel',
-      detail: `ส่งออก ${this.tableData().length} รายการ (demo)`,
-      life: 3000,
-    });
+    this.alert.info('ส่งออก Excel', `ส่งออก ${this.tableData().length} รายการ (demo)`);
   }
 
   viewDetail(row: Demo01Row): void {
@@ -254,28 +250,24 @@ export class Demo01Component implements OnInit {
   }
 
   rowAction(action: string): void {
-    this.message.add({
-      severity: 'info',
-      summary: action,
-      detail: this.selectedRow ? `${action} — ${this.selectedRow.requestNo}` : action,
-      life: 3000,
-    });
+    this.alert.info(action, this.selectedRow ? `${action} — ${this.selectedRow.requestNo}` : undefined);
   }
 
   deleteRow(row: Demo01Row): void {
     this.confirm.confirm({
-      header: 'ยืนยันการลบ',
+      header: 'ยืนยันการลบข้อมูล',
       message: `ต้องการลบคำขอ "${row.requestNo}" ใช่หรือไม่?`,
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'ลบ',
+      acceptLabel: 'ยืนยัน',
       rejectLabel: 'ยกเลิก',
-      acceptButtonStyleClass: 'p-button-danger',
+      acceptIcon: 'pi pi-check',
+      rejectIcon: 'pi pi-times',
       accept: () => {
         this.demo01Service
           .delete(row.uuid)
           .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe(() => {
-            this.message.add({ severity: 'success', summary: 'สำเร็จ', detail: 'ลบข้อมูลแล้ว' });
+            this.alert.success('สำเร็จ', 'ลบข้อมูลแล้ว');
             this.load(this.lastEvent);
           });
       },

@@ -34,8 +34,8 @@ export class SparklineStatComponent {
   @Input() delta = '';
   @Input() up = true;
   @Input() spark: number[] = [];
-  @Input() color = '#003878';
-  @Input() fillColor = 'rgba(0, 56, 120, 0.10)';
+  @Input() color = '#1F3F8F';
+  @Input() fillColor = 'rgba(31, 63, 143, 0.10)';
 
   get data(): unknown {
     return {

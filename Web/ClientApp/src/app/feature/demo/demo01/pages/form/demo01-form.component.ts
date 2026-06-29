@@ -12,8 +12,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { Observable, finalize, forkJoin, of, switchMap } from 'rxjs';
+import { CanComponentDeactivate } from '@app/core/guard/unsaved-changes.guard';
 import { AttachmentItem, ButtonActionDirective, CardComponent, DatePickerComponent, ExistingAttachment, FileAttachmentComponent, SelectComponent, TextareaComponent, TextboxComponent, ToggleSwitchComponent, ToolbarComponent, markTouchedAndScroll, PageHeaderComponent } from '@app/shared/components';
 import { AttachmentService } from '@app/shared/services/attachment.service';
 import { revealBlobInTab } from '@app/shared/utils/file.util';
@@ -49,7 +50,7 @@ const DEMO_TMP_OWNER = 'DEMO_TMP';
 ],
   templateUrl: './demo01-form.component.html',
 })
-export class Demo01FormComponent implements OnInit {
+export class Demo01FormComponent implements OnInit, CanComponentDeactivate {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -57,6 +58,7 @@ export class Demo01FormComponent implements OnInit {
   private readonly attachmentService = inject(AttachmentService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly message = inject(MessageService);
+  private readonly confirm = inject(ConfirmationService);
 
   readonly mode = signal<FormMode>('add');
   readonly editingUuid = signal<string | null>(null);
@@ -208,6 +210,9 @@ export class Demo01FormComponent implements OnInit {
             summary: 'สำเร็จ',
             detail: isEdit ? 'อัปเดตข้อมูลแล้ว' : 'บันทึกข้อมูลแล้ว',
           });
+          // Saved successfully — clear the dirty state so leaving doesn't prompt.
+          this.form.markAsPristine();
+          this.removedAttachmentIds.set([]);
           void this.router.navigate(['/demo/demo01']);
         },
         error: () => {
@@ -236,5 +241,29 @@ export class Demo01FormComponent implements OnInit {
 
   cancel(): void {
     void this.router.navigate(['/demo/demo01']);
+  }
+
+  /** True when the user has edited the form or changed attachments without saving. */
+  private hasUnsavedChanges(): boolean {
+    return this.form.dirty || this.removedAttachmentIds().length > 0;
+  }
+
+  
+  canDeactivate(): boolean | Promise<boolean> {
+    if (this.isReadonly() || !this.hasUnsavedChanges()) return true;
+
+    return new Promise<boolean>((resolve) => {
+      this.confirm.confirm({
+        header: 'ออกจากหน้านี้?',
+        message: 'คุณมีข้อมูลที่ยังไม่ได้บันทึก หากออกจากหน้านี้ข้อมูลที่กรอกจะไม่ถูกบันทึก',
+        icon: 'pi pi-exclamation-triangle',
+        acceptLabel: 'ยืนยัน',
+        rejectLabel: 'ยกเลิก',
+        acceptIcon: 'pi pi-check',
+        rejectIcon: 'pi pi-times',
+        accept: () => resolve(true),
+        reject: () => resolve(false),
+      });
+    });
   }
 }

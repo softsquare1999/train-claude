@@ -2,13 +2,7 @@ import { Component, ChangeDetectionStrategy, Input, inject } from '@angular/core
 import { Router } from '@angular/router';
 import { FavoritesService } from '../../../core/navigation/favorites.service';
 
-/**
- * app-page-header — page header (text + favorite star)
- * - `title` header text
- * - `showFavorite` show the star button (UI only — favorite-saving logic added later)
- * - `showActions` hide/show the right-side button area (via <ng-content>)
- * - `spaced` add bottom spacing
- */
+
 @Component({
   selector: 'app-page-header',
   standalone: true,
@@ -29,11 +23,23 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
       gap: 10px;
       min-width: 0;
     }
+    .page-header__heading {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
     .page-header__title {
       margin: 0;
       font-size: 20px;        /* spec: Page Title 20px / Bold(700) / line-height 1.2 */
       font-weight: 700;
-      color: #003878;
+      color: var(--dad-primary);
+      line-height: 1.2;
+    }
+    .page-header__subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--dad-on-surface-variant);
       line-height: 1.2;
     }
     .page-header__favorite {
@@ -57,19 +63,22 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
   `],
   template: `
     <div class="page-header" [class.page-header--spaced]="spaced">
-      <div class="page-header__title-row">
-        <h1 class="page-header__title">{{ title }}</h1>
-        @if (showFavorite) {
-          <button
-            type="button"
-            class="page-header__favorite"
-            [class.page-header__favorite--on]="isFavorite"
-            [title]="isFavorite ? 'เอาออกจากรายการโปรด' : 'บันทึกรายการโปรด'"
-            aria-label="บันทึกรายการโปรด"
-            (click)="onFavoriteClick()">
-            <i class="pi" [class.pi-star-fill]="isFavorite" [class.pi-star]="!isFavorite" aria-hidden="true"></i>
-          </button>
-        }
+      <div class="page-header__heading">
+        <div class="page-header__title-row">
+          <h1 class="page-header__title">{{ title }}</h1>
+          @if (showFavorite) {
+            <button
+              type="button"
+              class="page-header__favorite"
+              [class.page-header__favorite--on]="isFavorite"
+              [title]="isFavorite ? 'เอาออกจากรายการโปรด' : 'บันทึกรายการโปรด'"
+              aria-label="บันทึกรายการโปรด"
+              (click)="onFavoriteClick()">
+              <i class="pi" [class.pi-star-fill]="isFavorite" [class.pi-star]="!isFavorite" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+        @if (subtitle) { <p class="page-header__subtitle">{{ subtitle }}</p> }
       </div>
       @if (showActions) {
         <div class="page-header__actions">
@@ -81,6 +90,8 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
 })
 export class PageHeaderComponent {
   @Input() title = '';
+  /** Optional muted line under the title */
+  @Input() subtitle = '';
   /** Show the favorite star button */
   @Input() showFavorite = false;
   /** Show the right-side button area */

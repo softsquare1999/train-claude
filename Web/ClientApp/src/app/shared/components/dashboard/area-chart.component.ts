@@ -31,8 +31,8 @@ export class AreaChartComponent {
   @Input() seriesLabel = '';
   @Input() labels: string[] = [];
   @Input() values: number[] = [];
-  @Input() color = '#003878';
-  @Input() fillColor = 'rgba(0, 56, 120, 0.12)';
+  @Input() color = '#1F3F8F';
+  @Input() fillColor = 'rgba(31, 63, 143, 0.12)';
 
   get data(): unknown {
     return {

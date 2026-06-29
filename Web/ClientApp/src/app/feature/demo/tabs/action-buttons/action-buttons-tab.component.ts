@@ -3,8 +3,9 @@ import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { SpeedDialModule } from 'primeng/speeddial';
 import { SplitButtonModule } from 'primeng/splitbutton';
-import { MessageService, MenuItem } from 'primeng/api';
+import { MenuItem } from 'primeng/api';
 import { CardComponent } from '../../../../shared/components/card/card.component';
+import { AlertService } from '@app/shared/services/alert.service';
 
 @Component({
   selector: 'app-demo-action-buttons-tab',
@@ -13,7 +14,7 @@ import { CardComponent } from '../../../../shared/components/card/card.component
   templateUrl: './action-buttons-tab.component.html',
 })
 export class DemoActionButtonsTabComponent {
-  private readonly messageService = inject(MessageService);
+  private readonly alert = inject(AlertService);
 
   speedDialItems: MenuItem[] = [
     { label: 'Add',    icon: 'pi pi-plus',    command: () => this.toast('success', 'เพิ่มแล้ว') },
@@ -28,7 +29,9 @@ export class DemoActionButtonsTabComponent {
     { label: 'Export', icon: 'pi pi-file-export', command: () => this.toast('info', 'Export') },
   ];
 
-  toast(severity: string, summary: string): void {
-    this.messageService.add({ severity, summary, life: 2000 });
+  toast(severity: 'success' | 'info' | 'warn', summary: string): void {
+    if (severity === 'success') this.alert.success(summary);
+    else if (severity === 'warn') this.alert.warning(summary);
+    else this.alert.info(summary);
   }
 }

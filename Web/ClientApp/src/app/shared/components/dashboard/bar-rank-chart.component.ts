@@ -23,7 +23,7 @@ export class BarRankChartComponent {
   @Input() title = '';
   @Input() labels: string[] = [];
   @Input() values: number[] = [];
-  @Input() color = '#003878';
+  @Input() color = '#1F3F8F';
 
   get data(): unknown {
     return {
