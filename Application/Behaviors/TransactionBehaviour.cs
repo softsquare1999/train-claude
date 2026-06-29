@@ -9,18 +9,23 @@ public class TransactionBehaviour<TRequest, TResponse>(DbContext dbContext)
 {
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken ct)
     {
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(ct);
-        try
+
+        var strategy = dbContext.Database.CreateExecutionStrategy();
+        return await strategy.ExecuteAsync(async () =>
         {
-            var response = await next();
-            await dbContext.SaveChangesAsync(ct);
-            await transaction.CommitAsync(ct);
-            return response;
-        }
-        catch
-        {
-            await transaction.RollbackAsync(ct);
-            throw;
-        }
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(ct);
+            try
+            {
+                var response = await next();
+                await dbContext.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
+                return response;
+            }
+            catch
+            {
+                await transaction.RollbackAsync(ct);
+                throw;
+            }
+        });
     }
 }

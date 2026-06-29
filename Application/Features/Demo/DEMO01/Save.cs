@@ -30,6 +30,7 @@ public class Save
         public async Task<Guid> Handle(Command request, CancellationToken cancellationToken)
         {
             logger.LogInformation("[Save] Start DEMO01 Mode: {Mode}, Title: {Title}", request.Mode, request.TitleTh);
+            logger.LogInformation("[Save] DEMO01 parameters => {@parameters}", request);
             try
             {
                 Guid resultId;
@@ -77,6 +78,8 @@ public class Save
                     resultId = entity.Uuid;
                 }
 
+
+                logger.LogInformation("[Save] DEMO01 saved successfully with Uuid: {Uuid}", resultId);
                 logger.LogInformation("[Save] End DEMO01 Uuid: {Uuid}", resultId);
                 return resultId;
             }

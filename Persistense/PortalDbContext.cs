@@ -5,6 +5,7 @@ using Application.Interfaces;
 using Dapper;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Persistense.Configurations;
 
 namespace Persistense;
@@ -32,22 +33,25 @@ public class PortalDbContext : DbContext, ICleanDbContext
         return connection;
     }
 
+    // ให้ Dapper enlist ใน transaction เดียวกับ EF (ถ้ามี transaction เปิดอยู่จาก TransactionBehaviour)
+    private IDbTransaction? CurrentDbTransaction => Database.CurrentTransaction?.GetDbTransaction();
+
     public async Task<IEnumerable<T>> QueryAsync<T>(string sql, object? param = null, CancellationToken ct = default)
     {
         var connection = await OpenConnectionAsync(ct);
-        return await connection.QueryAsync<T>(new CommandDefinition(sql, param, cancellationToken: ct));
+        return await connection.QueryAsync<T>(new CommandDefinition(sql, param, transaction: CurrentDbTransaction, cancellationToken: ct));
     }
 
     public async Task<T?> QueryFirstOrDefaultAsync<T>(string sql, object? param = null, CancellationToken ct = default)
     {
         var connection = await OpenConnectionAsync(ct);
-        return await connection.QueryFirstOrDefaultAsync<T>(new CommandDefinition(sql, param, cancellationToken: ct));
+        return await connection.QueryFirstOrDefaultAsync<T>(new CommandDefinition(sql, param, transaction: CurrentDbTransaction, cancellationToken: ct));
     }
 
     public async Task<int> ExecuteAsync(string sql, object? param = null, CancellationToken ct = default)
     {
         var connection = await OpenConnectionAsync(ct);
-        return await connection.ExecuteAsync(new CommandDefinition(sql, param, cancellationToken: ct));
+        return await connection.ExecuteAsync(new CommandDefinition(sql, param, transaction: CurrentDbTransaction, cancellationToken: ct));
     }
 
     public async Task<PageDto> GetPage(string sql, object param, RequestPageQuery page, CancellationToken ct = default)
@@ -69,7 +73,7 @@ public class PortalDbContext : DbContext, ICleanDbContext
 
         var connection = await OpenConnectionAsync(ct);
         var result = (await connection.QueryAsync<dynamic>(
-            new CommandDefinition(query.ToString(), param, cancellationToken: ct))).ToList();
+            new CommandDefinition(query.ToString(), param, transaction: CurrentDbTransaction, cancellationToken: ct))).ToList();
 
         return new PageDto
         {
