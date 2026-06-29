@@ -84,11 +84,14 @@ app.UseAuthorization();
 app.UseEndpoints(endpoints => endpoints.MapControllers());
 
 // --- 6. SPA (Angular) Configuration ---
-if (app.Environment.IsDevelopment())
+app.UseSpa(spa =>
 {
     spa.Options.SourcePath = "ClientApp";
+
     if (app.Environment.IsDevelopment())
+    {
         spa.UseProxyToSpaDevelopmentServer("http://localhost:4200");
+    }
 });
 
 app.Run();
