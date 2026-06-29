@@ -107,7 +107,7 @@ export class DemoMasterComponent implements OnInit {
         switchMap((event) => {
           this.loading.set(true);
           return this.demoMasterService.list(this.toListParams(event)).pipe(
-            timeout(1000),
+            timeout(15000),
             catchError(() => of({ rows: [], count: 0 })),
             finalize(() => this.loading.set(false)),
           );
