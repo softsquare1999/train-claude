@@ -94,4 +94,17 @@ app.UseSpa(spa =>
     }
 });
 
+app.MapGet("/health", async (PortalDbContext dbContext, CancellationToken ct) =>
+{
+    try
+    {
+        var canConnect = await dbContext.Database.CanConnectAsync(ct);
+        return Results.Ok(new { status = canConnect ? "Healthy" : "Unhealthy", database = canConnect });
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(detail: ex.Message, statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
 app.Run();

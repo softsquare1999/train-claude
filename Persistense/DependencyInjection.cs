@@ -12,19 +12,31 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPersistense(this IServiceCollection services, IConfiguration configuration)
     {
-        // ลงทะเบียน Dapper handler ให้รองรับ DateOnly (ครอบคลุม DateOnly? อัตโนมัติ)
         SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
 
         var useInMemory = configuration.GetValue<bool>("UseInMemoryDb");
+        var connectionString = configuration.GetConnectionString("SQL");
+
+        if (!useInMemory && string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException("Connection string 'ConnectionStrings:SQL' is required when UseInMemoryDb is false.");
+        }
 
         services.AddScoped<AuditingInterceptor>();
 
         services.AddDbContext<PortalDbContext>((sp, options) =>
         {
             if (useInMemory)
+            {
                 options.UseInMemoryDatabase("dad-rental-portal-dev");
+            }
             else
-                options.UseNpgsql(configuration.GetConnectionString("SQL"));
+            {
+                options.UseNpgsql(connectionString, npgsqlOptions =>
+                {
+                    npgsqlOptions.EnableRetryOnFailure(3, TimeSpan.FromSeconds(5), null);
+                });
+            }
 
             options.AddInterceptors(sp.GetRequiredService<AuditingInterceptor>());
         });

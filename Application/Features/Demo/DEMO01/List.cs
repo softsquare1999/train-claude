@@ -48,7 +48,7 @@ public class List
                         dt.updated_date    AS ""updatedDate""
                     FROM demo_tmp dt
                     WHERE (@ServiceType  IS NULL OR dt.service_type = @ServiceType)
-                      AND (@RequestNo    IS NULL OR dt.request_no ILIKE '%' || @RequestNo || '%')
+                      AND (@RequestNo    IS NULL OR dt.request_no ILIKE @RequestNoPattern)
                       AND (CAST(@RequestDate AS date) IS NULL OR dt.request_date = CAST(@RequestDate AS date))
                       AND (@RefRequestNo IS NULL OR dt.ref_request_no = @RefRequestNo)
                       AND (@RequestStatus IS NULL OR dt.request_status = @RequestStatus)
@@ -57,10 +57,15 @@ public class List
 
                 request.Sort = sort;
 
+                var requestNoPattern = string.IsNullOrWhiteSpace(request.RequestNo)
+                    ? null
+                    : $"%{request.RequestNo.Trim()}%";
+
                 var parameter = new
                 {
                     request.ServiceType,
                     request.RequestNo,
+                    RequestNoPattern = requestNoPattern,
                     request.RequestDate,
                     request.RefRequestNo,
                     request.RequestStatus,
