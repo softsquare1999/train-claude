@@ -34,3 +34,4 @@ export { SelectButtonComponent } from './selectbutton/selectbutton.component';
 export { DatePickerComponent } from './datepicker/datepicker.component';
 export { FileUploadComponent } from './fileupload/fileupload.component';
 export { FileAttachmentComponent } from './file-attachment/file-attachment.component';
+export type { AttachmentItem, ExistingAttachment } from './file-attachment/file-attachment.component';

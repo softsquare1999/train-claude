@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '@env/environment';
 import { normalizeApiUrl, joinUrl } from '@app/shared/utils/url.util';
+import { ApiResponse } from '@app/shared/models/api-response.model';
 import {
   ComboItem,
   DemoMasterApiListRow,
@@ -22,47 +23,51 @@ export class DemoMasterService {
   private readonly baseUrl = joinUrl(apiPrefix, 'Demo01');
   private readonly commonUrl = joinUrl(apiPrefix, 'Common');
 
+  // GET /api/Demo01 — paged list
   list(params: DemoMasterListParams): Observable<PageResult<DemoMasterRow>> {
     return this.http
-      .get<PageResult<DemoMasterApiListRow>>(`${this.baseUrl}/find-demo-tmp-get`, {
+      .get<ApiResponse<PageResult<DemoMasterApiListRow>>>(this.baseUrl, {
         params: this.toListHttpParams(params),
       })
       .pipe(
         map((res) => {
-          const raw = res as PageResult<DemoMasterApiListRow> & {
-            Rows?: DemoMasterApiListRow[];
-            Count?: number;
-          };
-          const rows = raw.rows ?? raw.Rows ?? [];
-          const count = raw.count ?? raw.Count ?? 0;
-          return {
-            count,
-            rows: rows.map(mapDemoMasterRow),
-          };
+          const page = res.data;
+          const rows = page?.rows ?? [];
+          const count = page?.count ?? 0;
+          return { count, rows: rows.map(mapDemoMasterRow) };
         }),
       );
   }
 
+  // GET /api/Demo01/{uuid}
   getByUuid(uuid: string): Observable<DemoMasterDetail> {
-    return this.http.get<DemoMasterDetail>(`${this.baseUrl}/find-demo-tmp-by-id-get`, {
-      params: new HttpParams().set('uuid', uuid),
-    });
+    return this.http
+      .get<ApiResponse<DemoMasterDetail>>(`${this.baseUrl}/${uuid}`)
+      .pipe(map((res) => res.data));
   }
 
-  save(payload: DemoMasterSavePayload): Observable<string> {
-    return this.http.post<string>(`${this.baseUrl}/save`, payload);
+  // POST /api/Demo01 (create) or PUT /api/Demo01/{uuid} (update). Returns the record's bigint id.
+  save(payload: DemoMasterSavePayload): Observable<number> {
+    const request$ =
+      payload.mode === 'update' && payload.uuid
+        ? this.http.put<ApiResponse<number>>(`${this.baseUrl}/${payload.uuid}`, payload)
+        : this.http.post<ApiResponse<number>>(this.baseUrl, payload);
+    return request$.pipe(map((res) => res.data));
   }
 
+  // DELETE /api/Demo01/{uuid}
   delete(uuid: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/delete-demo-tmp-by-id-get`, {
-      params: new HttpParams().set('uuid', uuid),
-    });
+    return this.http
+      .delete<ApiResponse<unknown>>(`${this.baseUrl}/${uuid}`)
+      .pipe(map(() => void 0));
   }
 
   combobox(type: string): Observable<ComboItem[]> {
-    return this.http.get<ComboItem[]>(`${this.commonUrl}/combobox-get`, {
-      params: new HttpParams().set('type', type),
-    });
+    return this.http
+      .get<ApiResponse<ComboItem[]>>(`${this.commonUrl}/combobox-get`, {
+        params: new HttpParams().set('type', type),
+      })
+      .pipe(map((res) => res.data));
   }
 
   private toListHttpParams(p: DemoMasterListParams): HttpParams {

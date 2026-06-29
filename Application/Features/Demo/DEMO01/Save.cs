@@ -9,7 +9,7 @@ namespace Application.Features.Demo.DEMO01;
 
 public class Save
 {
-    public class Command : ICommand<Guid>
+    public class Command : ICommand<long>
     {
         public Guid? Uuid { get; set; }
         public string? RequestNo { get; set; }
@@ -25,15 +25,15 @@ public class Save
         public string? Mode { get; set; }
     }
 
-    public class Handler(ICleanDbContext context, ILogger<Handler> logger) : IRequestHandler<Command, Guid>
+    public class Handler(ICleanDbContext context, ILogger<Handler> logger) : IRequestHandler<Command, long>
     {
-        public async Task<Guid> Handle(Command request, CancellationToken cancellationToken)
+        public async Task<long> Handle(Command request, CancellationToken cancellationToken)
         {
             logger.LogInformation("[Save] Start DEMO01 Mode: {Mode}, Title: {Title}", request.Mode, request.TitleTh);
             logger.LogInformation("[Save] DEMO01 parameters => {@parameters}", request);
             try
             {
-                Guid resultId;
+                long resultId;
 
                 if (string.Equals(request.Mode, "update", StringComparison.OrdinalIgnoreCase))
                 {
@@ -53,7 +53,7 @@ public class Save
 
                     context.Entry(entity).State = EntityState.Modified;
                     await context.SaveChangesAsync(cancellationToken);
-                    resultId = entity.Uuid;
+                    resultId = entity.Id;
                 }
                 else
                 {
@@ -75,12 +75,12 @@ public class Save
 
                     context.Set<DemoTmp>().Add(entity);
                     await context.SaveChangesAsync(cancellationToken);
-                    resultId = entity.Uuid;
+                    resultId = entity.Id;
                 }
 
 
-                logger.LogInformation("[Save] DEMO01 saved successfully with Uuid: {Uuid}", resultId);
-                logger.LogInformation("[Save] End DEMO01 Uuid: {Uuid}", resultId);
+                logger.LogInformation("[Save] DEMO01 saved successfully with Id: {Id}", resultId);
+                logger.LogInformation("[Save] End DEMO01 Id: {Id}", resultId);
                 return resultId;
             }
             catch (NotFoundException) { throw; }
