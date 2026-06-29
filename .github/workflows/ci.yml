@@ -40,7 +40,8 @@ jobs:
             TAG=$TAG
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
-            docker compose up -d webspa
+            docker compose up -d webspa &&
+            docker image prune -f
           "
 
   build-backend:
@@ -80,4 +81,5 @@ jobs:
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
             docker compose up -d api
+            docker image prune -f
           "
