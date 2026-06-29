@@ -1,9 +1,9 @@
+<app-toolbar backPath="/demo/demo01" backLabel="ย้อนกลับ" [showFavorite]="true">
+  @if (!isReadonly()) {
+    <p-button appAction="save" [label]="saveLabel" [loading]="saving()" (onClick)="save()" />
+  }
+</app-toolbar>
 <form [formGroup]="form" class="flex flex-col">
-  <app-toolbar backPath="/demo/master" backLabel="ย้อนกลับ" [showFavorite]="true">
-    @if (!isReadonly()) {
-      <p-button appAction="save" [label]="saveLabel" [loading]="saving()" (onClick)="save()" />
-    }
-  </app-toolbar>
 
 <app-page-header title="คำขอรับบริการหรือคำร้องต่างๆ" [showActions]="false" [showFavorite]="false" />
 

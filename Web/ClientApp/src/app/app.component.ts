@@ -15,7 +15,7 @@ import { DadLoadingOverlayComponent } from './shared/components/loading/dad-load
   template: `
     <app-dad-loading-overlay />
     <p-toast position="top-right" />
-    <p-confirmDialog />
+    <p-confirmDialog [draggable]="false" />
     <router-outlet />
   `
 })

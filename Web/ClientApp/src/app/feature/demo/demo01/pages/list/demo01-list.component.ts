@@ -8,7 +8,8 @@ import { DialogModule } from 'primeng/dialog';
 import { Table, TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { MenuModule } from 'primeng/menu';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
+import { ConfirmationService, MenuItem } from 'primeng/api';
+import { AlertService } from '@app/shared/services/alert.service';
 import {
   ButtonActionDirective,
   CardComponent,
@@ -24,15 +25,15 @@ import {
 import { AttachmentService } from '@app/shared/services/attachment.service';
 import { revealBlobInTab } from '@app/shared/utils/file.util';
 import {
-  DEMO_MASTER_FONT_PREVIEW_SAMPLE,
-  DEMO_MASTER_SERVICE_TYPES,
-  DEMO_MASTER_STATUSES,
-  DemoMasterListParams,
-  DemoMasterRow,
-  DemoMasterSearchForm,
+  DEMO01_FONT_PREVIEW_SAMPLE,
+  DEMO01_SERVICE_TYPES,
+  DEMO01_STATUSES,
+  Demo01ListParams,
+  Demo01Row,
+  Demo01SearchForm,
   toApiDate,
-} from '../../models/demo-master.model';
-import { DemoMasterService } from '../../services/demo-master.service';
+} from '../../models/demo01.model';
+import { Demo01Service } from '../../services/demo01.service';
 
 const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', 'requestStatus']);
 
@@ -40,7 +41,7 @@ const SORTABLE = new Set(['requestNo', 'serviceType', 'requestDate', 'active', '
 const DEMO_TMP_OWNER = 'DEMO_TMP';
 
 @Component({
-  selector: 'app-demo-master',
+  selector: 'app-demo01',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
@@ -61,37 +62,37 @@ const DEMO_TMP_OWNER = 'DEMO_TMP';
     TextboxComponent,
     NoDataComponent,
   ],
-  templateUrl: './demo-master.component.html',
+  templateUrl: './demo01-list.component.html',
 })
-export class DemoMasterComponent implements OnInit {
+export class Demo01Component implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly demoMasterService = inject(DemoMasterService);
+  private readonly demo01Service = inject(Demo01Service);
   private readonly attachmentService = inject(AttachmentService);
-  private readonly message = inject(MessageService);
+  private readonly alert = inject(AlertService);
   private readonly confirm = inject(ConfirmationService);
   private readonly loadRequest$ = new Subject<TableLazyLoadEvent>();
 
   @ViewChild('dt') private table?: Table;
 
   searchForm!: FormGroup;
-  readonly tableData = signal<DemoMasterRow[]>([]);
+  readonly tableData = signal<Demo01Row[]>([]);
   readonly totalRecords = signal(0);
   readonly loading = signal(false);
   readonly pageSize = 10;
   readonly tableColCount = 7;
   private lastEvent: TableLazyLoadEvent = { first: 0, rows: 10 };
 
-  selectedRow?: DemoMasterRow;
+  selectedRow?: Demo01Row;
   readonly rowMenuItems: MenuItem[] = [
     { label: 'ดูประวัติ', icon: 'pi pi-history', command: () => this.rowAction('ดูประวัติ') },
     { label: 'พิมพ์เอกสาร', icon: 'pi pi-print', command: () => this.rowAction('พิมพ์เอกสาร') },
     { label: 'ดาวน์โหลด', icon: 'pi pi-download', command: () => this.rowAction('ดาวน์โหลด') },
   ];
 
-  readonly serviceTypeOptions = DEMO_MASTER_SERVICE_TYPES;
-  readonly statusOptions = DEMO_MASTER_STATUSES;
+  readonly serviceTypeOptions = DEMO01_SERVICE_TYPES;
+  readonly statusOptions = DEMO01_STATUSES;
   readonly refRequestOptions = signal<{ label: string; value: string | null }[]>([
     { label: 'ทั้งหมด', value: null },
   ]);
@@ -111,7 +112,7 @@ export class DemoMasterComponent implements OnInit {
       .pipe(
         switchMap((event) => {
           this.loading.set(true);
-          return this.demoMasterService.list(this.toListParams(event)).pipe(
+          return this.demo01Service.list(this.toListParams(event)).pipe(
             timeout(15000),
             catchError(() => of({ rows: [], count: 0 })),
             finalize(() => this.loading.set(false)),
@@ -126,7 +127,7 @@ export class DemoMasterComponent implements OnInit {
   }
 
   private loadRefRequestOptions(): void {
-    this.demoMasterService
+    this.demo01Service
       .combobox('requestno')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((items) => {
@@ -138,14 +139,14 @@ export class DemoMasterComponent implements OnInit {
   }
 
   buildForm(): void {
-    this.searchForm = this.fb.group<DemoMasterSearchForm>({
+    this.searchForm = this.fb.group<Demo01SearchForm>({
       serviceType: null,
       requestDate: null,
       requestNo: '',
       refRequestNo: null,
       requestStatus: null,
       refNo: null,
-      fontPreview: DEMO_MASTER_FONT_PREVIEW_SAMPLE,
+      fontPreview: DEMO01_FONT_PREVIEW_SAMPLE,
     });
   }
 
@@ -154,11 +155,11 @@ export class DemoMasterComponent implements OnInit {
     this.loadRequest$.next(event);
   }
 
-  private toListParams(event: TableLazyLoadEvent): DemoMasterListParams {
+  private toListParams(event: TableLazyLoadEvent): Demo01ListParams {
     const first = event.first ?? 0;
     const rows = event.rows ?? this.pageSize;
     const page = Math.floor(first / rows);
-    const criteria = this.searchForm.getRawValue() as DemoMasterSearchForm;
+    const criteria = this.searchForm.getRawValue() as Demo01SearchForm;
 
     const sortField = Array.isArray(event.sortField) ? event.sortField[0] : event.sortField;
     const sort = sortField && SORTABLE.has(sortField)
@@ -189,34 +190,29 @@ export class DemoMasterComponent implements OnInit {
       requestDate: null,
       refRequestNo: null,
       requestStatus: null,
-      fontPreview: DEMO_MASTER_FONT_PREVIEW_SAMPLE,
+      fontPreview: DEMO01_FONT_PREVIEW_SAMPLE,
     });
     this.search();
   }
 
   addRow(): void {
-    this.router.navigate(['/demo/master/form']);
+    this.router.navigate(['/demo/demo01/detail']);
   }
 
   exportExcel(): void {
-    this.message.add({
-      severity: 'info',
-      summary: 'ส่งออก Excel',
-      detail: `ส่งออก ${this.tableData().length} รายการ (demo)`,
-      life: 3000,
-    });
+    this.alert.info('ส่งออก Excel', `ส่งออก ${this.tableData().length} รายการ (demo)`);
   }
 
-  viewDetail(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid, view: true } });
+  viewDetail(row: Demo01Row): void {
+    this.router.navigate(['/demo/demo01/detail'], { state: { uuid: row.uuid, view: true } });
   }
 
-  editRow(row: DemoMasterRow): void {
-    this.router.navigate(['/demo/master/form'], { state: { uuid: row.uuid } });
+  editRow(row: Demo01Row): void {
+    this.router.navigate(['/demo/demo01/detail'], { state: { uuid: row.uuid } });
   }
 
   // ── Attachment dialog (read-only view) ──
-  attachDocument(row: DemoMasterRow): void {
+  attachDocument(row: Demo01Row): void {
     this.attachFiles = [];
     this.attachDialogVisible = true;
 
@@ -254,28 +250,24 @@ export class DemoMasterComponent implements OnInit {
   }
 
   rowAction(action: string): void {
-    this.message.add({
-      severity: 'info',
-      summary: action,
-      detail: this.selectedRow ? `${action} — ${this.selectedRow.requestNo}` : action,
-      life: 3000,
-    });
+    this.alert.info(action, this.selectedRow ? `${action} — ${this.selectedRow.requestNo}` : undefined);
   }
 
-  deleteRow(row: DemoMasterRow): void {
+  deleteRow(row: Demo01Row): void {
     this.confirm.confirm({
-      header: 'ยืนยันการลบ',
+      header: 'ยืนยันการลบข้อมูล',
       message: `ต้องการลบคำขอ "${row.requestNo}" ใช่หรือไม่?`,
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'ลบ',
+      acceptLabel: 'ยืนยัน',
       rejectLabel: 'ยกเลิก',
-      acceptButtonStyleClass: 'p-button-danger',
+      acceptIcon: 'pi pi-check',
+      rejectIcon: 'pi pi-times',
       accept: () => {
-        this.demoMasterService
+        this.demo01Service
           .delete(row.uuid)
           .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe(() => {
-            this.message.add({ severity: 'success', summary: 'สำเร็จ', detail: 'ลบข้อมูลแล้ว' });
+            this.alert.success('สำเร็จ', 'ลบข้อมูลแล้ว');
             this.load(this.lastEvent);
           });
       },

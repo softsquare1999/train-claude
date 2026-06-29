@@ -12,13 +12,13 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
   imports: [CommonModule, ButtonModule],
   styles: [`
     :host {
+      /* Pinned full-width bar above the page scroll region (see
+         .dad-shell__main:has(app-toolbar) in styles.scss). The content below scrolls,
+         so the scrollbar starts under this bar instead of running alongside it. */
       display: block;
-      position: sticky;
-      top: var(--dad-toolbar-top, 0);
+      flex: 0 0 auto;
       z-index: var(--z-toolbar);
-      margin-left: calc(-1 * var(--dad-content-pad, 0px));
-      margin-right: calc(-1 * var(--dad-content-pad, 0px));
-      margin-top: calc(-1 * var(--dad-content-top, 16px));
+      box-sizing: border-box;
     }
     .toolbar {
       display: flex;
@@ -29,12 +29,11 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
       border-bottom: 1px solid #dce4ea;
       box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.08);
       padding: 10px var(--dad-content-pad, 24px);
-      margin-bottom: 16px;
+      min-width: 0;
     }
-    /* Page title now lives in this single sticky bar (was a separate page-header). */
     .toolbar__title {
       margin: 0;
-      font-size: 20px;        /* spec: Page Title 20px / Bold(700) / line-height 1.2 */
+      font-size: 20px;        
       font-weight: 700;
       line-height: 1.2;
       color: #003878;
@@ -48,12 +47,12 @@ import { FavoritesService } from '../../../core/navigation/favorites.service';
       background: transparent;
       padding: 4px;
       line-height: 1;
-      color: #94a3b8;         /* spec: Favorite default */
+      color: #94a3b8;         
       cursor: pointer;
       flex-shrink: 0;
     }
     .toolbar__fav:hover,
-    .toolbar__fav--on { color: #ffd700; }   /* spec: Favorite active */
+    .toolbar__fav--on { color: #ffd700; }   
     .toolbar__fav i { font-size: 20px; }
     .spacer { flex: 1; }
   `],
@@ -87,11 +86,8 @@ export class ToolbarComponent {
   @Input() backLabel = '';
   @Input() backIcon = 'pi pi-undo';
   @Input() showBack = true;
-  /** Page title shown in the sticky bar */
   @Input() title = '';
-  /** Show the favorite star next to the title */
   @Input() showFavorite = false;
-  /** Override the favorite key (defaults to the current route) */
   @Input() favoriteKey = '';
 
   private readonly router = inject(Router);

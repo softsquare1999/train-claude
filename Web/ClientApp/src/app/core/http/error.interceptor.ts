@@ -1,18 +1,13 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
-import { MessageService } from 'primeng/api';
+import { AlertService } from '@app/shared/services/alert.service';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
-  const messageService = inject(MessageService);
+  const alert = inject(AlertService);
   return next(req).pipe(
     catchError(error => {
-      messageService.add({
-        severity: 'error',
-        summary: 'ข้อผิดพลาด',
-        detail: error?.error?.message ?? error?.message ?? 'เกิดข้อผิดพลาด',
-        life: 5000,
-      });
+      alert.error('ข้อผิดพลาด', error?.error?.message ?? error?.message ?? 'เกิดข้อผิดพลาด');
       return throwError(() => error);
     })
   );

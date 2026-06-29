@@ -44,7 +44,7 @@ export class HeatmapComponent {
   @Input() dayLabels: string[] = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
   /** Each inner array is one week's 7 day values */
   @Input() weeks: number[][] = [];
-  @Input() color = '#003878';
+  @Input() color = '#1F3F8F';
   @Input() max = 0;
 
   readonly legendSteps = [0.15, 0.4, 0.65, 1];

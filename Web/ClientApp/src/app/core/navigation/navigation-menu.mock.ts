@@ -12,7 +12,7 @@ export const NAVIGATION_MENU_MOCK: NavigationMenuRecord[] = [
   // ── Sidebar — Demo (standard component playground) ──
   { menuCode: 'SIDE_DEMO',    menuName: 'Demo',                sortOrder: 1, active: true, displayZone: 'SIDE', menuIcon: 'pi pi-palette' },
   { menuCode: 'SIDE_DEMO_00', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO - Component',     routePath: '/demo',        sortOrder: 1, active: true, displayZone: 'SIDE' },
-  { menuCode: 'SIDE_DEMO_01', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO - Master Data',   routePath: '/demo/master', sortOrder: 2, active: true, displayZone: 'SIDE' },
+  { menuCode: 'SIDE_DEMO_01', parentMenuCode: 'SIDE_DEMO', menuName: 'DEMO - Master Data',   routePath: '/demo/demo01', sortOrder: 2, active: true, displayZone: 'SIDE' },
 
   // ── Sidebar — Dashboard (EREDH01) ──
   { menuCode: 'EREDH01',      menuName: 'Dashboard',           routePath: '/dh/eredh01',    sortOrder: 10, active: true, displayZone: 'SIDE', menuIcon: 'pi pi-chart-bar' },

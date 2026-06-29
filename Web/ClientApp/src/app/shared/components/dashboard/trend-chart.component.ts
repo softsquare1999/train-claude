@@ -35,8 +35,8 @@ export class TrendChartComponent {
   @Input() barLabel = 'จำนวนรายการใบจองใหม่';
   @Input() lineLabel = 'อัตราการใช้พื้นที่จริง (%)';
   /** Bar color / line color */
-  @Input() barColor = '#003878';
-  @Input() lineColor = '#e5b800';
+  @Input() barColor = '#1F3F8F';
+  @Input() lineColor = '#F4C542';
 
   get data(): unknown {
     return {
@@ -106,7 +106,7 @@ export class TrendChartComponent {
           grid: { drawOnChartArea: false },
           ticks: {
             font: { family: 'Sarabun', size: 11 },
-            color: '#c0ac33',
+            color: '#F4C542',
             callback: (v: number) => v + '%',
           },
         },

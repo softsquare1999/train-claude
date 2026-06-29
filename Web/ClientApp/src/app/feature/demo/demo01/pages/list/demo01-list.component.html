@@ -21,7 +21,7 @@
 
           
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg">
 
           <div class="flex justify-end">
             <p-button type="submit" label="ค้นหา" icon="pi pi-search" />
@@ -43,23 +43,23 @@
       [rows]="pageSize" [totalRecords]="totalRecords()">
       <ng-template pTemplate="header">
         <tr>
-          <th pSortableColumn="requestNo" class="w-[160px] text-center">เลขที่คำขอ
+          <th pSortableColumn="requestNo" class="text-center">เลขที่คำขอ
             <p-sortIcon field="requestNo" />
           </th>
           <th pSortableColumn="serviceType" class="text-center">ประเภทบริการ
             <p-sortIcon field="serviceType" />
           </th>
-          <th pSortableColumn="requestDate" class="w-[220px] text-center">วันที่แจ้งคำขอรับบริการ
+          <th pSortableColumn="requestDate" class="text-center">วันที่แจ้งคำขอรับบริการ
             <p-sortIcon field="requestDate" />
           </th>
-          <th pSortableColumn="active" class="w-[100px] text-center">สถานะ
+          <th pSortableColumn="active" class="text-center">สถานะ
             <p-sortIcon field="active" />
           </th>
-          <th pSortableColumn="requestStatus" class="w-[180px] text-center">สถานะคำขอ
+          <th pSortableColumn="requestStatus" class="text-center">สถานะคำขอ
             <p-sortIcon field="requestStatus" />
           </th>
-          <th class="w-[150px] text-center">แนบเอกสาร</th>
-          <th class="w-[180px] text-center">จัดการ</th>
+          <th class="text-center">แนบเอกสาร</th>
+          <th class="text-center">จัดการ</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">

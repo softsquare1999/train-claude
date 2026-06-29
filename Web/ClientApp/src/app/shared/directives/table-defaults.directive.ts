@@ -6,16 +6,19 @@ import {
   TABLE_ROWS_OPTIONS,
 } from '../constants/table.constants';
 
-/**
- * appTable — standard defaults for p-table:
- *   rows = 10, rowsPerPageOptions, showCurrentPageReport, pageLinks = 5
- */
+interface TableSortEvent {
+  originalEvent?: Event;
+  field?: string;
+}
+
 @Directive({
   selector: 'p-table[appTable]',
   standalone: true,
 })
 export class TableDefaultsDirective implements OnInit {
   private readonly table = inject(Table);
+
+  private originalOrder: unknown[] | null = null;
 
   ngOnInit(): void {
     try {
@@ -28,8 +31,57 @@ export class TableDefaultsDirective implements OnInit {
       this.table.styleClass = this.table.styleClass
         ? `${this.table.styleClass} ${frameClass}`.trim()
         : frameClass;
+      this.installThreeStateSort();
     } catch (error) {
       console.error('TableDefaultsDirective.ngOnInit failed', error);
+    }
+  }
+
+ 
+  private installThreeStateSort(): void {
+    const table = this.table;
+    const nativeSort = table.sort.bind(table);
+
+    table.sort = (event: TableSortEvent): void => {
+      if (this.originalOrder === null && Array.isArray(table.value)) {
+        this.originalOrder = [...table.value];
+      }
+
+      const isThirdClick =
+        table.sortMode === 'single' &&
+        !!event.field &&
+        table.sortField === event.field &&
+        table.sortOrder === -1;
+
+      if (isThirdClick) {
+        this.clearSort();
+        return;
+      }
+
+      nativeSort(event);
+    };
+  }
+
+  private clearSort(): void {
+    const table = this.table;
+
+    table.sortField = null;
+    table.sortOrder = table.defaultSortOrder;
+    table.multiSortMeta = null;
+
+    if (table.resetPageOnSort) {
+      table.first = 0;
+      table.firstChange.emit(table.first);
+    }
+
+    table.tableService.onSort(null);
+    table.onSort.emit({ field: null, order: table.defaultSortOrder });
+
+    if (table.lazy) {
+      table.onLazyLoad.emit(table.createLazyLoadMetadata());
+    } else if (this.originalOrder) {
+      table.value = [...this.originalOrder];
+      table.tableService.onValueChange(table.value);
     }
   }
 }

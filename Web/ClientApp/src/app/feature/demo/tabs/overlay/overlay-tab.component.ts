@@ -36,4 +36,19 @@ export class DemoOverlayTabComponent {
       accept: () => this.toast('success', 'ลบแล้ว'),
     });
   }
+
+  // Confirm before leaving a page with unsaved changes (same dialog used by the
+  // unsaved-changes CanDeactivate guard on form pages).
+  showLeaveConfirm(): void {
+    this.confirmService.confirm({
+      header: 'ออกจากหน้านี้?',
+      message: 'คุณมีข้อมูลที่ยังไม่ได้บันทึก หากออกจากหน้านี้ข้อมูลที่กรอกจะไม่ถูกบันทึก',
+      icon: 'pi pi-exclamation-triangle',
+      acceptLabel: 'ยืนยัน',
+      rejectLabel: 'ยกเลิก',
+      acceptIcon: 'pi pi-check',
+      rejectIcon: 'pi pi-times',
+      accept: () => this.toast('success', 'ออกจากหน้าแล้ว'),
+    });
+  }
 }

@@ -12,26 +12,26 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { Observable, finalize, forkJoin, of, switchMap } from 'rxjs';
+import { CanComponentDeactivate } from '@app/core/guard/unsaved-changes.guard';
 import { AttachmentItem, ButtonActionDirective, CardComponent, DatePickerComponent, ExistingAttachment, FileAttachmentComponent, SelectComponent, TextareaComponent, TextboxComponent, ToggleSwitchComponent, ToolbarComponent, markTouchedAndScroll, PageHeaderComponent } from '@app/shared/components';
 import { AttachmentService } from '@app/shared/services/attachment.service';
 import { revealBlobInTab } from '@app/shared/utils/file.util';
 import {
-  DEMO_MASTER_SERVICE_TYPES,
-  DEMO_MASTER_STATUSES,
+  DEMO01_SERVICE_TYPES,
+  DEMO01_STATUSES,
   parseApiDate,
   toApiDate,
-} from '../../models/demo-master.model';
-import { DemoMasterService } from '../../services/demo-master.service';
+} from '../../models/demo01.model';
+import { Demo01Service } from '../../services/demo01.service';
 
 type FormMode = 'add' | 'edit';
 
-// Attachment owner discriminator for this page (matches backend OwnerTypes.DemoTmp).
 const DEMO_TMP_OWNER = 'DEMO_TMP';
 
 @Component({
-  selector: 'app-demo-master-form',
+  selector: 'app-demo01-form',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
@@ -48,16 +48,17 @@ const DEMO_TMP_OWNER = 'DEMO_TMP';
     ButtonActionDirective,
     PageHeaderComponent
 ],
-  templateUrl: './demo-master-form.component.html',
+  templateUrl: './demo01-form.component.html',
 })
-export class DemoMasterFormComponent implements OnInit {
+export class Demo01FormComponent implements OnInit, CanComponentDeactivate {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly demoMasterService = inject(DemoMasterService);
+  private readonly demo01Service = inject(Demo01Service);
   private readonly attachmentService = inject(AttachmentService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly message = inject(MessageService);
+  private readonly confirm = inject(ConfirmationService);
 
   readonly mode = signal<FormMode>('add');
   readonly editingUuid = signal<string | null>(null);
@@ -71,9 +72,9 @@ export class DemoMasterFormComponent implements OnInit {
   // Server attachment ids the user removed while editing — deleted on save.
   private readonly removedAttachmentIds = signal<number[]>([]);
 
-  readonly serviceTypeOptions = DEMO_MASTER_SERVICE_TYPES.filter((o) => o.value !== null);
+  readonly serviceTypeOptions = DEMO01_SERVICE_TYPES.filter((o) => o.value !== null);
   readonly refRequestOptions = signal<{ label: string; value: string | null }[]>([]);
-  readonly statusOptions = DEMO_MASTER_STATUSES.filter((o) => o.value !== null);
+  readonly statusOptions = DEMO01_STATUSES.filter((o) => o.value !== null);
 
   readonly headerTitle = computed(() => {
     if (this.isReadonly()) return 'ดูรายละเอียดคำขอรับบริการ';
@@ -101,7 +102,7 @@ export class DemoMasterFormComponent implements OnInit {
   }
 
   private loadRefRequestOptions(): void {
-    this.demoMasterService
+    this.demo01Service
       .combobox('requestno')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((items) => {
@@ -121,7 +122,7 @@ export class DemoMasterFormComponent implements OnInit {
     this.mode.set('edit');
     this.editingUuid.set(uuid);
 
-    this.demoMasterService
+    this.demo01Service
       .getByUuid(uuid)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((detail) => {
@@ -181,7 +182,7 @@ export class DemoMasterFormComponent implements OnInit {
     const isEdit = this.mode() === 'edit';
     this.saving.set(true);
 
-    this.demoMasterService
+    this.demo01Service
       .save({
         uuid: this.editingUuid() ?? undefined,
         requestNo: v.requestNo || null,
@@ -209,7 +210,10 @@ export class DemoMasterFormComponent implements OnInit {
             summary: 'สำเร็จ',
             detail: isEdit ? 'อัปเดตข้อมูลแล้ว' : 'บันทึกข้อมูลแล้ว',
           });
-          void this.router.navigate(['/demo/master']);
+          // Saved successfully — clear the dirty state so leaving doesn't prompt.
+          this.form.markAsPristine();
+          this.removedAttachmentIds.set([]);
+          void this.router.navigate(['/demo/demo01']);
         },
         error: () => {
           this.message.add({
@@ -236,6 +240,30 @@ export class DemoMasterFormComponent implements OnInit {
   }
 
   cancel(): void {
-    void this.router.navigate(['/demo/master']);
+    void this.router.navigate(['/demo/demo01']);
+  }
+
+  /** True when the user has edited the form or changed attachments without saving. */
+  private hasUnsavedChanges(): boolean {
+    return this.form.dirty || this.removedAttachmentIds().length > 0;
+  }
+
+  
+  canDeactivate(): boolean | Promise<boolean> {
+    if (this.isReadonly() || !this.hasUnsavedChanges()) return true;
+
+    return new Promise<boolean>((resolve) => {
+      this.confirm.confirm({
+        header: 'ออกจากหน้านี้?',
+        message: 'คุณมีข้อมูลที่ยังไม่ได้บันทึก หากออกจากหน้านี้ข้อมูลที่กรอกจะไม่ถูกบันทึก',
+        icon: 'pi pi-exclamation-triangle',
+        acceptLabel: 'ยืนยัน',
+        rejectLabel: 'ยกเลิก',
+        acceptIcon: 'pi pi-check',
+        rejectIcon: 'pi pi-times',
+        accept: () => resolve(true),
+        reject: () => resolve(false),
+      });
+    });
   }
 }

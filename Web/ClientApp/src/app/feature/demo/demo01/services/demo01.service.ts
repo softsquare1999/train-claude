@@ -6,27 +6,27 @@ import { normalizeApiUrl, joinUrl } from '@app/shared/utils/url.util';
 import { ApiResponse } from '@app/shared/models/api-response.model';
 import {
   ComboItem,
-  DemoMasterApiListRow,
-  DemoMasterDetail,
-  DemoMasterListParams,
-  DemoMasterRow,
-  DemoMasterSavePayload,
+  Demo01ApiListRow,
+  Demo01Detail,
+  Demo01ListParams,
+  Demo01Row,
+  Demo01SavePayload,
   PageResult,
-  mapDemoMasterRow,
-} from '../models/demo-master.model';
+  mapDemo01Row,
+} from '../models/demo01.model';
 
 const apiPrefix = normalizeApiUrl(environment.apiUrl);
 
 @Injectable({ providedIn: 'root' })
-export class DemoMasterService {
+export class Demo01Service {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = joinUrl(apiPrefix, 'Demo01');
   private readonly commonUrl = joinUrl(apiPrefix, 'Common');
 
   // GET /api/Demo01 — paged list
-  list(params: DemoMasterListParams): Observable<PageResult<DemoMasterRow>> {
+  list(params: Demo01ListParams): Observable<PageResult<Demo01Row>> {
     return this.http
-      .get<ApiResponse<PageResult<DemoMasterApiListRow>>>(this.baseUrl, {
+      .get<ApiResponse<PageResult<Demo01ApiListRow>>>(this.baseUrl, {
         params: this.toListHttpParams(params),
       })
       .pipe(
@@ -34,20 +34,20 @@ export class DemoMasterService {
           const page = res.data;
           const rows = page?.rows ?? [];
           const count = page?.count ?? 0;
-          return { count, rows: rows.map(mapDemoMasterRow) };
+          return { count, rows: rows.map(mapDemo01Row) };
         }),
       );
   }
 
   // GET /api/Demo01/{uuid}
-  getByUuid(uuid: string): Observable<DemoMasterDetail> {
+  getByUuid(uuid: string): Observable<Demo01Detail> {
     return this.http
-      .get<ApiResponse<DemoMasterDetail>>(`${this.baseUrl}/${uuid}`)
+      .get<ApiResponse<Demo01Detail>>(`${this.baseUrl}/${uuid}`)
       .pipe(map((res) => res.data));
   }
 
   // POST /api/Demo01 (create) or PUT /api/Demo01/{uuid} (update). Returns the record's bigint id.
-  save(payload: DemoMasterSavePayload): Observable<number> {
+  save(payload: Demo01SavePayload): Observable<number> {
     const request$ =
       payload.mode === 'update' && payload.uuid
         ? this.http.put<ApiResponse<number>>(`${this.baseUrl}/${payload.uuid}`, payload)
@@ -70,7 +70,7 @@ export class DemoMasterService {
       .pipe(map((res) => res.data));
   }
 
-  private toListHttpParams(p: DemoMasterListParams): HttpParams {
+  private toListHttpParams(p: Demo01ListParams): HttpParams {
     let params = new HttpParams().set('page', p.page).set('size', p.size);
     if (p.sort) params = params.set('sort', p.sort);
     if (p.serviceType) params = params.set('serviceType', p.serviceType);

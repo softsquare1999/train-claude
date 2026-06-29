@@ -5,5 +5,9 @@ import { Routes } from '@angular/router';
  * e.g. EREDH01 Dashboard service status -> path: 'eredh01'
  */
 export const DH_ROUTES: Routes = [
-  // No screens yet — add routes when the actual feature is built
+  {
+    path: 'eredh01',
+    loadComponent: () =>
+      import('./pages/dashboard/eredh01-dashboard.component').then((m) => m.Eredh01DashboardComponent),
+  },
 ];

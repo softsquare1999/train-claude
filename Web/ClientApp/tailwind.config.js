@@ -8,9 +8,9 @@ module.exports = {
         sans: ['Sarabun', 'sans-serif'],
       },
       colors: {
-        // Primary
+        // Primary — Navy Blue (standard system palette)
         primary: {
-          DEFAULT: '#003878',
+          DEFAULT: '#1F3F8F',
           container: '#0d4f9f',
           fixed: '#d7e2ff',
           'fixed-dim': '#abc7ff',
@@ -22,13 +22,13 @@ module.exports = {
         'on-primary-fixed': '#001b3f',
         'on-primary-fixed-variant': '#004590',
 
-        // Secondary
+        // Secondary — Gold (standard system palette)
         secondary: {
           DEFAULT: '#6c5e00',
           container: '#f7e063',
           fixed: '#fae365',
           'fixed-dim': '#dcc74c',
-          gold: '#C0AC33',
+          gold: '#F4C542',
         },
         'on-secondary': '#ffffff',
         'on-secondary-container': '#716300',
@@ -47,16 +47,22 @@ module.exports = {
         'on-tertiary-fixed': '#331200',
         'on-tertiary-fixed-variant': '#773200',
 
-        // Error
+        // Error — standard system palette
         error: {
-          DEFAULT: '#ba1a1a',
+          DEFAULT: '#EA4335',
           container: '#ffdad6',
         },
         'on-error': '#ffffff',
         'on-error-container': '#93000a',
 
-        // Success
-        success: '#2E7D32',
+        // Success — standard system palette
+        success: '#34A853',
+
+        // Warning — standard system palette
+        warning: '#F9AB00',
+
+        // Neutral — standard system palette (light surfaces / muted chart fills)
+        neutral: '#D9E2F2',
 
         // Surface
         surface: {
@@ -109,7 +115,7 @@ module.exports = {
         'sm':  '8px',
         'md':  '16px',
         'lg':  '24px',
-        'xl':  '32px',
+        'xl':  '20px',   /* card spacing (gap-xl): 20px per design */
         '2xl': '48px',
         '3xl': '64px',
       },

@@ -1,3 +1,5 @@
+import { formatThaiDate } from '@app/shared/utils/thai-date.util';
+
 export interface ComboItem {
   value: unknown;
   text: string;
@@ -8,7 +10,7 @@ export interface PageResult<T> {
   count: number;
 }
 
-export interface DemoMasterSearchForm {
+export interface Demo01SearchForm {
   serviceType: string | null;
   requestNo: string;
   requestDate: Date | null;
@@ -18,10 +20,10 @@ export interface DemoMasterSearchForm {
   fontPreview: string;
 }
 
-export const DEMO_MASTER_FONT_PREVIEW_SAMPLE =
+export const DEMO01_FONT_PREVIEW_SAMPLE =
   'ขอความอนุเคราะห์ตรวจสอบคำขอรับบริการหรือคำร้องที่ยื่นเข้ามา พร้อมเอกสารประกอบให้ครบถ้วน ถูกต้องตามระเบียบปฏิบัติของกรมที่ดิน เพื่อให้เจ้าหน้าที่สามารถดำเนินการตรวจสอบ ประสานงาน และแจ้งผลการพิจารณาแก่ผู้ยื่นคำขอได้อย่างรวดเร็ว โปร่งใส และเป็นธรรม';
 
-export interface DemoMasterRow {
+export interface Demo01Row {
   id: number;
   uuid: string;
   requestNo: string;
@@ -33,7 +35,7 @@ export interface DemoMasterRow {
   statusLabel: string;
 }
 
-export interface DemoMasterDetail {
+export interface Demo01Detail {
   id: number;
   uuid: string;
   requestNo: string;
@@ -48,7 +50,7 @@ export interface DemoMasterDetail {
   active: boolean;
 }
 
-export interface DemoMasterSavePayload {
+export interface Demo01SavePayload {
   uuid?: string | null;
   requestNo?: string | null;
   titleTh: string;
@@ -63,7 +65,7 @@ export interface DemoMasterSavePayload {
   mode: 'add' | 'update';
 }
 
-export interface DemoMasterApiListRow {
+export interface Demo01ApiListRow {
   id: number;
   uuid: string;
   requestNo: string;
@@ -73,7 +75,7 @@ export interface DemoMasterApiListRow {
   active: boolean;
 }
 
-export interface DemoMasterListParams {
+export interface Demo01ListParams {
   page: number;
   size: number;
   sort?: string;
@@ -85,7 +87,7 @@ export interface DemoMasterListParams {
   refNo?: number | null;
 }
 
-export const DEMO_MASTER_SERVICE_TYPES = [
+export const DEMO01_SERVICE_TYPES = [
   { label: 'ทั้งหมด', value: null },
   { label: 'แจ้งซ่อมบำรุง', value: 'MAINTENANCE' },
   { label: 'ขอเอกสาร', value: 'DOCUMENT' },
@@ -93,7 +95,7 @@ export const DEMO_MASTER_SERVICE_TYPES = [
   { label: 'ร้องเรียน/แจ้งปัญหา', value: 'COMPLAINT' },
 ];
 
-export const DEMO_MASTER_STATUSES = [
+export const DEMO01_STATUSES = [
   { label: 'ทั้งหมด', value: null },
   { label: 'รอดำเนินการ', value: 'PENDING' },
   { label: 'กำลังดำเนินการ', value: 'IN_PROGRESS' },
@@ -102,11 +104,11 @@ export const DEMO_MASTER_STATUSES = [
 ];
 
 export function serviceTypeLabel(code: string): string {
-  return DEMO_MASTER_SERVICE_TYPES.find((o) => o.value === code)?.label ?? code;
+  return DEMO01_SERVICE_TYPES.find((o) => o.value === code)?.label ?? code;
 }
 
 export function statusLabel(code: string): string {
-  return DEMO_MASTER_STATUSES.find((o) => o.value === code)?.label ?? code;
+  return DEMO01_STATUSES.find((o) => o.value === code)?.label ?? code;
 }
 
 export function statusClass(code: string): string {
@@ -124,14 +126,9 @@ export function statusClass(code: string): string {
   }
 }
 
+// Display dates in Thai Buddhist Era (พ.ศ.) — shared across the whole system.
 export function formatDisplayDate(value: string | null | undefined): string {
-  if (!value) return '';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  const day = String(d.getUTCDate()).padStart(2, '0');
-  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const year = d.getUTCFullYear();
-  return `${day}/${month}/${year}`;
+  return formatThaiDate(value);
 }
 
 export function toApiDate(value: Date | null | undefined): string | null {
@@ -149,7 +146,7 @@ export function parseApiDate(value: string | null | undefined): Date | null {
   return new Date(y, m - 1, d);
 }
 
-export function mapDemoMasterRow(row: DemoMasterApiListRow): DemoMasterRow {
+export function mapDemo01Row(row: Demo01ApiListRow): Demo01Row {
   return {
     id: row.id,
     uuid: row.uuid,
