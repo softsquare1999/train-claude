@@ -22,7 +22,7 @@ jobs:
         run: |
           IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/web
           TAG=${{ steps.set_tag.outputs.tag }}
-          docker build \
+          DOCKER_BUILDKIT=1 docker build \
             --label "build-id=${{ github.run_id }}" \
             -t $IMAGE:$TAG \
             -t $IMAGE:latest \
@@ -78,7 +78,7 @@ jobs:
         run: |
           IMAGE=git.softsquaregroup.com/softsquare-int/dad-rental-portal/api
           TAG=${{ steps.set_tag.outputs.tag }}
-          docker build \
+          DOCKER_BUILDKIT=1 docker build \
             --label "build-id=${{ github.run_id }}" \
             -t $IMAGE:$TAG \
             -t $IMAGE:latest \
