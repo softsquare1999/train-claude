@@ -52,7 +52,8 @@ jobs:
             TAG=$TAG
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
-            docker compose up -d webspa
+            docker compose up -d webspa &&
+            docker rmi caddy:2.7-alpine node:20-bullseye-slim || true
           "
 
   build-backend:
@@ -103,5 +104,12 @@ jobs:
             TAG=$TAG
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
-            docker compose up -d api
+            docker compose up -d api &&
+            docker rmi \
+              mcr.microsoft.com/dotnet/aspnet:10.0 \
+              mcr.microsoft.com/dotnet/sdk:10.0 \
+              mcr.microsoft.com/dotnet/aspnet:9.0-alpine \
+              mcr.microsoft.com/dotnet/sdk:9.0-alpine \
+              maven:3-openjdk-17-slim \
+              || true
           "
