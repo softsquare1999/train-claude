@@ -37,6 +37,7 @@ jobs:
           TAG=${{ steps.set_tag.outputs.tag }}
           docker rmi $IMAGE:$TAG $IMAGE:latest || true
           docker image prune -f --filter "label=build-id=${{ github.run_id }}"
+          docker rmi caddy:2.7-alpine node:20-bullseye-slim || true
 
   deploy-frontend:
     runs-on: ubuntu-latest
@@ -53,7 +54,10 @@ jobs:
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
             docker compose up -d webspa &&
-            docker rmi caddy:2.7-alpine node:20-bullseye-slim || true
+            docker images --filter \"reference=\$IMAGE\" --format '{{.Tag}}' | \
+              grep -v \"^latest\$\" | \
+              grep -v \"^\$TAG\$\" | \
+              xargs -I{} docker rmi \$IMAGE:{} || true
           "
 
   build-backend:
@@ -89,6 +93,13 @@ jobs:
           TAG=${{ steps.set_tag.outputs.tag }}
           docker rmi $IMAGE:$TAG $IMAGE:latest || true
           docker image prune -f --filter "label=build-id=${{ github.run_id }}"
+          docker rmi \
+            mcr.microsoft.com/dotnet/aspnet:10.0 \
+            mcr.microsoft.com/dotnet/sdk:10.0 \
+            mcr.microsoft.com/dotnet/aspnet:9.0-alpine \
+            mcr.microsoft.com/dotnet/sdk:9.0-alpine \
+            maven:3-openjdk-17-slim \
+            || true
 
   deploy-backend:
     runs-on: ubuntu-latest
@@ -105,11 +116,8 @@ jobs:
             cd ~/dad-service/app &&
             sed -i \"s|\$IMAGE:.*|\$IMAGE:\$TAG|\" compose.yaml &&
             docker compose up -d api &&
-            docker rmi \
-              mcr.microsoft.com/dotnet/aspnet:10.0 \
-              mcr.microsoft.com/dotnet/sdk:10.0 \
-              mcr.microsoft.com/dotnet/aspnet:9.0-alpine \
-              mcr.microsoft.com/dotnet/sdk:9.0-alpine \
-              maven:3-openjdk-17-slim \
-              || true
+            docker images --filter \"reference=\$IMAGE\" --format '{{.Tag}}' | \
+              grep -v \"^latest\$\" | \
+              grep -v \"^\$TAG\$\" | \
+              xargs -I{} docker rmi \$IMAGE:{} || true
           "
