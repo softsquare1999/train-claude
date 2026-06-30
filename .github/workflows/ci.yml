@@ -37,7 +37,6 @@ jobs:
           TAG=${{ steps.set_tag.outputs.tag }}
           docker rmi $IMAGE:$TAG $IMAGE:latest || true
           docker image prune -f --filter "label=build-id=${{ github.run_id }}"
-          docker rmi caddy:2.7-alpine node:20-bullseye-slim || true
           docker image prune -f
 
   deploy-frontend:
@@ -94,14 +93,6 @@ jobs:
           TAG=${{ steps.set_tag.outputs.tag }}
           docker rmi $IMAGE:$TAG $IMAGE:latest || true
           docker image prune -f --filter "label=build-id=${{ github.run_id }}"
-          docker rmi \
-            mcr.microsoft.com/dotnet/aspnet:10.0 \
-            mcr.microsoft.com/dotnet/sdk:10.0 \
-            mcr.microsoft.com/dotnet/aspnet:9.0-alpine \
-            mcr.microsoft.com/dotnet/sdk:9.0-alpine \
-            maven:3-openjdk-17-slim \
-            eclipse-temurin:17-jre \
-            || true
           docker image prune -f
 
   deploy-backend:
