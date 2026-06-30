@@ -99,6 +99,7 @@ jobs:
             mcr.microsoft.com/dotnet/aspnet:9.0-alpine \
             mcr.microsoft.com/dotnet/sdk:9.0-alpine \
             maven:3-openjdk-17-slim \
+            eclipse-temurin:17-jre \
             || true
 
   deploy-backend:
