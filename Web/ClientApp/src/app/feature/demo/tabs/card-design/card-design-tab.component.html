@@ -20,27 +20,46 @@
     </div>
   </app-card>
 
-  <!-- 2) Listing cards (image + price + status) -->
+  <!-- 2) Listing cards — Apple product-tile pattern: alternating light/parchment
+       tile per unit, no shadow (product photo carries the only drop-shadow),
+       pill CTAs -->
   <app-card header="Listing Cards (การ์ดพื้นที่เช่า)" icon="pi pi-building">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      @for (l of listings; track l.title) {
-        <div class="group overflow-hidden rounded-md bg-white shadow-level-1 hover:shadow-level-3 transition-shadow">
-          <div class="relative overflow-hidden">
-            <img [src]="l.image" [alt]="l.title" class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-            <span class="absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold shadow" [class]="l.statusClass">{{ l.statusLabel }}</span>
+      @for (l of listings; track l.title; let i = $index) {
+        <div class="group overflow-hidden rounded-lg text-center transition-shadow" [class]="i % 2 === 0 ? 'bg-canvas' : 'bg-canvas-parchment'">
+          <div class="relative overflow-hidden p-6 pb-0">
+            <img [src]="l.image" [alt]="l.title" class="h-40 w-full rounded-md object-cover transition-transform duration-300 group-hover:scale-105" style="box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0" />
+            <span class="absolute left-9 top-9 rounded-full px-3 py-1 text-xs font-bold shadow" [class]="l.statusClass">{{ l.statusLabel }}</span>
           </div>
-          <div class="p-4">
-            <h3 class="text-base font-bold text-primary">{{ l.title }}</h3>
-            <div class="mt-2 flex items-center gap-4 text-sm text-on-surface-variant">
+          <div class="p-6">
+            <h3 class="text-display-md text-ink">{{ l.title }}</h3>
+            <div class="mt-2 flex items-center justify-center gap-4 text-body-sm text-mute">
               <span class="inline-flex items-center gap-1"><i class="pi pi-expand text-xs"></i>{{ l.area }}</span>
               <span class="inline-flex items-center gap-1"><i class="pi pi-building text-xs"></i>{{ l.floor }}</span>
             </div>
-            <div class="mt-4 flex items-center justify-between border-t border-outline-variant/50 pt-3">
-              <span class="text-lg font-extrabold text-on-surface">{{ l.price }}<span class="text-xs font-medium text-on-surface-variant">/เดือน</span></span>
-              <button class="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-container transition-colors">ดูรายละเอียด</button>
+            <p class="mt-1 text-lead text-ink">{{ l.price }}<span class="text-body-sm text-mute">/เดือน</span></p>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <button class="rounded-pill bg-primary px-6 py-2.5 text-body-lg text-on-primary hover:bg-primary-focus transition-colors">เช่าเลย</button>
+              <button class="rounded-pill border border-primary bg-transparent px-6 py-2.5 text-body-lg text-primary hover:bg-primary/5 transition-colors">ดูรายละเอียด</button>
             </div>
           </div>
         </div>
+      }
+    </div>
+  </app-card>
+
+  <!-- 2b) Filter chips — Apple configurator-option-chip pattern, adapted for
+       search/filter selection instead of product configuration -->
+  <app-card header="Filter Chips (ตัวกรองค้นหา)" icon="pi pi-filter">
+    <div class="flex flex-wrap gap-3">
+      @for (f of ['ทั้งหมด', 'ว่าง', 'ไม่ว่าง', 'ชั้น 1-5', 'ชั้น 6-10', 'ชั้น 11+']; track f; let i = $index) {
+        <button
+          type="button"
+          class="rounded-pill px-4 py-2.5 text-caption transition-colors"
+          [class]="i === 0
+            ? 'border-2 border-primary-focus bg-canvas text-ink'
+            : 'border border-hairline bg-canvas text-ink hover:border-primary-focus'"
+        >{{ f }}</button>
       }
     </div>
   </app-card>
@@ -65,7 +84,7 @@
       </div>
       <!-- cover header -->
       <div class="overflow-hidden rounded-md bg-white shadow-level-1">
-        <div class="h-24" style="background: linear-gradient(120deg,#002a5c,#0056a8)"></div>
+        <div class="h-24 bg-primary"></div>
         <div class="px-6 pb-6">
           <div class="-mt-10 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-secondary-gold text-2xl font-bold text-white">DA</div>
           <h3 class="mt-3 text-lg font-bold text-on-surface">ฝ่ายบริหารพื้นที่</h3>
@@ -131,13 +150,13 @@
     </div>
   </app-card>
 
-  <!-- 8) Gradient / hero card -->
-  <app-card header="Gradient / Highlight Card" icon="pi pi-star">
-    <div class="relative overflow-hidden rounded-lg p-8 text-white" style="background: linear-gradient(135deg,#002a5c 0%,#003878 55%,#0056a8 100%)">
+  <!-- 8) Dark tile / hero card — Apple spec: no decorative gradients, flat surface instead -->
+  <app-card header="Dark Tile / Highlight Card" icon="pi pi-star">
+    <div class="relative overflow-hidden rounded-lg p-8 text-white bg-[#272729]">
       <div class="relative z-10 max-w-lg">
-        <h3 class="text-xl font-extrabold">พอร์ทัลสมาชิก DAD</h3>
+        <h3 class="text-xl font-extrabold">พอร์ทัลสมาชิก Softsquare Rental</h3>
         <p class="mt-2 text-sm text-white/80">บริการเช่าพื้นที่อย่างเป็นทางการ — ค้นหา จอง และจัดการสัญญาได้ในที่เดียว</p>
-        <button class="mt-5 rounded-md bg-secondary-fixed px-4 py-2 text-sm font-bold text-on-secondary-fixed transition hover:brightness-95">เริ่มต้นใช้งาน</button>
+        <button class="mt-5 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-focus">เริ่มต้นใช้งาน</button>
       </div>
       <i class="pi pi-building absolute -bottom-6 -right-4 text-[140px] text-white/10"></i>
     </div>

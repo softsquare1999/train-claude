@@ -17,6 +17,8 @@ public class PortalDbContext : DbContext, ICleanDbContext
     public DbSet<DemoTmp> DemoTmps => Set<DemoTmp>();
     public DbSet<Attachment> Attachments => Set<Attachment>();
 
+    public string LikeOperator => Database.IsNpgsql() ? "ILIKE" : "LIKE";
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortalDbContext).Assembly);
@@ -84,7 +86,7 @@ public class PortalDbContext : DbContext, ICleanDbContext
             .AppendLine("    UNION ALL")
             .AppendLine("    SELECT * FROM (")
             .AppendLine($"        SELECT page.*, 0 AS {nameof(PageDto.Count)} FROM page")
-            .AppendLine($"        {sort} OFFSET {page.Page * page.Size} ROWS FETCH NEXT {page.Size} ROWS ONLY")
+            .AppendLine($"        {sort} LIMIT {page.Size} OFFSET {page.Page * page.Size}")
             .AppendLine("    ) AS for_data");
 
         var connection = await OpenConnectionAsync(ct);

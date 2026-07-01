@@ -11,6 +11,11 @@ public interface ICleanDbContext
 {
     // EF Core
     DatabaseFacade Database { get; }
+
+    /// SQL operator for case-insensitive LIKE — "ILIKE" on Postgres, "LIKE" elsewhere
+    /// (SQLite's LIKE is already ASCII case-insensitive). Use in raw Dapper SQL instead
+    /// of hardcoding a provider-specific keyword.
+    string LikeOperator { get; }
     DbSet<T> Set<T>() where T : class;
     EntityEntry<T> Entry<T>(T entity) where T : class;
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

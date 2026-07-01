@@ -123,11 +123,11 @@ type SidebarTab = 'main' | 'fav';
       opacity: 0.6;
     }
     .dad-rail-pop__item:hover {
-      background: rgba(0, 56, 120, 0.06);
-      color: #003878;
+      background: rgba(0, 102, 204, 0.08);
+      color: #0066cc;
     }
     .dad-rail-pop__item--active {
-      background: #003878;
+      background: #0066cc;
       color: #ffffff;
     }
   `],

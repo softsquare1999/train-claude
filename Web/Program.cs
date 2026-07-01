@@ -1,4 +1,5 @@
 using Application;
+using Domain.Entities;
 using Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -70,7 +71,21 @@ var app = builder.Build();
 if (builder.Configuration.GetValue<bool>("UseSqlite"))
 {
     using var scope = app.Services.CreateScope();
-    scope.ServiceProvider.GetRequiredService<PortalDbContext>().Database.EnsureCreated();
+    var db = scope.ServiceProvider.GetRequiredService<PortalDbContext>();
+    db.Database.EnsureCreated();
+
+    if (!db.DemoTmps.Any())
+    {
+        db.DemoTmps.AddRange(
+            new DemoTmp { RequestNo = "REQ-0001", TitleTh = "แจ้งซ่อมเครื่องปรับอากาศ", ServiceType = "MAINTENANCE", RequestDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-10)), RequestStatus = "IN_PROGRESS" },
+            new DemoTmp { RequestNo = "REQ-0002", TitleTh = "ขอสำเนาเอกสารสัญญาเช่า", ServiceType = "DOCUMENT", RequestDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-7)), RequestStatus = "PENDING" },
+            new DemoTmp { RequestNo = "REQ-0003", TitleTh = "สอบถามอัตราค่าเช่าพื้นที่", ServiceType = "INQUIRY", RequestDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-5)), RequestStatus = "COMPLETED", RefNo = 15000m },
+            new DemoTmp { RequestNo = "REQ-0004", TitleTh = "ร้องเรียนเสียงดังห้องข้างเคียง", ServiceType = "COMPLAINT", RequestDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-3)), RequestStatus = "CANCELLED", IsActive = false },
+            new DemoTmp { RequestNo = "REQ-0005", TitleTh = "แจ้งซ่อมท่อน้ำรั่ว", ServiceType = "MAINTENANCE", RequestDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-1)), RequestStatus = "PENDING" },
+            new DemoTmp { RequestNo = "REQ-0006", TitleTh = "ขอใบเสร็จรับเงินค่าเช่า", ServiceType = "DOCUMENT", RequestDate = DateOnly.FromDateTime(DateTime.Today), RequestStatus = "COMPLETED", RefNo = 22000m }
+        );
+        db.SaveChanges();
+    }
 }
 
 // --- 5. Middleware Pipeline ---

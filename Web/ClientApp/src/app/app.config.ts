@@ -23,31 +23,31 @@ import { th } from 'primelocale/js/th.js';
 const DadTheme = definePreset(Aura, {
   semantic: {
     primary: {
-      50:  '#e5edf5',
-      100: '#bed1e8',
-      200: '#93b3da',
-      300: '#6794cb',
-      400: '#457dc0',
-      500: '#2466b4',
-      600: '#1d5aa6',
-      700: '#134b94',
-      800: '#083c82',
-      900: '#003878',
-      950: '#002255',
+      50:  '#e5f1fc',
+      100: '#b8d9f7',
+      200: '#87bff2',
+      300: '#56a5ec',
+      400: '#2f8fe8',
+      500: '#0066cc',   // brand Action Blue
+      600: '#0071e3',   // primary-focus
+      700: '#005bb3',
+      800: '#004a93',
+      900: '#003873',
+      950: '#00234a',
     },
     colorScheme: {
       light: {
         primary: {
-          color:        '#003878',
+          color:        '#0066cc',
           contrastColor:'#ffffff',
-          hoverColor:   '#0d4f9f',
-          activeColor:  '#002255',
+          hoverColor:   '#0071e3',
+          activeColor:  '#005bb3',
         },
         highlight: {
-          background:   '#fae365',
-          focusBackground: '#dcc74c',
-          color:        '#211c00',
-          focusColor:   '#211c00',
+          background:   '#0066cc',
+          focusBackground: '#0071e3',
+          color:        '#ffffff',
+          focusColor:   '#ffffff',
         }
       }
     }

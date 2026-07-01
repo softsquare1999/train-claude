@@ -28,7 +28,7 @@ public class List
                 var sort = ResolveSort(request.Sort);
 
                 var sql = new StringBuilder();
-                sql.Append(@"
+                sql.Append($@"
                     SELECT
                         dt.id              AS ""id"",
                         dt.uuid            AS ""uuid"",
@@ -48,7 +48,7 @@ public class List
                         dt.updated_date    AS ""updatedDate""
                     FROM demo_tmp dt
                     WHERE (@ServiceType  IS NULL OR dt.service_type = @ServiceType)
-                      AND (@RequestNo    IS NULL OR dt.request_no ILIKE @RequestNoPattern)
+                      AND (@RequestNo    IS NULL OR dt.request_no {context.LikeOperator} @RequestNoPattern)
                       AND (CAST(@RequestDate AS date) IS NULL OR dt.request_date = CAST(@RequestDate AS date))
                       AND (@RefRequestNo IS NULL OR dt.ref_request_no = @RefRequestNo)
                       AND (@RequestStatus IS NULL OR dt.request_status = @RequestStatus)

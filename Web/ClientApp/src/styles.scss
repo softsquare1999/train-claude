@@ -30,39 +30,40 @@
 }
 
 /* ─────────────────────────────────────────────────────────
-   DAD Design Tokens — design.md (Thai Institutional Excellence)
+   DAD Design Tokens — Softsquare Rental CI (Apple-inspired,
+   single Action Blue accent on a white/parchment canvas)
    ───────────────────────────────────────────────────────── */
 :root {
-  --dad-primary: #1F3F8F;
+  --dad-primary: #0066cc;
   --dad-on-primary: #ffffff;
-  --dad-primary-container: #0d4f9f;
-  --dad-secondary-fixed: #fae365;
-  --dad-secondary-fixed-dim: #dcc74c;
-  --dad-secondary-container: #f7e063;
-  --dad-on-secondary-fixed: #211c00;
-  --dad-on-secondary-container: #716300;
-  --dad-background: #f9f9ff;
-  --dad-on-background: #191c21;
-  --dad-on-surface: #191c21;
-  --dad-on-surface-variant: #424751;
-  --dad-surface-container-low: #f3f3fa;
-  --dad-surface-container-highest: #e2e2e9;
-  --dad-outline: #737783;
-  --dad-outline-variant: #c2c6d3;
+  --dad-primary-container: #0071e3;
+  --dad-secondary-fixed: #0066cc;
+  --dad-secondary-fixed-dim: #0071e3;
+  --dad-secondary-container: #f5f5f7;
+  --dad-on-secondary-fixed: #ffffff;
+  --dad-on-secondary-container: #1d1d1f;
+  --dad-background: #ffffff;
+  --dad-on-background: #1d1d1f;
+  --dad-on-surface: #1d1d1f;
+  --dad-on-surface-variant: #7a7a7a;
+  --dad-surface-container-low: #f5f5f7;
+  --dad-surface-container-highest: #e0e0e0;
+  --dad-outline: #7a7a7a;
+  --dad-outline-variant: #e0e0e0;
   --dad-error: #EA4335;
   --dad-success: #34A853;
-  --dad-secondary-gold: #F4C542;
+  --dad-secondary-gold: #0066cc;
   --dad-warning: #F9AB00;
-  --dad-neutral: #D9E2F2;
-  --dad-font-family: 'Sarabun', sans-serif;
+  --dad-neutral: #e0e0e0;
+  --dad-font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
   --dad-form-font-size: 14px;
-  --dad-form-line-height: 22px;
+  --dad-form-line-height: 26px;
   --dad-form-padding-y: 4px;
   --dad-form-padding-x: 12px;
   --dad-form-height: 40px;
   --dad-form-min-height: var(--dad-form-height);
-  --dad-elevation-1: 0 2px 4px rgba(31, 63, 143, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.95);
-  // --dad-elevation-2: 0 4px 14px rgba(31, 63, 143, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.95);
+  --dad-elevation-1: 0 2px 4px rgba(0, 102, 204, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.95);
+  // --dad-elevation-2: 0 4px 14px rgba(0, 102, 204, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.95);
   --p-select-padding-y: var(--dad-form-padding-y);
   --p-select-padding-x: var(--dad-form-padding-x);
   --p-form-field-padding-y: var(--dad-form-padding-y);
@@ -124,8 +125,8 @@ body {
 }
 
 .p-inputtext:enabled:focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
   outline: none;
 }
 
@@ -157,8 +158,8 @@ textarea.p-inputtext,
 
 textarea.p-inputtext:focus,
 .p-textarea:focus-within {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
   outline: none;
 }
 
@@ -215,8 +216,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 }
 
 .p-select:not(.p-disabled).p-focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
 }
 
 .p-select.ng-invalid.ng-dirty {
@@ -263,17 +264,17 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 
 .p-select-option:not(.p-select-option-selected):hover,
 .p-select-option.p-focus:not(.p-select-option-selected) {
-  background: rgba(31, 63, 143, 0.05) !important;
+  background: rgba(0, 102, 204, 0.05) !important;
 }
 
 .p-select-option.p-select-option-selected {
-  background: rgba(31, 63, 143, 0.08) !important;
-  color: #1F3F8F !important;
+  background: rgba(0, 102, 204, 0.08) !important;
+  color: #0066cc !important;
   font-weight: 600;
 }
 
 .p-select-option.p-select-option-selected.p-focus {
-  background: rgba(31, 63, 143, 0.12) !important;
+  background: rgba(0, 102, 204, 0.12) !important;
 }
 
 /* ── PrimeNG AutoComplete (app-select combobox) ── */
@@ -325,8 +326,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 }
 
 .p-autocomplete:not(.p-disabled):focus-within {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
 }
 
 .p-autocomplete.ng-invalid.ng-dirty {
@@ -366,17 +367,17 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 
 .p-autocomplete-option:not(.p-autocomplete-option-selected):hover,
 .p-autocomplete-option.p-focus:not(.p-autocomplete-option-selected) {
-  background: rgba(31, 63, 143, 0.05) !important;
+  background: rgba(0, 102, 204, 0.05) !important;
 }
 
 .p-autocomplete-option.p-autocomplete-option-selected {
-  background: rgba(31, 63, 143, 0.08) !important;
-  color: #1F3F8F !important;
+  background: rgba(0, 102, 204, 0.08) !important;
+  color: #0066cc !important;
   font-weight: 600;
 }
 
 .p-autocomplete-option.p-autocomplete-option-selected.p-focus {
-  background: rgba(31, 63, 143, 0.12) !important;
+  background: rgba(0, 102, 204, 0.12) !important;
 }
 
 /* ── PrimeNG MultiSelect ── */
@@ -390,8 +391,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 }
 
 .p-multiselect:not(.p-disabled).p-focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
 }
 
 .p-multiselect.ng-invalid.ng-dirty {
@@ -415,8 +416,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 }
 
 .p-multiselect-token {
-  background: rgba(31, 63, 143, 0.10) !important;
-  color: #1F3F8F !important;
+  background: rgba(0, 102, 204, 0.10) !important;
+  color: #0066cc !important;
   border-radius: 3px !important;
   font-size: 13px;
   padding: 2px 6px !important;
@@ -496,8 +497,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 }
 
 .p-multiselect-filter-container .p-inputtext:focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
   outline: none;
 }
 
@@ -535,12 +536,12 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 
 .p-multiselect-option:hover,
 .p-multiselect-option.p-focus {
-  background: rgba(31, 63, 143, 0.05) !important;
+  background: rgba(0, 102, 204, 0.05) !important;
 }
 
 .p-multiselect-option.p-multiselect-option-selected {
-  background: rgba(31, 63, 143, 0.08) !important;
-  color: #1F3F8F;
+  background: rgba(0, 102, 204, 0.08) !important;
+  color: #0066cc;
 }
 
 /* ── PrimeNG InputNumber ── */
@@ -596,8 +597,8 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 
 .p-treeselect:not(.p-disabled).p-focus,
 .p-treeselect.p-focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
 }
 
 /* TreeSelect / Tree — indent child nodes */
@@ -609,20 +610,20 @@ textarea.p-inputtext.ng-invalid.ng-dirty,
 /* TreeSelect / Tree — selected node highlight (softer) */
 .p-treeselect-panel .p-treenode-content.p-highlight,
 .p-tree .p-treenode-content.p-highlight {
-  background: rgba(31, 63, 143, 0.08) !important;
-  color: #1F3F8F !important;
+  background: rgba(0, 102, 204, 0.08) !important;
+  color: #0066cc !important;
 }
 
 .p-treeselect-panel .p-treenode-content.p-highlight .p-tree-node-icon,
 .p-treeselect-panel .p-treenode-content.p-highlight .p-treenode-label,
 .p-tree .p-treenode-content.p-highlight .p-tree-node-icon,
 .p-tree .p-treenode-content.p-highlight .p-treenode-label {
-  color: #1F3F8F !important;
+  color: #0066cc !important;
 }
 
 .p-treeselect-panel .p-treenode-content:hover,
 .p-tree .p-treenode-content:hover {
-  background: rgba(31, 63, 143, 0.05) !important;
+  background: rgba(0, 102, 204, 0.05) !important;
 }
 
 /* ── PrimeNG IconField — standalone form usage only ── */
@@ -669,8 +670,8 @@ p-datepicker,
 }
 
 .p-datepicker .p-datepicker-input:enabled:focus {
-  border-color: #1F3F8F !important;
-  box-shadow: 0 0 0 3px rgba(31, 63, 143, 0.08) !important;
+  border-color: #0066cc !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.08) !important;
   outline: none;
 }
 
@@ -728,17 +729,17 @@ p-datepicker,
 
 .p-checkbox-checked .p-checkbox-box,
 .p-checkbox-box.p-highlight {
-  background: #1F3F8F !important;
-  border-color: #1F3F8F !important;
+  background: #0066cc !important;
+  border-color: #0066cc !important;
 }
 
 .p-checkbox-box:hover {
-  border-color: #1F3F8F !important;
+  border-color: #0066cc !important;
 }
 
 .p-radiobutton .p-radiobutton-box,
 .p-radiobutton-box {
-  border: 1.5px solid #255dad !important;
+  border: 1.5px solid #0071e3 !important;
   border-radius: 50% !important;
   width: 20px !important;
   height: 20px !important;
@@ -747,12 +748,12 @@ p-datepicker,
 }
 
 .p-radiobutton:not(.p-disabled):has(.p-radiobutton-input:hover) .p-radiobutton-box {
-  border-color: #1F3F8F !important;
+  border-color: #0066cc !important;
 }
 
 .p-radiobutton-checked .p-radiobutton-box,
 .p-radiobutton-box.p-highlight {
-  border-color: #1F3F8F !important;
+  border-color: #0066cc !important;
 }
 
 .p-radiobutton .p-radiobutton-icon {
@@ -763,17 +764,17 @@ p-datepicker,
 
 .p-radiobutton-checked .p-radiobutton-box .p-radiobutton-icon,
 .p-radiobutton-box.p-highlight .p-radiobutton-icon {
-  background: #1F3F8F !important;
+  background: #0066cc !important;
   transform: translateZ(0) scale(1) !important;
   visibility: visible !important;
 }
 
 .p-radiobutton-checked:not(.p-disabled):has(.p-radiobutton-input:hover) .p-radiobutton-box {
-  border-color: #1F3F8F !important;
+  border-color: #0066cc !important;
 }
 
 .p-radiobutton-checked:not(.p-disabled):has(.p-radiobutton-input:hover) .p-radiobutton-box .p-radiobutton-icon {
-  background: #1F3F8F !important;
+  background: #0066cc !important;
 }
 
 /* ── PrimeNG Button ──────────────────────────────────────
@@ -796,9 +797,9 @@ p-datepicker,
   line-height: 1.4;
   /* Thai tone marks / lower vowels need >1 line-height */
   /* Default = primary */
-  background: var(--p-button-primary-background, #1F3F8F) !important;
+  background: var(--p-button-primary-background, #0066cc) !important;
   color: var(--p-button-primary-color, #ffffff) !important;
-  border-color: var(--p-button-primary-border-color, #1F3F8F) !important;
+  border-color: var(--p-button-primary-border-color, #0066cc) !important;
   transition: background .2s, color .2s, border-color .2s;
 }
 
@@ -810,13 +811,20 @@ p-datepicker,
 }
 
 .p-button:hover:not(:disabled) {
-  background: var(--p-button-primary-hover-background, #0d4f9f) !important;
-  border-color: var(--p-button-primary-hover-border-color, #0d4f9f) !important;
+  background: var(--p-button-primary-hover-background, #0071e3) !important;
+  border-color: var(--p-button-primary-hover-border-color, #0071e3) !important;
 }
 
 .p-button:disabled {
   opacity: .6;
   cursor: default;
+}
+
+/* Apple spec: the pill shape IS the primary-action signal — reserved for
+   semantic user actions (appAction), not icon-only/table-row utility buttons */
+p-button[appAction],
+p-button[appAction] .p-button {
+  border-radius: 9999px !important;
 }
 
 /* Severity overrides */
@@ -828,7 +836,7 @@ p-datepicker,
 }
 
 .p-button-secondary:hover:not(:disabled) {
-  background: rgba(31, 63, 143, 0.06) !important;
+  background: rgba(0, 102, 204, 0.06) !important;
   border-color: var(--dad-primary) !important;
 }
 
@@ -922,13 +930,13 @@ p-datepicker,
 /* Outlined — white fill + primary border (Figma secondary actions) */
 .p-button-outlined {
   background: #ffffff !important;
-  color: #1F3F8F !important;
-  border-color: #1F3F8F !important;
+  color: #0066cc !important;
+  border-color: #0066cc !important;
 }
 
 .p-button-outlined.p-button-secondary {
-  color: #1F3F8F !important;
-  border-color: #1F3F8F !important;
+  color: #0066cc !important;
+  border-color: #0066cc !important;
   background: #ffffff !important;
 }
 
@@ -957,7 +965,7 @@ p-datepicker,
 }
 
 .p-button-outlined:hover:not(:disabled) {
-  background: rgba(31, 63, 143, 0.06) !important;
+  background: rgba(0, 102, 204, 0.06) !important;
 }
 
 .p-button-outlined.p-button-danger:hover:not(:disabled) {
@@ -968,7 +976,7 @@ p-datepicker,
 .p-button-text {
   background: transparent !important;
   border-color: transparent !important;
-  color: var(--p-primary-color, #1F3F8F) !important;
+  color: var(--p-primary-color, #0066cc) !important;
 }
 
 .p-button-text.p-button-secondary {
@@ -984,7 +992,7 @@ p-datepicker,
 }
 
 .p-button-text:hover:not(:disabled) {
-  background: rgba(31, 63, 143, 0.06) !important;
+  background: rgba(0, 102, 204, 0.06) !important;
 }
 
 /* Size */
@@ -1162,13 +1170,13 @@ p-sorticon::after {
 p-sortIcon::before,
 p-sort-icon::before,
 p-sorticon::before {
-  border-bottom: 5px solid var(--dad-primary, #1F3F8F);
+  border-bottom: 5px solid var(--dad-primary, #0066cc);
 }
 
 p-sortIcon::after,
 p-sort-icon::after,
 p-sorticon::after {
-  border-top: 5px solid var(--dad-primary, #1F3F8F);
+  border-top: 5px solid var(--dad-primary, #0066cc);
 }
 
 th[aria-sort="ascending"] p-sortIcon::after,
@@ -1248,15 +1256,15 @@ th[aria-sort="descending"] p-sorticon::before {
   border-radius: 8px;
   border: 1px solid #cfdbe8;
   background: #ffffff;
-  color: var(--dad-primary, #1F3F8F);
+  color: var(--dad-primary, #0066cc);
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
 
 .dad-table-action:hover {
   background: #ffffff;
-  border-color: var(--dad-primary, #1F3F8F);
-  box-shadow: 0 1px 3px rgba(31, 63, 143, 0.12);
+  border-color: var(--dad-primary, #0066cc);
+  box-shadow: 0 1px 3px rgba(0, 102, 204, 0.12);
 }
 
 .dad-table-action.dad-table-action--danger {
@@ -1335,7 +1343,7 @@ th[aria-sort="descending"] p-sorticon::before {
   width: 32px !important;
   height: 32px !important;
   padding: 0 !important;
-  color: var(--dad-primary, #1F3F8F) !important;
+  color: var(--dad-primary, #0066cc) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 30px !important;
@@ -1348,13 +1356,13 @@ th[aria-sort="descending"] p-sorticon::before {
 .p-paginator-next:not(.p-disabled):hover,
 .p-paginator-last:not(.p-disabled):hover {
   background: #eef4fb !important;
-  border-color: var(--dad-primary, #1F3F8F) !important;
-  color: var(--dad-primary, #1F3F8F) !important;
+  border-color: var(--dad-primary, #0066cc) !important;
+  color: var(--dad-primary, #0066cc) !important;
 }
 
 .p-paginator-page.p-paginator-page-selected {
-  background: var(--dad-primary, #1F3F8F) !important;
-  border-color: var(--dad-primary, #1F3F8F) !important;
+  background: var(--dad-primary, #0066cc) !important;
+  border-color: var(--dad-primary, #0066cc) !important;
   color: #fff !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -1414,7 +1422,7 @@ th[aria-sort="descending"] p-sorticon::before {
   padding: 0 6px 0 8px !important;
   font-size: 13px !important;
   font-weight: 500 !important;
-  color: var(--dad-primary, #1F3F8F) !important;
+  color: var(--dad-primary, #0066cc) !important;
   height: 100% !important;
   line-height: 32px !important;
   transform: none !important;
@@ -1438,7 +1446,7 @@ th[aria-sort="descending"] p-sorticon::before {
   width: 11px !important;
   height: 11px !important;
   display: block !important;
-  color: var(--dad-primary, #1F3F8F) !important;
+  color: var(--dad-primary, #0066cc) !important;
   transform: none !important;
 }
 
@@ -1632,9 +1640,9 @@ th[aria-sort="descending"] p-sorticon::before {
 
 .p-tab[data-p-active="true"] {
   border-color: #cbd6df !important;
-  border-top: 3px solid #1F3F8F !important;
+  border-top: 3px solid #0066cc !important;
   background: #fff !important;
-  color: #1F3F8F !important;
+  color: #0066cc !important;
 }
 
 .p-tabpanels {
@@ -1898,41 +1906,10 @@ body>app-root>.dad-shell {
   top: 0;
   flex-shrink: 0;
   height: 68px;
-  background:
-    linear-gradient(180deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.05) 38%,
-      rgba(0, 0, 0, 0) 60%,
-      rgba(0, 0, 0, 0.16) 100%),
-    linear-gradient(135deg, #002a5c 0%, var(--dad-primary) 52%, #0056a8 100%);
+  background: var(--dad-primary);              /* Apple spec: no decorative gradients */
   border-bottom: 4px solid var(--dad-secondary-fixed);
   z-index: var(--z-sticky);
   will-change: transform;
-}
-
-.dad-top-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'><g fill='white'><polygon points='378,-4 388,-4 370,68 360,68' fill-opacity='0.08'/><polygon points='404,-4 410,-4 392,68 386,68' fill-opacity='0.06'/><polygon points='428,-4 436,-4 418,68 410,68' fill-opacity='0.04'/><polygon points='1158,-4 1168,-4 1150,68 1140,68' fill-opacity='0.08'/><polygon points='1184,-4 1190,-4 1172,68 1166,68' fill-opacity='0.06'/><polygon points='1208,-4 1216,-4 1198,68 1190,68' fill-opacity='0.04'/></g></svg>"),
-    radial-gradient(circle at 90% -80%, rgba(255, 255, 255, 0.10) 0, rgba(255, 255, 255, 0) 55%),
-    radial-gradient(circle at 1% 200%, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0) 55%);
-  background-repeat: no-repeat;
-  background-position: center, center, center;
-  background-size: 100% 100%, cover, cover;
-}
-
-/* Subtle corner darkening for depth */
-.dad-top-header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 60%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 .dad-top-header__inner {
@@ -2163,7 +2140,7 @@ body>app-root>.dad-shell {
 .dad-top-header__avatar {
   width: 32px !important;
   height: 32px !important;
-  background: #255dad !important;
+  background: #0071e3 !important;
   color: #ffffff !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -2354,7 +2331,7 @@ body>app-root>.dad-shell {
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #255dad;
+  background: #0071e3;
   color: #ffffff;
   font-size: 18px;
   font-weight: 700;
@@ -2476,12 +2453,12 @@ body>app-root>.dad-shell {
   flex-direction: column;
   align-items: stretch;
   padding: 16px 14px;
-  background: linear-gradient(180deg, #f7f8fc 0%, var(--dad-surface-container-low) 100%);
+  background: var(--dad-surface-container-low);   /* Apple spec: no decorative gradients */
   border: 0;
   // border-right: 1px solid var(--dad-outline-variant);
   border-radius: 0;
   box-shadow:
-    4px 0 20px -4px rgba(31, 63, 143, 0.14),
+    4px 0 20px -4px rgba(0, 102, 204, 0.14),
     2px 0 8px -2px rgba(0, 0, 0, 0.08);
   position: relative;
   z-index: 2;
@@ -2503,35 +2480,9 @@ body>app-root>.dad-shell {
   align-items: center;
   padding: 16px 18px;
   overflow: hidden;
-  background: linear-gradient(135deg, #002a5c 0%, var(--dad-primary) 52%, #0056a8 100%);
+  background: var(--dad-primary);              /* Apple spec: no decorative gradients */
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 12px;
-  box-shadow:
-    0 4px 14px rgba(31, 63, 143, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Decorative texture — angled diagonal bands sweeping in from the right + soft glow */
-.dad-sidebar__portal-grid::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 80' preserveAspectRatio='xMaxYMid slice'><g fill='white'><polygon points='150,-5 168,-5 138,85 120,85' fill-opacity='0.07'/><polygon points='128,-5 138,-5 108,85 98,85' fill-opacity='0.055'/><polygon points='150,18 162,18 140,85 128,85' fill-opacity='0.045'/></g></svg>"),
-    radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0) 42%),
-    radial-gradient(circle at 8% 118%, rgba(0, 0, 0, 0.22) 0, rgba(0, 0, 0, 0) 42%);
-  background-repeat: no-repeat;
-  background-position: right center, center, center;
-  background-size: auto 150%, cover, cover;
-}
-
-.dad-sidebar__portal-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 45%, rgba(0, 0, 0, 0.12) 100%);
-  pointer-events: none;
 }
 
 .dad-sidebar__portal-icon {
@@ -2583,7 +2534,7 @@ body>app-root>.dad-shell {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(31, 63, 143, 0.2) transparent;
+  scrollbar-color: rgba(0, 102, 204, 0.2) transparent;
 }
 
 /* ── Sidebar tabs (main menu / favorites) ── */
@@ -3003,7 +2954,7 @@ body>app-root>.dad-shell {
   font-family: var(--dad-font-family);
   font-size: 13px;
   font-weight: 700;
-  color: #1F3F8F;
+  color: #0066cc;
   white-space: nowrap;
 }
 
@@ -3031,8 +2982,8 @@ body>app-root>.dad-shell {
 }
 
 .dad-sidebar__flyout-item:hover {
-  background: rgba(31, 63, 143, 0.06);
-  color: #1F3F8F;
+  background: rgba(0, 102, 204, 0.06);
+  color: #0066cc;
 }
 
 .dad-sidebar__flyout-item--active {
@@ -3314,8 +3265,8 @@ body>app-root>.dad-shell {
 }
 
 .dad-sidebar__mobile-nav-item:hover {
-  background: rgba(31, 63, 143, 0.06);
-  color: #1F3F8F;
+  background: rgba(0, 102, 204, 0.06);
+  color: #0066cc;
 }
 
 /* Responsive content gutter — spec spacing: Desktop 24px / Tablet 16px / Mobile 8px */

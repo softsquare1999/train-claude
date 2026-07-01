@@ -10,6 +10,8 @@ obj/
 *.snupkg
 **/appsettings.Production.json
 *.db
+*.db-shm
+*.db-wal
 
 ## Angular / Node
 node_modules/
