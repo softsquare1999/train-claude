@@ -15,7 +15,7 @@
 import จาก '@app/shared/components':
 - โครงหน้า: <app-page-header>, <app-toolbar>, <app-card header="..." [collapsible]="true">
 - ฟอร์ม (ControlValueAccessor, ใช้ formControlName): <app-textbox>, <app-textarea>,
-  <app-inputnumber>, <app-password>, <app-inputmask>, <app-select>, <app-multiselect>,
+  <app-number>, <app-password>, <app-inputmask>, <app-select>, <app-multiselect>,
   <app-radiobutton>, <app-checkbox>, <app-toggleswitch>, <app-togglebutton>,
   <app-selectbutton>, <app-datepicker>, <app-fileupload>, <app-file-attachment>
 - ตาราง: <p-table appTable> (TableDefaultsDirective) + lazy load, <app-no-data layout="table">

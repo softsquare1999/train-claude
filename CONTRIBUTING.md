@@ -29,7 +29,7 @@
 src/app/
 ├── core/           # singleton services, guards, interceptors
 ├── shared/         # shared components, pipes, directives
-├── features/       # feature modules (one folder per domain)
+├── feature/        # feature modules (one folder per domain)
 │   └── [module]/
 │       ├── components/
 │       ├── pages/
@@ -38,7 +38,7 @@ src/app/
 └── layouts/        # shell layouts (sidebar, topbar)
 ```
 
-> **หมายเหตุ:** `features/demo/` เป็นโมดูล showcase ที่ควร lazy-load เสมอ แต่ในโปรเจคนี้จะถูกรวมเข้าใน route ของ production ด้วย จึงต้องยังปฏิบัติตามมาตรฐานหลักของโปรเจค ยกเว้นเฉพาะส่วนตัวอย่างที่ออกแบบมาเพื่อ demo เท่านั้น
+> **หมายเหตุ:** `feature/demo/` เป็นโมดูล showcase ที่ควร lazy-load เสมอ แต่ในโปรเจคนี้จะถูกรวมเข้าใน route ของ production ด้วย จึงต้องยังปฏิบัติตามมาตรฐานหลักของโปรเจค ยกเว้นเฉพาะส่วนตัวอย่างที่ออกแบบมาเพื่อ demo เท่านั้น
 
 ### Angular — Naming
 
