@@ -47,7 +47,7 @@ public class List
                         dt.updated_by      AS ""updatedBy"",
                         dt.updated_date    AS ""updatedDate""
                     FROM demo_tmp dt
-                    WHERE (@ServiceType  IS NULL OR dt.service_type = @ServiceType)
+                    WHERE dt.service_type = @ServiceType
                       AND (@RequestNo    IS NULL OR dt.request_no {context.LikeOperator} @RequestNoPattern)
                       AND (CAST(@RequestDate AS date) IS NULL OR dt.request_date = CAST(@RequestDate AS date))
                       AND (@RefRequestNo IS NULL OR dt.ref_request_no = @RefRequestNo)

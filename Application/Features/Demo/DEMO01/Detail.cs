@@ -61,7 +61,7 @@ public class Detail
                         dt.updated_by      AS ""UpdatedBy"",
                         dt.updated_date    AS ""UpdatedDate""
                     FROM demo_tmp dt
-                    WHERE dt.uuid = @Uuid
+                    WHERE dt.id = @Uuid
                 ");
 
                 var parameter = new { request.Uuid };
