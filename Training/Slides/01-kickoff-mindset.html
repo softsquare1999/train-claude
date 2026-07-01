@@ -3,21 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>01-kickoff-mindset</title>
+<title>Session 01 · พื้นฐาน Claude</title>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
-    margin: 0; padding: 2rem 1rem 6rem;
+    margin: 0; display: flex; flex-direction: column;
     font-family: "TH Sarabun New", "Segoe UI", -apple-system, sans-serif;
-    background: #fafafa; color: #1f2328; line-height: 1.65;
+    background: #e9ecf1; color: #1f2328;
   }
-  main { max-width: 760px; margin: 0 auto; }
-  h1 { font-size: 1.6rem; border-bottom: 2px solid #1f2328; padding-bottom: .4rem; }
-  h2 { font-size: 1.25rem; margin-top: 3rem; color: #0b5fff; }
+  header.bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .5rem 1.2rem; background: #1f2328; color: #eee; font-size: .85rem;
+  }
+  header.bar a { color: #9cc2ff; text-decoration: none; }
+  .progress { height: 4px; background: #d5d9e0; }
+  .progress-fill { height: 100%; background: #0b5fff; width: 0%; transition: width .2s; }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative; padding: 2rem;
+  }
+  .slide {
+    display: none; max-width: 860px; width: 100%; max-height: 100%;
+    overflow-y: auto; background: #fff; border-radius: 12px;
+    padding: 2.5rem 3rem; box-shadow: 0 4px 24px rgba(0,0,0,.12);
+    line-height: 1.6;
+  }
+  .slide.active { display: block; }
+  .slide.title-slide { text-align: center; }
+  .slide.title-slide h1 { border: none; font-size: 2.2rem; }
+  .slide.title-slide .meta { color: #666; margin-top: .5rem; }
+  
+  h1 { font-size: 1.8rem; border-bottom: 2px solid #1f2328; padding-bottom: .4rem; }
+  h2 { font-size: 1.4rem; margin-top: 0; color: #0b5fff; }
   h3, h4 { color: #333; }
-  hr { border: none; border-top: 1px dashed #ccc; margin: 2.5rem 0; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
   th, td { border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; }
   th { background: #f0f0f0; }
@@ -26,7 +47,7 @@
   a { color: #0b5fff; }
   pre {
     position: relative; background: #1e1e2e; color: #e6e6e6;
-    padding: 1rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem;
+    padding: 1rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; text-align: left;
   }
   code { font-family: "Cascadia Code", Consolas, monospace; }
   :not(pre) > code { background: #eee; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
@@ -37,178 +58,42 @@
   }
   .copy-btn:hover { opacity: 1; }
   .copy-btn.copied { background: #1f8a3d; opacity: 1; }
-  nav.top { max-width: 760px; margin: 0 auto 1rem; font-size: .9rem; }
-  nav.top a { margin-right: 1rem; }
+
+  nav.controls {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    padding: .8rem; background: #1f2328;
+  }
+  nav.controls button {
+    background: #0b5fff; color: #fff; border: none; border-radius: 6px;
+    padding: .5rem 1.1rem; font-size: .9rem; cursor: pointer;
+  }
+  nav.controls button:disabled { background: #555; cursor: default; }
+  nav.controls .count { color: #ccc; font-size: .85rem; min-width: 4rem; text-align: center; }
 </style>
 </head>
 <body>
-<nav class="top"><a href="../agenda.html">← Agenda</a></nav>
-<main id="content"></main>
-<script id="raw-md" type="text/markdown"># Session 01 · พื้นฐาน Claude
-
-09:00 · 30 นาที · เสาหลัก 🚀 เริ่มง่าย
-
----
-
-## หน้า 1 — Claude คืออะไร
-
-| Claude (Model) | Claude Code (Tool) |
-|---|---|
-| AI ที่คิด วิเคราะห์ เขียนโค้ดได้ | CLI ที่เอา Claude มาต่อกับเครื่องจริง |
-| เหมือน "สมอง" | เหมือน "มือ" อ่าน/แก้ไฟล์ รันคำสั่งได้จริง |
-| ใช้ผ่าน claude.ai, API | ใช้ผ่าน terminal ในโปรเจคจริง วันนี้ทั้งวัน |
-
-**บรรทัดปิดหน้า:** *"Claude คิด ให้ Claude Code เป็นคนลงมือทำ"*
-
----
-
-## หน้า 2 — Context Window & System Prompt
-
-### Context Window
-
-- "หน่วยความจำ" ที่ Claude เห็นในบทสนทนานี้ทั้งหมด: prompt ที่พิมพ์ไป, ไฟล์ที่อ่าน, คำตอบที่ได้
-- มีขนาดจำกัด ยิ่งคุยนาน ยิ่งอ่านไฟล์เยอะ ยิ่งเข้าใกล้เต็ม
-- ใกล้เต็ม → Claude เริ่มลืมต้นเรื่อง ตอบไม่ตรงกับ context ก่อนหน้า
-- แก้ด้วย `/compact` สรุปของเก่าให้สั้นก่อนโฟกัสหลุด
-
-### System Prompt
-
-- context ที่ฝังไว้ตั้งแต่ต้น ไม่ต้องพิมพ์ซ้ำทุกครั้ง
-- ในงาน Claude Code คือไฟล์ `CLAUDE.md` อ่านอัตโนมัติทุกครั้งที่เปิดโปรเจค
-- prompt สั้นลง แม่นขึ้น เพราะ context ถาวรถูกพูดไปแล้วครั้งเดียว
-
-#### สร้าง — ตัวอย่าง `CLAUDE.md`
-
-```markdown
-# CLAUDE.md
-## Tech Stack
-- .NET 8 + Angular, CQRS ผ่าน MediatR
-
-## Convention
-- Comment เฉพาะ WHY ไม่ต้องอธิบาย WHAT
-
-## Do/Don't
-- ห้าม commit ไฟล์ .env
-```
-
-วางไฟล์นี้ไว้ที่ root โปรเจค แค่นั้น ไม่ต้องสั่งอะไรเพิ่ม
-
-#### ใช้งาน — มันถูกใช้ตอนไหน
-
-1. เปิด Claude Code ในโฟลเดอร์โปรเจค → Claude **อ่าน `CLAUDE.md` อัตโนมัติก่อนตอบ prompt แรก**
-2. จากนั้น "รู้" stack/convention/do-don't ไปตลอดทั้ง session โดยไม่ต้องพิมพ์ซ้ำอีก
-
-**ก่อนมี `CLAUDE.md`** ต้องพิมพ์บอก context ทุกครั้ง
-```text
-โปรเจคนี้ใช้ .NET + Angular นะ เขียนตาม CQRS pattern ที่มีอยู่
-ช่วยเพิ่ม endpoint export CSV ให้หน่อย
-```
-
-**หลังมี `CLAUDE.md`** พิมพ์แค่เป้าหมาย ที่เหลือ Claude รู้เองจากไฟล์
-```text
-ช่วยเพิ่ม endpoint export CSV ให้หน่อย
-```
-
-**บรรทัดปิดหน้า:** *"ตั้งครั้งเดียวใน CLAUDE.md ทุก prompt หลังจากนั้นสั้นลงเอง"*
-
-
-> ไม่บอก = Claude เดาจาก best practice ทั่วไป ซึ่ง**อาจไม่ตรงกับของทีม** และแต่ละคนจะได้ผลลัพธ์ไม่เหมือนกัน
-
----
-
-## หน้า 3 — Mindset: Pair Programmer
-
-**Claude ไม่ใช่...**
-
-| ไม่ใช่ | เพราะ |
-| --- | --- |
-| Search Engine | มันแก้โค้ดให้ ไม่ใช่แค่หาลิงก์มาให้อ่านเอง |
-| GitHub Copilot | เห็นทั้ง codebase ไม่ใช่แค่บรรทัดถัดไป |
-| Oracle | ตอบผิดได้ ต้อง verify ไม่ใช่เชื่อหมด |
-
-**บรรทัดปิดหน้า:** *"Claude คือคู่คิดที่อ่านทั้ง codebase มาแล้วทั้งคืน แต่ไม่ต้องรับผิดชอบผลลัพธ์ คนเซ็นชื่อรับรองยังเป็นคุณ"*
-
----
-
-## หน้า 4 — สูตร 4 คำ
-
-**Context** (มันต้องรู้อะไร) → **Goal** (อยากได้อะไร) → **Constraints** (ห้ามทำอะไร) → **Format** (อยากได้รูปแบบไหน)
-
-**บรรทัดปิดหน้า:** *"ขาดข้อไหน = สะดุดข้อนั้น"*
-
----
-
-## หน้า 5 — เขียนงานให้ละเอียดก่อน แล้วให้ Claude จัดโครง
-
-### ขั้น 1 — อธิบาย/เขียนรายละเอียดงานให้ครบก่อนเสมอ
-
-ไม่ใช่พิมพ์สั้นๆ แล้วหวังว่า Claude จะเดาถูก บอกโค้ดที่เกี่ยวข้อง, เป้าหมาย, ขอบเขตที่ห้ามแตะ
-
-### ขั้น 2 — ถ้า prompt เริ่มยาว/ซับซ้อน ให้ Claude จัดโครงเอง
-
-```text
-ฉันจะให้โค้ดนี้ แล้วอยากให้ refactor ให้อ่านง่ายขึ้น
-คงพฤติกรรมเดิม ห้ามเปลี่ยน public API
-ช่วยจัดโครง prompt นี้เป็น markdown header ก่อนแล้วค่อยทำ
-```
-
-Claude จะจัดเป็น:
-
-```markdown
-## Code
-...โค้ดที่วางไป...
-
-## Task
-refactor ให้อ่านง่ายขึ้น คงพฤติกรรมเดิม
-
-## Constraints
-ห้ามเปลี่ยน public API
-```
-
-**บรรทัดปิดหน้า:** *"เขียนรายละเอียดให้ครบก่อน แล้วให้ Claude จัดระเบียบเอง ไม่ใช่ให้ Claude เดาแทนคุณ"*
-
----
-
-## หน้า 6 — Chain of Thought
-
-```text
-คิดทีละขั้นก่อนตอบ: วิเคราะห์สาเหตุที่เป็นไปได้ทั้งหมด
-จัดอันดับความน่าจะเป็น แล้วค่อยเสนอวิธีแก้ที่ดีที่สุด
-```
-
-ใช้เมื่อปัญหาซับซ้อน หลายสาเหตุที่เป็นไปได้ บังคับให้ Claude ไล่เหตุผลก่อนฟันธง
-
----
-
-## หน้า 7 — Live Fix (ปิด session)
-
-### แย่ — สั่งแบบไม่มี context/format
-
-```text
-สร้าง data ตัวอย่างให้หน้าคำขอรับบริการหน่อย
-```
-
-Claude ต้องเดาเอง: กี่รายการ, ServiceType มีกี่แบบ, format ไหน
-
-### ดี — ใช้สูตร 4 คำจากหน้าก่อน
-
-```text
-สร้าง seed data 10 รายการสำหรับ DemoTmp (Application/Features/Demo/DEMO01)
-แต่ละรายการมี: RequestNo (รูปแบบ REQ-YYYY-XXXX), TitleTh (ภาษาไทย),
-ServiceType (สุ่มจาก: ซ่อมบำรุง / ร้องเรียน / ขอเอกสาร),
-RequestStatus (สุ่มจาก: รอดำเนินการ / กำลังดำเนินการ / เสร็จสิ้น),
-Detail (คำอธิบายสั้นๆ ตาม ServiceType)
-Format: SQL insert statement สำหรับ SQLite (Training environment)
-```
-
-ให้ห้องช่วยกันเติมทีละคำ (Context → Goal → Constraints → Format) จนได้ prompt ขวาบน
-
-**บรรทัดปิดหน้า:** *"prompt แย่ ≠ Claude แย่"*
-</script>
+<header class="bar">
+  <a href="../agenda.html">← Agenda</a>
+  <span>Session 01 · พื้นฐาน Claude · 09:00 · 30 นาที · เสาหลัก 🚀 เริ่มง่าย</span>
+</header>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="stage" id="stage"></div>
+<nav class="controls">
+  <button id="prev">◀ ก่อนหน้า</button>
+  <span class="count" id="count"></span>
+  <button id="next">ถัดไป ▶</button>
+</nav>
+<script id="raw-slides" type="application/json">["# Session 01 · พื้นฐาน Claude\n\n09:00 · 30 นาที · เสาหลัก 🚀 เริ่มง่าย","## หน้า 1 — Claude คืออะไร\n\n| Claude (Model) | Claude Code (Tool) |\n|---|---|\n| AI ที่คิด วิเคราะห์ เขียนโค้ดได้ | CLI ที่เอา Claude มาต่อกับเครื่องจริง |\n| เหมือน \"สมอง\" | เหมือน \"มือ\" อ่าน/แก้ไฟล์ รันคำสั่งได้จริง |\n| ใช้ผ่าน claude.ai, API | ใช้ผ่าน terminal ในโปรเจคจริง วันนี้ทั้งวัน |\n\n**บรรทัดปิดหน้า:** *\"Claude คิด ให้ Claude Code เป็นคนลงมือทำ\"*","## หน้า 2 — Context Window & System Prompt\n\n### Context Window\n\n- \"หน่วยความจำ\" ที่ Claude เห็นในบทสนทนานี้ทั้งหมด: prompt ที่พิมพ์ไป, ไฟล์ที่อ่าน, คำตอบที่ได้\n- มีขนาดจำกัด ยิ่งคุยนาน ยิ่งอ่านไฟล์เยอะ ยิ่งเข้าใกล้เต็ม\n- ใกล้เต็ม → Claude เริ่มลืมต้นเรื่อง ตอบไม่ตรงกับ context ก่อนหน้า\n- แก้ด้วย `/compact` สรุปของเก่าให้สั้นก่อนโฟกัสหลุด\n\n### System Prompt\n\n- context ที่ฝังไว้ตั้งแต่ต้น ไม่ต้องพิมพ์ซ้ำทุกครั้ง\n- ในงาน Claude Code คือไฟล์ `CLAUDE.md` อ่านอัตโนมัติทุกครั้งที่เปิดโปรเจค\n- prompt สั้นลง แม่นขึ้น เพราะ context ถาวรถูกพูดไปแล้วครั้งเดียว\n\n#### สร้าง — ตัวอย่าง `CLAUDE.md`\n\n```markdown\n# CLAUDE.md\n## Tech Stack\n- .NET 8 + Angular, CQRS ผ่าน MediatR\n\n## Convention\n- Comment เฉพาะ WHY ไม่ต้องอธิบาย WHAT\n\n## Do/Don't\n- ห้าม commit ไฟล์ .env\n```\n\nวางไฟล์นี้ไว้ที่ root โปรเจค แค่นั้น ไม่ต้องสั่งอะไรเพิ่ม\n\n#### ใช้งาน — มันถูกใช้ตอนไหน\n\n1. เปิด Claude Code ในโฟลเดอร์โปรเจค → Claude **อ่าน `CLAUDE.md` อัตโนมัติก่อนตอบ prompt แรก**\n2. จากนั้น \"รู้\" stack/convention/do-don't ไปตลอดทั้ง session โดยไม่ต้องพิมพ์ซ้ำอีก\n\n**ก่อนมี `CLAUDE.md`** ต้องพิมพ์บอก context ทุกครั้ง\n```text\nโปรเจคนี้ใช้ .NET + Angular นะ เขียนตาม CQRS pattern ที่มีอยู่\nช่วยเพิ่ม endpoint export CSV ให้หน่อย\n```\n\n**หลังมี `CLAUDE.md`** พิมพ์แค่เป้าหมาย ที่เหลือ Claude รู้เองจากไฟล์\n```text\nช่วยเพิ่ม endpoint export CSV ให้หน่อย\n```\n\n**บรรทัดปิดหน้า:** *\"ตั้งครั้งเดียวใน CLAUDE.md ทุก prompt หลังจากนั้นสั้นลงเอง\"*\n\n\n> ไม่บอก = Claude เดาจาก best practice ทั่วไป ซึ่ง**อาจไม่ตรงกับของทีม** และแต่ละคนจะได้ผลลัพธ์ไม่เหมือนกัน","## หน้า 3 — Mindset: Pair Programmer\n\n**Claude ไม่ใช่...**\n\n| ไม่ใช่ | เพราะ |\n| --- | --- |\n| Search Engine | มันแก้โค้ดให้ ไม่ใช่แค่หาลิงก์มาให้อ่านเอง |\n| GitHub Copilot | เห็นทั้ง codebase ไม่ใช่แค่บรรทัดถัดไป |\n| Oracle | ตอบผิดได้ ต้อง verify ไม่ใช่เชื่อหมด |\n\n**บรรทัดปิดหน้า:** *\"Claude คือคู่คิดที่อ่านทั้ง codebase มาแล้วทั้งคืน แต่ไม่ต้องรับผิดชอบผลลัพธ์ คนเซ็นชื่อรับรองยังเป็นคุณ\"*","## หน้า 4 — สูตร 4 คำ\n\n**Context** (มันต้องรู้อะไร) → **Goal** (อยากได้อะไร) → **Constraints** (ห้ามทำอะไร) → **Format** (อยากได้รูปแบบไหน)\n\n**บรรทัดปิดหน้า:** *\"ขาดข้อไหน = สะดุดข้อนั้น\"*","## หน้า 5 — เขียนงานให้ละเอียดก่อน แล้วให้ Claude จัดโครง\n\n### ขั้น 1 — อธิบาย/เขียนรายละเอียดงานให้ครบก่อนเสมอ\n\nไม่ใช่พิมพ์สั้นๆ แล้วหวังว่า Claude จะเดาถูก บอกโค้ดที่เกี่ยวข้อง, เป้าหมาย, ขอบเขตที่ห้ามแตะ\n\n### ขั้น 2 — ถ้า prompt เริ่มยาว/ซับซ้อน ให้ Claude จัดโครงเอง\n\n```text\nฉันจะให้โค้ดนี้ แล้วอยากให้ refactor ให้อ่านง่ายขึ้น\nคงพฤติกรรมเดิม ห้ามเปลี่ยน public API\nช่วยจัดโครง prompt นี้เป็น markdown header ก่อนแล้วค่อยทำ\n```\n\nClaude จะจัดเป็น:\n\n```markdown\n## Code\n...โค้ดที่วางไป...\n\n## Task\nrefactor ให้อ่านง่ายขึ้น คงพฤติกรรมเดิม\n\n## Constraints\nห้ามเปลี่ยน public API\n```\n\n**บรรทัดปิดหน้า:** *\"เขียนรายละเอียดให้ครบก่อน แล้วให้ Claude จัดระเบียบเอง ไม่ใช่ให้ Claude เดาแทนคุณ\"*","## หน้า 6 — Chain of Thought\n\n```text\nคิดทีละขั้นก่อนตอบ: วิเคราะห์สาเหตุที่เป็นไปได้ทั้งหมด\nจัดอันดับความน่าจะเป็น แล้วค่อยเสนอวิธีแก้ที่ดีที่สุด\n```\n\nใช้เมื่อปัญหาซับซ้อน หลายสาเหตุที่เป็นไปได้ บังคับให้ Claude ไล่เหตุผลก่อนฟันธง","## หน้า 7 — Live Fix (ปิด session)\n\n### แย่ — สั่งแบบไม่มี context/format\n\n```text\nสร้าง data ตัวอย่างให้หน้าคำขอรับบริการหน่อย\n```\n\nClaude ต้องเดาเอง: กี่รายการ, ServiceType มีกี่แบบ, format ไหน\n\n### ดี — ใช้สูตร 4 คำจากหน้าก่อน\n\n```text\nสร้าง seed data 10 รายการสำหรับ DemoTmp (Application/Features/Demo/DEMO01)\nแต่ละรายการมี: RequestNo (รูปแบบ REQ-YYYY-XXXX), TitleTh (ภาษาไทย),\nServiceType (สุ่มจาก: ซ่อมบำรุง / ร้องเรียน / ขอเอกสาร),\nRequestStatus (สุ่มจาก: รอดำเนินการ / กำลังดำเนินการ / เสร็จสิ้น),\nDetail (คำอธิบายสั้นๆ ตาม ServiceType)\nFormat: SQL insert statement สำหรับ SQLite (Training environment)\n```\n\nให้ห้องช่วยกันเติมทีละคำ (Context → Goal → Constraints → Format) จนได้ prompt ขวาบน\n\n**บรรทัดปิดหน้า:** *\"prompt แย่ ≠ Claude แย่\"*"]</script>
 <script>
-  const raw = document.getElementById('raw-md').textContent;
-  document.getElementById('content').innerHTML = marked.parse(raw);
-
+  const rawSlides = JSON.parse(document.getElementById('raw-slides').textContent);
+  const stage = document.getElementById('stage');
+  rawSlides.forEach((md, i) => {
+    const section = document.createElement('section');
+    section.className = 'slide' + (i === 0 ? ' title-slide' : '');
+    section.innerHTML = marked.parse(md);
+    stage.appendChild(section);
+  });
+  
   document.querySelectorAll('pre').forEach((pre) => {
     const btn = document.createElement('button');
     btn.className = 'copy-btn';
@@ -221,6 +106,33 @@ Format: SQL insert statement สำหรับ SQLite (Training environment)
     };
     pre.appendChild(btn);
   });
+
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const countEl = document.getElementById('count');
+  const fillEl = document.getElementById('progress-fill');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  let idx = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    countEl.textContent = (idx + 1) + ' / ' + slides.length;
+    fillEl.style.width = ((idx + 1) / slides.length * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+  }
+  function go(delta) {
+    idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+    render();
+  }
+  prevBtn.onclick = () => go(-1);
+  nextBtn.onclick = () => go(1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  render();
 </script>
 </body>
 </html>

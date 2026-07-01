@@ -3,21 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>02-claude-code-skills</title>
+<title>Session 02 · Claude Code Skills คืออะไร?</title>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
-    margin: 0; padding: 2rem 1rem 6rem;
+    margin: 0; display: flex; flex-direction: column;
     font-family: "TH Sarabun New", "Segoe UI", -apple-system, sans-serif;
-    background: #fafafa; color: #1f2328; line-height: 1.65;
+    background: #e9ecf1; color: #1f2328;
   }
-  main { max-width: 760px; margin: 0 auto; }
-  h1 { font-size: 1.6rem; border-bottom: 2px solid #1f2328; padding-bottom: .4rem; }
-  h2 { font-size: 1.25rem; margin-top: 3rem; color: #0b5fff; }
+  header.bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .5rem 1.2rem; background: #1f2328; color: #eee; font-size: .85rem;
+  }
+  header.bar a { color: #9cc2ff; text-decoration: none; }
+  .progress { height: 4px; background: #d5d9e0; }
+  .progress-fill { height: 100%; background: #0b5fff; width: 0%; transition: width .2s; }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative; padding: 2rem;
+  }
+  .slide {
+    display: none; max-width: 860px; width: 100%; max-height: 100%;
+    overflow-y: auto; background: #fff; border-radius: 12px;
+    padding: 2.5rem 3rem; box-shadow: 0 4px 24px rgba(0,0,0,.12);
+    line-height: 1.6;
+  }
+  .slide.active { display: block; }
+  .slide.title-slide { text-align: center; }
+  .slide.title-slide h1 { border: none; font-size: 2.2rem; }
+  .slide.title-slide .meta { color: #666; margin-top: .5rem; }
+  
+  h1 { font-size: 1.8rem; border-bottom: 2px solid #1f2328; padding-bottom: .4rem; }
+  h2 { font-size: 1.4rem; margin-top: 0; color: #0b5fff; }
   h3, h4 { color: #333; }
-  hr { border: none; border-top: 1px dashed #ccc; margin: 2.5rem 0; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
   th, td { border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; }
   th { background: #f0f0f0; }
@@ -26,7 +47,7 @@
   a { color: #0b5fff; }
   pre {
     position: relative; background: #1e1e2e; color: #e6e6e6;
-    padding: 1rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem;
+    padding: 1rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; text-align: left;
   }
   code { font-family: "Cascadia Code", Consolas, monospace; }
   :not(pre) > code { background: #eee; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
@@ -37,99 +58,42 @@
   }
   .copy-btn:hover { opacity: 1; }
   .copy-btn.copied { background: #1f8a3d; opacity: 1; }
-  nav.top { max-width: 760px; margin: 0 auto 1rem; font-size: .9rem; }
-  nav.top a { margin-right: 1rem; }
+
+  nav.controls {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    padding: .8rem; background: #1f2328;
+  }
+  nav.controls button {
+    background: #0b5fff; color: #fff; border: none; border-radius: 6px;
+    padding: .5rem 1.1rem; font-size: .9rem; cursor: pointer;
+  }
+  nav.controls button:disabled { background: #555; cursor: default; }
+  nav.controls .count { color: #ccc; font-size: .85rem; min-width: 4rem; text-align: center; }
 </style>
 </head>
 <body>
-<nav class="top"><a href="../agenda.html">← Agenda</a></nav>
-<main id="content"></main>
-<script id="raw-md" type="text/markdown"># Session 02 · Claude Code Skills คืออะไร?
-
-09:30 · 15 นาที · เสาหลัก 👥 Skills/SOP ของทีม
-
----
-
-## หน้า 1 — Skill คืออะไร
-
-```
-`.claude/commands/ชื่อ.md` = 1 ไฟล์ = 1 Skill
-
-prompt ที่ดี เขียนครั้งเดียว → เรียกซ้ำได้ตลอดด้วย /ชื่อ
-```
-
-**ตัวอย่าง: `.claude/commands/hello.md`**
-
-```
-ทักทายผู้ใช้เป็นภาษาไทยแล้วสรุปว่าโปรเจคนี้เขียนด้วยภาษาอะไร
-```
-
-พิมพ์ `/hello` ใน Claude Code → ทำงานทันที
-
-| ก่อนมี Skill | หลังมี Skill |
-|---|---|
-| พิมพ์ prompt ยาวเดิมทุกวัน | พิมพ์ `/hello` |
-
-| ปัญหา | แก้ |
-| --- | --- |
-| พิมพ์ `/hello` แล้วไม่ขึ้น | เช็คไฟล์อยู่ `.claude/commands/` (ไม่ใช่ `.claude/` เฉยๆ) แล้ว restart session |
-| `$ARGUMENTS` ไม่แทนค่า | สะกดตัวพิมพ์ใหญ่ทั้งหมด `$ARGUMENTS` |
-
-**บรรทัดปิดหน้า:** *"prompt ดีครั้งเดียว กลายเป็นเครื่องมือถาวรของทีม"*
-
----
-
-## หน้า 2 — เพิ่ม `$ARGUMENTS`
-
-```
-แก้ hello.md เป็น:
-
-อธิบายไฟล์ $ARGUMENTS ให้สั้นๆ ว่าทำอะไร และมีจุดเสี่ยงอะไร
-```
-
-```text
-/hello Application/Features/Demo/DEMO01/Save.cs
-```
-
-→ Claude อ่านไฟล์นั้นให้เลย ไม่ต้อง copy paste เข้ามาเอง
-
-**บรรทัดปิดหน้า:** *"$ARGUMENTS แปลง Skill ให้ใช้ซ้ำได้กับไฟล์ไหนก็ได้"*
-
----
-
-## หน้า 3 — Commands vs CLAUDE.md
-
-| เปรียบเทียบ | `/command` | `CLAUDE.md` |
-| --- | --- | --- |
-| ใช้เมื่อ | เรียกเฉพาะกิจ ตอนต้องการ | ถาวร Claude อ่านอัตโนมัติทุกครั้ง |
-| ตัวอย่าง | `/hello`, `/refactor`, `/review` | stack, convention, do/don't |
-
-`.claude/` อยู่ใน **git** → commit แล้วทั้งทีมได้ Skill เดียวกันทันที
-
-**บรรทัดปิดหน้า:** *"ultra smooth สามารถใช้ได้ทั้งทีม"*
-
----
-
-## หน้า 4 — ตัวอย่าง Skill ที่จะได้สร้างเองวันนี้
-
-```text
-/spec       เคลียร์ requirement ก่อนเขียน spec.md
-/testcase   list test case จาก spec.md ก่อนเขียนโค้ด
-/test       เขียน unit test จาก spec.md ก่อน implement
-/review     หา security/performance issue ก่อน commit
-/doc        เขียน README จากโค้ดจริง
-/feature    วาง architecture จาก spec.md
-/refactor   จัดโครงโค้ดเดิมให้อ่านง่ายขึ้น คงพฤติกรรมเดิม
-```
-
-6 อันแรกจะถูกสร้างเองสดๆ ทีละตัวตลอดวัน (Lab 1 ถึง Lab 4) ไม่มีของสำเร็จรูปให้ copy `/refactor` มีให้ใช้แล้วเป็น reference เพราะไม่มี Lab ไหนสอนสร้างมันสดๆ วันนี้ ทุกทีมเขียน prompt เอง เห็นผลดีค่อยเซฟเป็น skill
-
-**บรรทัดปิดหน้า:** *"skill ที่ดีที่สุด คือ skill ที่ทีมเห็นมันทำงานจริงมาก่อนแล้ว"*
-</script>
+<header class="bar">
+  <a href="../agenda.html">← Agenda</a>
+  <span>Session 02 · Claude Code Skills คืออะไร? · 09:30 · 15 นาที · เสาหลัก 👥 Skills/SOP ของทีม</span>
+</header>
+<div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="stage" id="stage"></div>
+<nav class="controls">
+  <button id="prev">◀ ก่อนหน้า</button>
+  <span class="count" id="count"></span>
+  <button id="next">ถัดไป ▶</button>
+</nav>
+<script id="raw-slides" type="application/json">["# Session 02 · Claude Code Skills คืออะไร?\n\n09:30 · 15 นาที · เสาหลัก 👥 Skills/SOP ของทีม","## หน้า 1 — Skill คืออะไร\n\n```\n`.claude/commands/ชื่อ.md` = 1 ไฟล์ = 1 Skill\n\nprompt ที่ดี เขียนครั้งเดียว → เรียกซ้ำได้ตลอดด้วย /ชื่อ\n```\n\n**ตัวอย่าง: `.claude/commands/hello.md`**\n\n```\nทักทายผู้ใช้เป็นภาษาไทยแล้วสรุปว่าโปรเจคนี้เขียนด้วยภาษาอะไร\n```\n\nพิมพ์ `/hello` ใน Claude Code → ทำงานทันที\n\n| ก่อนมี Skill | หลังมี Skill |\n|---|---|\n| พิมพ์ prompt ยาวเดิมทุกวัน | พิมพ์ `/hello` |\n\n| ปัญหา | แก้ |\n| --- | --- |\n| พิมพ์ `/hello` แล้วไม่ขึ้น | เช็คไฟล์อยู่ `.claude/commands/` (ไม่ใช่ `.claude/` เฉยๆ) แล้ว restart session |\n| `$ARGUMENTS` ไม่แทนค่า | สะกดตัวพิมพ์ใหญ่ทั้งหมด `$ARGUMENTS` |\n\n**บรรทัดปิดหน้า:** *\"prompt ดีครั้งเดียว กลายเป็นเครื่องมือถาวรของทีม\"*","## หน้า 2 — เพิ่ม `$ARGUMENTS`\n\n```\nแก้ hello.md เป็น:\n\nอธิบายไฟล์ $ARGUMENTS ให้สั้นๆ ว่าทำอะไร และมีจุดเสี่ยงอะไร\n```\n\n```text\n/hello Application/Features/Demo/DEMO01/Save.cs\n```\n\n→ Claude อ่านไฟล์นั้นให้เลย ไม่ต้อง copy paste เข้ามาเอง\n\n**บรรทัดปิดหน้า:** *\"$ARGUMENTS แปลง Skill ให้ใช้ซ้ำได้กับไฟล์ไหนก็ได้\"*","## หน้า 3 — Commands vs CLAUDE.md\n\n| เปรียบเทียบ | `/command` | `CLAUDE.md` |\n| --- | --- | --- |\n| ใช้เมื่อ | เรียกเฉพาะกิจ ตอนต้องการ | ถาวร Claude อ่านอัตโนมัติทุกครั้ง |\n| ตัวอย่าง | `/hello`, `/refactor`, `/review` | stack, convention, do/don't |\n\n`.claude/` อยู่ใน **git** → commit แล้วทั้งทีมได้ Skill เดียวกันทันที\n\n**บรรทัดปิดหน้า:** *\"ultra smooth สามารถใช้ได้ทั้งทีม\"*","## หน้า 4 — ตัวอย่าง Skill ที่จะได้สร้างเองวันนี้\n\n```text\n/spec       เคลียร์ requirement ก่อนเขียน spec.md\n/testcase   list test case จาก spec.md ก่อนเขียนโค้ด\n/test       เขียน unit test จาก spec.md ก่อน implement\n/review     หา security/performance issue ก่อน commit\n/doc        เขียน README จากโค้ดจริง\n/feature    วาง architecture จาก spec.md\n/refactor   จัดโครงโค้ดเดิมให้อ่านง่ายขึ้น คงพฤติกรรมเดิม\n```\n\n6 อันแรกจะถูกสร้างเองสดๆ ทีละตัวตลอดวัน (Lab 1 ถึง Lab 4) ไม่มีของสำเร็จรูปให้ copy `/refactor` มีให้ใช้แล้วเป็น reference เพราะไม่มี Lab ไหนสอนสร้างมันสดๆ วันนี้ ทุกทีมเขียน prompt เอง เห็นผลดีค่อยเซฟเป็น skill\n\n**บรรทัดปิดหน้า:** *\"skill ที่ดีที่สุด คือ skill ที่ทีมเห็นมันทำงานจริงมาก่อนแล้ว\"*"]</script>
 <script>
-  const raw = document.getElementById('raw-md').textContent;
-  document.getElementById('content').innerHTML = marked.parse(raw);
-
+  const rawSlides = JSON.parse(document.getElementById('raw-slides').textContent);
+  const stage = document.getElementById('stage');
+  rawSlides.forEach((md, i) => {
+    const section = document.createElement('section');
+    section.className = 'slide' + (i === 0 ? ' title-slide' : '');
+    section.innerHTML = marked.parse(md);
+    stage.appendChild(section);
+  });
+  
   document.querySelectorAll('pre').forEach((pre) => {
     const btn = document.createElement('button');
     btn.className = 'copy-btn';
@@ -142,6 +106,33 @@ prompt ที่ดี เขียนครั้งเดียว → เร�
     };
     pre.appendChild(btn);
   });
+
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const countEl = document.getElementById('count');
+  const fillEl = document.getElementById('progress-fill');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  let idx = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    countEl.textContent = (idx + 1) + ' / ' + slides.length;
+    fillEl.style.width = ((idx + 1) / slides.length * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+  }
+  function go(delta) {
+    idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+    render();
+  }
+  prevBtn.onclick = () => go(-1);
+  nextBtn.onclick = () => go(1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  render();
 </script>
 </body>
 </html>
