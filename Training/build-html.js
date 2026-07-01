@@ -16,6 +16,9 @@ const slideFiles = fs
 const sharedHead = (title) => `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>`;
 
 const sharedContentCss = `
@@ -68,7 +71,7 @@ ${sharedHead(title)}
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 2rem 1rem 6rem;
-    font-family: "TH Sarabun New", "Segoe UI", -apple-system, sans-serif;
+    font-family: "Sarabun", "Segoe UI", sans-serif;
     background: #fafafa; color: #1f2328; line-height: 1.65;
   }
   main { max-width: 760px; margin: 0 auto; }
@@ -100,7 +103,7 @@ ${sharedHead(title)}
   html, body { height: 100%; }
   body {
     margin: 0; display: flex; flex-direction: column;
-    font-family: "TH Sarabun New", "Segoe UI", -apple-system, sans-serif;
+    font-family: "Sarabun", "Segoe UI", sans-serif;
     background: #e9ecf1; color: #1f2328;
   }
   header.bar {
