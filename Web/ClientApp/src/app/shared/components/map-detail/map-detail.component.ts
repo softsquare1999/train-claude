@@ -69,7 +69,7 @@ export class MapDetailComponent {
   @Input() items: ContactItem[] = [];
 
   safeMapSrc: SafeResourceUrl;
-  private query = 'ศูนย์ราชการเฉลิมพระเกียรติ 80 พรรษา แจ้งวัฒนะ';
+  private query = 'หมู่บ้านเมืองเอก ตำบลหลักหก อำเภอเมืองปทุมธานี จังหวัดปทุมธานี';
 
   constructor() {
     this.safeMapSrc = this.buildSrc(this.query);

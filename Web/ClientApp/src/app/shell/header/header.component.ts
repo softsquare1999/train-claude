@@ -41,7 +41,7 @@ interface HeaderNotification {
           <div class="dad-top-header__logo-wrap">
             <img src="images/logo.png" alt="DAD Logo" class="dad-top-header__logo" />
           </div>
-          <h1 class="dad-top-header__title">ศูนย์ราชการฯ พารวย</h1>
+          <h1 class="dad-top-header__title">Softsquare Rental</h1>
         </div>
 
         <nav class="dad-top-header__nav" aria-label="เมนูหลัก">

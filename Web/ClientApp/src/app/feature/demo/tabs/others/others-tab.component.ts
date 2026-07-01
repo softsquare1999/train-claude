@@ -13,14 +13,14 @@ import { MapDetailComponent, ContactItem } from '../../../../shared/components/m
   templateUrl: './others-tab.component.html',
 })
 export class DemoOthersTabComponent {
-  mapQuery = 'ศูนย์ราชการเฉลิมพระเกียรติ 80 พรรษา แจ้งวัฒนะ กรุงเทพมหานคร';
+  mapQuery = 'หมู่บ้านเมืองเอก ตำบลหลักหก อำเภอเมืองปทุมธานี จังหวัดปทุมธานี';
 
   contactItems: ContactItem[] = [
     { icon: 'pi pi-building', text: 'บริษัท ธนารักษ์พัฒนาสินทรัพย์ จำกัด' },
     { icon: 'pi pi-phone', text: 'โทรศัพท์: 02-142-2233 , 02-142-2203' },
     {
       icon: 'pi pi-map-marker',
-      text: 'เลขที่ 120 อาคารธนพิพัฒน์ ศูนย์ราชการเฉลิมพระเกียรติ ๘๐ พรรษา ๕ ธันวาคม ๒๕๕๐ ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร 10210',
+      text: '51/597 หมู่บ้านเมืองเอก หมู่ 7 ตำบลหลักหก อำเภอเมืองปทุมธานี จังหวัดปทุมธานี 12000 ประเทศไทย',
     },
     { icon: 'pi pi-print', text: 'โทรสาร: 02-143-8889' },
     { icon: 'pi pi-envelope', text: 'info@dad.co.th', href: 'mailto:info@dad.co.th' },

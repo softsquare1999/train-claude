@@ -101,7 +101,7 @@ export class DemoDashboardTabComponent {
 
   // ── Donut ──
   donutSegments: DonutSegment[] = [
-    { label: 'การเช่าพื้นที่อาคารศูนย์ราชการ', pct: 40, color: '#1F3F8F' },
+    { label: 'การเช่าพื้นที่อาคาร Softsquare Rental', pct: 40, color: '#1F3F8F' },
     { label: 'การเช่าพื้นที่อเนกประสงค์ชั้น', pct: 20, color: '#F4C542' },
     { label: 'การเช่าพื้นที่ประชาสัมพันธ์', pct: 15, color: '#8AA0D0' },
     { label: 'การเช่าพื้นที่ถ่ายโฆษณา สารคดี และภาพยนตร์', pct: 15, color: '#D9E2F2' },
