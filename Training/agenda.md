@@ -39,4 +39,5 @@
 
 - **`/refactor`** สร้างไว้ตาม vault template (`03-Skills-Templates/refactor.md`) แล้วเป็น reference พร้อมใช้ ไม่มี Lab ไหนในวันนี้สอนสร้างมันสดๆ (Session 03 เปลี่ยนเป็นโจทย์ validation ไม่ใช่ refactor แล้ว)
 - **`/scrutinize`** (project-local skill เดิม) ถูก**ลบและรวม logic เข้า `/review`** แล้ว — ที่ใดใน CLAUDE.md หรือสไลด์เก่าที่เคยพูดถึง `/scrutinize` ได้แก้เป็น `/review` ทั้งหมด
+- ทั้ง 5 skill ที่ชื่อซ้ำกับ vault (`refactor`, `doc`, `review`, `feature`, `test`) ถูกเทียบกับ `03-Skills-Templates/*` แล้วปรับ `.claude/commands/*.md` ให้มี numbered steps, checklist, และ output format ชัดเจนแบบ vault แต่ยังอ้างอิง `CLAUDE.md`/`spec.md` แบบไดนามิกของโปรเจคจริงไว้ (ไม่ใช้ placeholder `<ระบุ...>` แบบ vault เพราะโปรเจคนี้มี context จริงอยู่แล้ว)
 - Bug 2 จุดที่ปลูกไว้ใน `DEMO01` สำหรับ demo หา bug จาก production log (`List.cs` service_type filter, `Detail.cs` uuid lookup) **ยังอยู่ในโค้ดจริงบน branch `feature/training`** — ห้าม merge เข้า `develop` ก่อน revert

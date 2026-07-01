@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01-kickoff-mindset</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1rem 6rem;
+    font-family: "TH Sarabun New", "Segoe UI", -apple-system, sans-serif;
+    background: #fafafa; color: #1f2328; line-height: 1.65;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; border-bottom: 2px solid #1f2328; padding-bottom: .4rem; }
+  h2 { font-size: 1.25rem; margin-top: 3rem; color: #0b5fff; }
+  h3, h4 { color: #333; }
+  hr { border: none; border-top: 1px dashed #ccc; margin: 2.5rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; }
+  th { background: #f0f0f0; }
+  blockquote { border-left: 4px solid #0b5fff; margin: 1rem 0; padding: .3rem 1rem; background: #eef4ff; color: #333; }
+  em { color: #444; }
+  a { color: #0b5fff; }
+  pre {
+    position: relative; background: #1e1e2e; color: #e6e6e6;
+    padding: 1rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem;
+  }
+  code { font-family: "Cascadia Code", Consolas, monospace; }
+  :not(pre) > code { background: #eee; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  .copy-btn {
+    position: absolute; top: .5rem; right: .5rem;
+    background: #333; color: #eee; border: none; border-radius: 5px;
+    padding: .25rem .6rem; font-size: .75rem; cursor: pointer; opacity: .7;
+  }
+  .copy-btn:hover { opacity: 1; }
+  .copy-btn.copied { background: #1f8a3d; opacity: 1; }
+  nav.top { max-width: 760px; margin: 0 auto 1rem; font-size: .9rem; }
+  nav.top a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<nav class="top"><a href="../agenda.html">← Agenda</a></nav>
+<main id="content"></main>
+<script id="raw-md" type="text/markdown"># Session 01 · พื้นฐาน Claude
+
+09:00 · 30 นาที · เสาหลัก 🚀 เริ่มง่าย
+
+---
+
+## หน้า 1 — Claude คืออะไร
+
+| Claude (Model) | Claude Code (Tool) |
+|---|---|
+| AI ที่คิด วิเคราะห์ เขียนโค้ดได้ | CLI ที่เอา Claude มาต่อกับเครื่องจริง |
+| เหมือน "สมอง" | เหมือน "มือ" อ่าน/แก้ไฟล์ รันคำสั่งได้จริง |
+| ใช้ผ่าน claude.ai, API | ใช้ผ่าน terminal ในโปรเจคจริง วันนี้ทั้งวัน |
+
+**บรรทัดปิดหน้า:** *"Claude คิด ให้ Claude Code เป็นคนลงมือทำ"*
+
+---
+
+## หน้า 2 — Context Window & System Prompt
+
+### Context Window
+
+- "หน่วยความจำ" ที่ Claude เห็นในบทสนทนานี้ทั้งหมด: prompt ที่พิมพ์ไป, ไฟล์ที่อ่าน, คำตอบที่ได้
+- มีขนาดจำกัด ยิ่งคุยนาน ยิ่งอ่านไฟล์เยอะ ยิ่งเข้าใกล้เต็ม
+- ใกล้เต็ม → Claude เริ่มลืมต้นเรื่อง ตอบไม่ตรงกับ context ก่อนหน้า
+- แก้ด้วย `/compact` สรุปของเก่าให้สั้นก่อนโฟกัสหลุด
+
+### System Prompt
+
+- context ที่ฝังไว้ตั้งแต่ต้น ไม่ต้องพิมพ์ซ้ำทุกครั้ง
+- ในงาน Claude Code คือไฟล์ `CLAUDE.md` อ่านอัตโนมัติทุกครั้งที่เปิดโปรเจค
+- prompt สั้นลง แม่นขึ้น เพราะ context ถาวรถูกพูดไปแล้วครั้งเดียว
+
+#### สร้าง — ตัวอย่าง `CLAUDE.md`
+
+```markdown
+# CLAUDE.md
+## Tech Stack
+- .NET 8 + Angular, CQRS ผ่าน MediatR
+
+## Convention
+- Comment เฉพาะ WHY ไม่ต้องอธิบาย WHAT
+
+## Do/Don't
+- ห้าม commit ไฟล์ .env
+```
+
+วางไฟล์นี้ไว้ที่ root โปรเจค แค่นั้น ไม่ต้องสั่งอะไรเพิ่ม
+
+#### ใช้งาน — มันถูกใช้ตอนไหน
+
+1. เปิด Claude Code ในโฟลเดอร์โปรเจค → Claude **อ่าน `CLAUDE.md` อัตโนมัติก่อนตอบ prompt แรก**
+2. จากนั้น "รู้" stack/convention/do-don't ไปตลอดทั้ง session โดยไม่ต้องพิมพ์ซ้ำอีก
+
+**ก่อนมี `CLAUDE.md`** ต้องพิมพ์บอก context ทุกครั้ง
+```text
+โปรเจคนี้ใช้ .NET + Angular นะ เขียนตาม CQRS pattern ที่มีอยู่
+ช่วยเพิ่ม endpoint export CSV ให้หน่อย
+```
+
+**หลังมี `CLAUDE.md`** พิมพ์แค่เป้าหมาย ที่เหลือ Claude รู้เองจากไฟล์
+```text
+ช่วยเพิ่ม endpoint export CSV ให้หน่อย
+```
+
+**บรรทัดปิดหน้า:** *"ตั้งครั้งเดียวใน CLAUDE.md ทุก prompt หลังจากนั้นสั้นลงเอง"*
+
+
+> ไม่บอก = Claude เดาจาก best practice ทั่วไป ซึ่ง**อาจไม่ตรงกับของทีม** และแต่ละคนจะได้ผลลัพธ์ไม่เหมือนกัน
+
+---
+
+## หน้า 3 — Mindset: Pair Programmer
+
+**Claude ไม่ใช่...**
+
+| ไม่ใช่ | เพราะ |
+| --- | --- |
+| Search Engine | มันแก้โค้ดให้ ไม่ใช่แค่หาลิงก์มาให้อ่านเอง |
+| GitHub Copilot | เห็นทั้ง codebase ไม่ใช่แค่บรรทัดถัดไป |
+| Oracle | ตอบผิดได้ ต้อง verify ไม่ใช่เชื่อหมด |
+
+**บรรทัดปิดหน้า:** *"Claude คือคู่คิดที่อ่านทั้ง codebase มาแล้วทั้งคืน แต่ไม่ต้องรับผิดชอบผลลัพธ์ คนเซ็นชื่อรับรองยังเป็นคุณ"*
+
+---
+
+## หน้า 4 — สูตร 4 คำ
+
+**Context** (มันต้องรู้อะไร) → **Goal** (อยากได้อะไร) → **Constraints** (ห้ามทำอะไร) → **Format** (อยากได้รูปแบบไหน)
+
+**บรรทัดปิดหน้า:** *"ขาดข้อไหน = สะดุดข้อนั้น"*
+
+---
+
+## หน้า 5 — เขียนงานให้ละเอียดก่อน แล้วให้ Claude จัดโครง
+
+### ขั้น 1 — อธิบาย/เขียนรายละเอียดงานให้ครบก่อนเสมอ
+
+ไม่ใช่พิมพ์สั้นๆ แล้วหวังว่า Claude จะเดาถูก บอกโค้ดที่เกี่ยวข้อง, เป้าหมาย, ขอบเขตที่ห้ามแตะ
+
+### ขั้น 2 — ถ้า prompt เริ่มยาว/ซับซ้อน ให้ Claude จัดโครงเอง
+
+```text
+ฉันจะให้โค้ดนี้ แล้วอยากให้ refactor ให้อ่านง่ายขึ้น
+คงพฤติกรรมเดิม ห้ามเปลี่ยน public API
+ช่วยจัดโครง prompt นี้เป็น markdown header ก่อนแล้วค่อยทำ
+```
+
+Claude จะจัดเป็น:
+
+```markdown
+## Code
+...โค้ดที่วางไป...
+
+## Task
+refactor ให้อ่านง่ายขึ้น คงพฤติกรรมเดิม
+
+## Constraints
+ห้ามเปลี่ยน public API
+```
+
+**บรรทัดปิดหน้า:** *"เขียนรายละเอียดให้ครบก่อน แล้วให้ Claude จัดระเบียบเอง ไม่ใช่ให้ Claude เดาแทนคุณ"*
+
+---
+
+## หน้า 6 — Chain of Thought
+
+```text
+คิดทีละขั้นก่อนตอบ: วิเคราะห์สาเหตุที่เป็นไปได้ทั้งหมด
+จัดอันดับความน่าจะเป็น แล้วค่อยเสนอวิธีแก้ที่ดีที่สุด
+```
+
+ใช้เมื่อปัญหาซับซ้อน หลายสาเหตุที่เป็นไปได้ บังคับให้ Claude ไล่เหตุผลก่อนฟันธง
+
+---
+
+## หน้า 7 — Live Fix (ปิด session)
+
+### แย่ — สั่งแบบไม่มี context/format
+
+```text
+สร้าง data ตัวอย่างให้หน้าคำขอรับบริการหน่อย
+```
+
+Claude ต้องเดาเอง: กี่รายการ, ServiceType มีกี่แบบ, format ไหน
+
+### ดี — ใช้สูตร 4 คำจากหน้าก่อน
+
+```text
+สร้าง seed data 10 รายการสำหรับ DemoTmp (Application/Features/Demo/DEMO01)
+แต่ละรายการมี: RequestNo (รูปแบบ REQ-YYYY-XXXX), TitleTh (ภาษาไทย),
+ServiceType (สุ่มจาก: ซ่อมบำรุง / ร้องเรียน / ขอเอกสาร),
+RequestStatus (สุ่มจาก: รอดำเนินการ / กำลังดำเนินการ / เสร็จสิ้น),
+Detail (คำอธิบายสั้นๆ ตาม ServiceType)
+Format: SQL insert statement สำหรับ SQLite (Training environment)
+```
+
+ให้ห้องช่วยกันเติมทีละคำ (Context → Goal → Constraints → Format) จนได้ prompt ขวาบน
+
+**บรรทัดปิดหน้า:** *"prompt แย่ ≠ Claude แย่"*
+</script>
+<script>
+  const raw = document.getElementById('raw-md').textContent;
+  document.getElementById('content').innerHTML = marked.parse(raw);
+
+  document.querySelectorAll('pre').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.onclick = () => {
+      navigator.clipboard.writeText(pre.innerText.replace(/Copy$/, '').trim());
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1200);
+    };
+    pre.appendChild(btn);
+  });
+</script>
+</body>
+</html>
