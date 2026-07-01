@@ -17,7 +17,6 @@ public class DemoTmpConfiguration : BaseConfiguration<DemoTmp>
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id)
             .HasColumnName("id")
-            .HasDefaultValueSql($"nextval('{IdSequenceName}')")
             .ValueGeneratedOnAdd();
 
         builder.Property(e => e.RequestNo).HasColumnName("request_no").HasMaxLength(50).IsRequired();

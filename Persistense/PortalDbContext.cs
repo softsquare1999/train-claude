@@ -19,9 +19,23 @@ public class PortalDbContext : DbContext, ICleanDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasSequence<long>(DemoTmpConfiguration.IdSequenceName);
-        modelBuilder.HasSequence<long>(AttachmentConfiguration.IdSequenceName);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortalDbContext).Assembly);
+
+        // ponytail: sequences/nextval()/gen_random_uuid() are Postgres-only SQL; Sqlite (training)
+        // falls back to native rowid autoincrement + the client-side Guid.NewGuid() already set on EntityBase.Uuid
+        if (Database.IsNpgsql())
+        {
+            modelBuilder.HasSequence<long>(DemoTmpConfiguration.IdSequenceName);
+            modelBuilder.HasSequence<long>(AttachmentConfiguration.IdSequenceName);
+
+            modelBuilder.Entity<DemoTmp>().Property(e => e.Id)
+                .HasDefaultValueSql($"nextval('{DemoTmpConfiguration.IdSequenceName}')");
+            modelBuilder.Entity<Attachment>().Property(e => e.Id)
+                .HasDefaultValueSql($"nextval('{AttachmentConfiguration.IdSequenceName}')");
+            modelBuilder.Entity<DemoTmp>().Property(e => e.Uuid)
+                .HasDefaultValueSql("gen_random_uuid()");
+        }
+
         base.OnModelCreating(modelBuilder);
     }
 

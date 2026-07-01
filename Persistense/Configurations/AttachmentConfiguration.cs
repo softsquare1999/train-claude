@@ -31,7 +31,6 @@ public class AttachmentConfiguration : BaseConfiguration<Attachment>
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id)
             .HasColumnName("id")
-            .HasDefaultValueSql($"nextval('{IdSequenceName}')")
             .ValueGeneratedOnAdd();
 
         builder.Property(e => e.OwnerType).HasColumnName("owner_type").HasMaxLength(50).IsRequired();

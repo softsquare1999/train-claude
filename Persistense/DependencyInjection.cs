@@ -15,6 +15,7 @@ public static class DependencyInjection
         SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
 
         var useInMemory = configuration.GetValue<bool>("UseInMemoryDb");
+        var useSqlite = configuration.GetValue<bool>("UseSqlite");
         var connectionString = configuration.GetConnectionString("SQL");
 
         if (!useInMemory && string.IsNullOrWhiteSpace(connectionString))
@@ -29,6 +30,11 @@ public static class DependencyInjection
             if (useInMemory)
             {
                 options.UseInMemoryDatabase("dad-rental-portal-dev");
+            }
+            else if (useSqlite)
+            {
+                // ponytail: training-only lane, schema created via EnsureCreated (see Program.cs), no migrations
+                options.UseSqlite(connectionString);
             }
             else
             {

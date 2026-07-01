@@ -10,9 +10,7 @@ public abstract class BaseConfiguration<TEntity> : IEntityTypeConfiguration<TEnt
 {
     public virtual void Configure(EntityTypeBuilder<TEntity> builder)
     {
-        builder.Property(e => e.Uuid)
-            .HasColumnName("uuid")
-            .HasDefaultValueSql("gen_random_uuid()");
+        builder.Property(e => e.Uuid).HasColumnName("uuid");
         builder.HasIndex(e => e.Uuid).IsUnique();
 
         builder.Property(e => e.CreatedBy).HasColumnName("created_by").HasMaxLength(255);

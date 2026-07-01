@@ -66,6 +66,13 @@ else
 
 var app = builder.Build();
 
+// ponytail: Sqlite training lane has no migrations, just build the schema from the model on boot
+if (builder.Configuration.GetValue<bool>("UseSqlite"))
+{
+    using var scope = app.Services.CreateScope();
+    scope.ServiceProvider.GetRequiredService<PortalDbContext>().Database.EnsureCreated();
+}
+
 // --- 5. Middleware Pipeline ---
 app.UseRouting();
 
