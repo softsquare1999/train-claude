@@ -64,7 +64,8 @@ npm start   # ng serve, http://localhost:4200
 ## Test
 
 ```bash
-dotnet test
+dotnet test                                                       # รันทั้งหมด
+dotnet test Application.UnitTests --filter "FullyQualifiedName~SaveTests"  # รันเฉพาะ test class
 ```
 
 ## เอกสารเพิ่มเติม

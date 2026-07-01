@@ -30,67 +30,56 @@ public class Save
         public async Task<long> Handle(Command request, CancellationToken cancellationToken)
         {
             logger.LogInformation("[Save] Start DEMO01 Mode: {Mode}, Title: {Title}", request.Mode, request.TitleTh);
-            logger.LogInformation("[Save] DEMO01 parameters => {@parameters}", request);
-            try
+            logger.LogDebug("[Save] DEMO01 parameters => {@parameters}", request);
+
+            long resultId;
+
+            if (string.Equals(request.Mode, "update", StringComparison.OrdinalIgnoreCase))
             {
-                long resultId;
+                var entity = await context.Set<DemoTmp>()
+                    .FirstOrDefaultAsync(o => o.Uuid == request.Uuid, cancellationToken)
+                    ?? throw new NotFoundException(nameof(DemoTmp), request.Uuid ?? Guid.Empty);
 
-                if (string.Equals(request.Mode, "update", StringComparison.OrdinalIgnoreCase))
-                {
-                    var entity = await context.Set<DemoTmp>()
-                        .FirstOrDefaultAsync(o => o.Uuid == request.Uuid, cancellationToken)
-                        ?? throw new NotFoundException(nameof(DemoTmp), request.Uuid ?? Guid.Empty);
+                entity.TitleTh = request.TitleTh.Trim();
+                entity.TitleEn = string.IsNullOrWhiteSpace(request.TitleEn) ? null : request.TitleEn.Trim();
+                entity.ServiceType = request.ServiceType.Trim();
+                entity.RequestDate = request.RequestDate;
+                entity.RefRequestNo = string.IsNullOrWhiteSpace(request.RefRequestNo) ? null : request.RefRequestNo.Trim();
+                entity.RequestStatus = request.RequestStatus.Trim();
+                entity.Detail = string.IsNullOrWhiteSpace(request.Detail) ? null : request.Detail.Trim();
+                entity.RefNo = request.RefNo;
+                entity.IsActive = request.Active;
 
-                    entity.TitleTh = request.TitleTh.Trim();
-                    entity.TitleEn = string.IsNullOrWhiteSpace(request.TitleEn) ? null : request.TitleEn.Trim();
-                    entity.ServiceType = request.ServiceType.Trim();
-                    entity.RequestDate = request.RequestDate;
-                    entity.RefRequestNo = string.IsNullOrWhiteSpace(request.RefRequestNo) ? null : request.RefRequestNo.Trim();
-                    entity.RequestStatus = request.RequestStatus.Trim();
-                    entity.Detail = string.IsNullOrWhiteSpace(request.Detail) ? null : request.Detail.Trim();
-                    entity.RefNo = request.RefNo;
-                    entity.IsActive = request.Active;
-
-                    context.Entry(entity).State = EntityState.Modified;
-                    await context.SaveChangesAsync(cancellationToken);
-                    resultId = entity.Id;
-                }
-                else
-                {
-                    var requestNo = await GenerateRequestNo(cancellationToken);
-
-                    var entity = new DemoTmp
-                    {
-                        RequestNo = requestNo,
-                        TitleTh = request.TitleTh.Trim(),
-                        TitleEn = string.IsNullOrWhiteSpace(request.TitleEn) ? null : request.TitleEn.Trim(),
-                        ServiceType = request.ServiceType.Trim(),
-                        RequestDate = request.RequestDate,
-                        RefRequestNo = string.IsNullOrWhiteSpace(request.RefRequestNo) ? null : request.RefRequestNo.Trim(),
-                        RequestStatus = request.RequestStatus.Trim(),
-                        Detail = string.IsNullOrWhiteSpace(request.Detail) ? null : request.Detail.Trim(),
-                        RefNo = request.RefNo,
-                        IsActive = request.Active,
-                    };
-
-                    context.Set<DemoTmp>().Add(entity);
-                    await context.SaveChangesAsync(cancellationToken);
-                    resultId = entity.Id;
-                }
-
-
-                logger.LogInformation("[Save] DEMO01 saved successfully with Id: {Id}", resultId);
-                logger.LogInformation("[Save] End DEMO01 Id: {Id}", resultId);
-                return resultId;
+                context.Entry(entity).State = EntityState.Modified;
+                await context.SaveChangesAsync(cancellationToken);
+                resultId = entity.Id;
             }
-            catch (NotFoundException) { throw; }
-            catch (ValidationException) { throw; }
-            catch (Exception ex)
+            else
             {
-                logger.LogError(ex, "[Save] Error processing DEMO01");
-                logger.LogError("[Save] Error : {exMessage}", ex.Message);
-                throw;
+                var requestNo = await GenerateRequestNo(cancellationToken);
+
+                var entity = new DemoTmp
+                {
+                    RequestNo = requestNo,
+                    TitleTh = request.TitleTh.Trim(),
+                    TitleEn = string.IsNullOrWhiteSpace(request.TitleEn) ? null : request.TitleEn.Trim(),
+                    ServiceType = request.ServiceType.Trim(),
+                    RequestDate = request.RequestDate,
+                    RefRequestNo = string.IsNullOrWhiteSpace(request.RefRequestNo) ? null : request.RefRequestNo.Trim(),
+                    RequestStatus = request.RequestStatus.Trim(),
+                    Detail = string.IsNullOrWhiteSpace(request.Detail) ? null : request.Detail.Trim(),
+                    RefNo = request.RefNo,
+                    IsActive = request.Active,
+                };
+
+                context.Set<DemoTmp>().Add(entity);
+                await context.SaveChangesAsync(cancellationToken);
+                resultId = entity.Id;
             }
+
+            logger.LogInformation("[Save] DEMO01 saved successfully with Id: {Id}", resultId);
+            logger.LogInformation("[Save] End DEMO01 Id: {Id}", resultId);
+            return resultId;
         }
 
         private async Task<string> GenerateRequestNo(CancellationToken cancellationToken)

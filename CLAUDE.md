@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Response language
+
+ตอบเป็นภาษาไทยเสมอ ยกเว้น technical term (ชื่อไฟล์, class, method, keyword, error message, คำสั่ง CLI) ให้คงเป็นภาษาอังกฤษตามต้นฉบับ ไม่ต้องแปล
+
 ## Commands
 
 ### Backend (.NET, `Clean.sln`)
