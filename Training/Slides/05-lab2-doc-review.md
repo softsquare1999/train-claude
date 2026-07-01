@@ -30,7 +30,7 @@
 จัดลำดับความสำคัญ critical → minor
 ```
 
-ใช้ commit จริงที่แก้ risky pattern ใน Save handler (Session ก่อนหน้า) เป็นเคส — เห็นได้ว่า Claude จับประเด็นเดียวกับที่ทีมแก้จริงได้ไหม พอเห็นผลถูกใจ เก็บ prompt นี้เป็น `.claude/commands/review.md` รับ target เป็น `$ARGUMENTS` แล้วครั้งต่อไปพิมพ์แค่:
+ใช้ commit จริงที่แก้ risky pattern ใน Save handler (Session ก่อนหน้า) เป็นเคส เห็นได้ว่า Claude จับประเด็นเดียวกับที่ทีมแก้จริงได้ไหม พอเห็นผลถูกใจ เก็บ prompt นี้เป็น `.claude/commands/review.md` รับ target เป็น `$ARGUMENTS` แล้วครั้งต่อไปพิมพ์แค่:
 
 ```text
 /review commit de1f8bb
@@ -48,7 +48,7 @@
 บอก input และ expected output/behavior สั้นๆ เป็นข้อๆ ห้ามเดาเคสที่ spec ไม่ได้พูดถึง
 ```
 
-รันหลังมี spec.md แล้ว (ต่อจาก `/spec` ใน Lab 1) — ได้ list test case แยก happy path / edge case / validation พร้อมก่อนเขียน unit test จริงตาม TDD (CLAUDE.md ขั้นตอน 3) เก็บ prompt นี้เป็น `.claude/commands/testcase.md` แล้วครั้งต่อไปพิมพ์แค่:
+รันหลังมี spec.md แล้ว (ต่อจาก `/spec` ใน Lab 1) ได้ list test case แยก happy path / edge case / validation พร้อมก่อนเขียน unit test จริงตาม TDD (CLAUDE.md ขั้นตอน 3) เก็บ prompt นี้เป็น `.claude/commands/testcase.md` แล้วครั้งต่อไปพิมพ์แค่:
 
 ```text
 /testcase
@@ -77,6 +77,6 @@
 ตรงไหนเชื่อได้เลย ตรงไหนต้อง verify ก่อนใช้จริง
 ```
 
-ให้แต่ละทีมชี้จุดที่ Claude พลาดหรือมองข้าม (เช่น security issue เฉพาะ business context ที่ไม่มีในโค้ด) แล้วบันทึกไว้เป็นบทเรียน — Claude เป็นด่านแรก ไม่ใช่ด่านสุดท้าย คนยัง verify ส่วน critical
+ให้แต่ละทีมชี้จุดที่ Claude พลาดหรือมองข้าม (เช่น security issue เฉพาะ business context ที่ไม่มีในโค้ด) แล้วบันทึกไว้เป็นบทเรียน Claude เป็นด่านแรก ไม่ใช่ด่านสุดท้าย คนยัง verify ส่วน critical
 
-**บรรทัดปิดหน้า:** *"เชื่อ Claude ได้เยอะ แต่ การตัดสินใจสุดท้ายยังเป็นของคน"*
+**บรรทัดปิดหน้า:** *"เชื่อ Claude ได้เยอะ แต่การตัดสินใจสุดท้ายยังเป็นของคน"*
