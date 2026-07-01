@@ -83,4 +83,4 @@ Coding conventions (naming, standalone+OnPush, Signals over `BehaviorSubject`, n
 4. **TDD — Red** — เขียนเทสตาม test case ก่อน ยืนยันว่าเทส fail (แดง) เพราะยังไม่มี implementation
 5. **Implement** — เขียนโค้ดให้น้อยที่สุดเท่าที่จำเป็นให้เทสผ่าน
 6. **TDD — Green** — รันเทสทั้งหมดซ้ำ ต้องผ่านทุกเคสก่อนไปต่อ
-7. **/scrutinize** — รีวิวงานด้วย `/scrutinize` ก่อน ship ถ้าผ่านค่อย push ขึ้น `develop`
+7. **/review** — รีวิวงานด้วย `/review` ก่อน ship ถ้าผ่านค่อย push ขึ้น `develop`
